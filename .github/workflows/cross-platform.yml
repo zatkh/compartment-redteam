@@ -1,0 +1,78 @@
+name: cross-platform
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  framework:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+        python: ['3.12', '3.14']
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Python tests (offline model fixtures)
+        run: python -m unittest discover -s test -p "test_python_*.py" -v
+      - name: Validate Python configuration and CLI
+        run: |
+          python -m compartment_redteam --help
+          python -m compartment_redteam team validate templates/teams.local.json local-source
+          python -m compartment_redteam team validate templates/teams.example.json openshell-source
+      - name: JavaScript tests
+        run: npm test
+      - name: Repository validation
+        run: node compartment-redteam.mjs validate
+  research-tools:
+    name: Research tools / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install research-tool dependency
+        run: python -m pip install PyYAML
+      - name: Pack consistency
+        run: python .github/skills/_packs/sandbox-expert-skills/tools/check_pack.py
+      - name: Knowledge-base tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python .github/skills/sandbox-vuln-kb/tests/run_tests.py
+          python .github/skills/sandbox-vuln-kb/tests/test_mcp_security.py
+          python .github/skills/sandbox-vuln-kb/tests/test_daily_security.py
+          python .github/skills/sandbox-vuln-kb/tests/test_overlay_isolation.py
+          python .github/skills/sandbox-vuln-kb/compartment/tests_compartment.py
+          python .github/skills/sandbox-vuln-kb/scripts/validate.py
+      - name: Orchestration research self-tests
+        working-directory: .github/skills
+        shell: bash
+        run: |
+          set -euo pipefail
+          python redteam-eval/tests/test_orch_metrics.py
+          python redteam-team-optimiser/tests/test_team_opt.py
+          python redteam-team-optimiser/tests/test_population.py
+          python redteam-team-optimiser/tests/test_roster.py
+          python orchestration-research/scripts/litq.py check --skills-root .

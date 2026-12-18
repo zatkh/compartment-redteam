@@ -65,6 +65,9 @@ for the multi-model design.
 
 ## Quick Start
 
+Windows, macOS and Linux setup, CI coverage and target-lab limits are documented
+in [Platform Support](docs/platform-support.md).
+
 For local, text-only multi-model reviews, use **Python 3.12+ and Git**. The
 Python runner has no third-party dependencies and does not invoke Node.js.
 It connects to an OpenAI-compatible local model server such as Ollama or vLLM;

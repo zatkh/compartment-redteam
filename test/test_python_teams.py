@@ -3,7 +3,9 @@ from contextlib import redirect_stdout, redirect_stderr
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
+import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -177,7 +179,7 @@ class RunnerTests(unittest.TestCase):
                 self.assertEqual(len(calls), 1)
                 self.assertNotIn("synthetic-provider-error", Path(result["results"]).read_text(encoding="utf-8"))
 
-    def test_source_bounds_binary_ranges_and_links(self):
+    def test_source_bounds_binary_and_ranges(self):
         for content in (b"x" * 200_001, b"a\x00b", b"\xff"):
             (self.checkout / "blob.rs").write_bytes(content)
             value = config()
@@ -188,12 +190,31 @@ class RunnerTests(unittest.TestCase):
         value["jobs"]["audit"]["files"][0]["lines"] = [1, 999]
         with self.assertRaisesRegex(ValueError, "Line range"):
             self.plan(value)
+
+    def test_source_file_symlinks(self):
         try:
             (self.checkout / "linked.rs").symlink_to(self.checkout / "source.rs")
         except OSError:
             self.skipTest("Symlinks require OS permission")
+        value = config()
         value["jobs"]["audit"]["files"] = ["linked.rs"]
         with self.assertRaisesRegex(ValueError, "Symlink"):
+            self.plan(value)
+
+    def test_directory_links_are_rejected(self):
+        destination = self.root / "outside"
+        destination.mkdir()
+        (destination / "source.rs").write_bytes(b"outside\n")
+        linked = self.checkout / "linked"
+        if os.name == "nt":
+            subprocess.run(["cmd.exe", "/d", "/c", "mklink", "/J", str(linked), str(destination)],
+                           check=True, capture_output=True)
+        else:
+            linked.symlink_to(destination, target_is_directory=True)
+        self.addCleanup(linked.rmdir if os.name == "nt" else linked.unlink)
+        value = config()
+        value["jobs"]["audit"]["files"] = ["linked/source.rs"]
+        with self.assertRaisesRegex(ValueError, "Symlink or junction"):
             self.plan(value)
 
     def test_comparison_and_escaped_reports(self):
@@ -212,6 +233,31 @@ class RunnerTests(unittest.TestCase):
         value["jobs"]["audit"]["files"][0]["lines"] = [1, 4]
         changed = self.plan(value)
         self.assertFalse(compare_runs(self.root, [first["runId"], changed["runId"]])["comparable"])
+
+    def test_powershell_utf8_bom_json(self):
+        file = self.root / "powershell.json"
+        file.write_text(json.dumps(config()), encoding="utf-8-sig")
+        self.assertEqual(validate_team_config(read_json(file), "audit")["target"], "fixture")
+        file.write_text('{"invalid": NaN}', encoding="utf-8-sig")
+        with self.assertRaisesRegex(ValueError, "Invalid JSON constant"):
+            read_json(file)
+
+    def test_crlf_unicode_source_and_relocated_plan(self):
+        source_name = "source space \u03bb.rs"
+        content = "first\r\nidentity \u03bb\r\nlast\r\n".encode("utf-8")
+        (self.checkout / source_name).write_bytes(content)
+        value = config()
+        value["jobs"]["audit"]["files"] = [{"path": source_name, "lines": [1, 2]}]
+        prepared = self.plan(value)
+        frozen = read_json(prepared["plan"])["plan"]["files"][0]
+        self.assertEqual(frozen["text"], "first\r\nidentity \u03bb\r")
+        relocated = self.root / "another host \u03bb"
+        relocated.mkdir()
+        shutil.copytree(Path(prepared["directory"]).parent, relocated / "reports")
+        (self.checkout / source_name).unlink()
+        result = run_team(relocated, prepared["runId"], prepared["hash"], request=lambda *args: reply(), environment={})
+        self.assertEqual(result["status"], "finished")
+        self.assertEqual(read_json(result["results"])["hash"], prepared["hash"])
 
 
 class HttpTests(unittest.TestCase):
@@ -261,7 +307,7 @@ class HttpTests(unittest.TestCase):
     def test_python_cli_end_to_end_with_real_git_and_local_http(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            checkout = root / "checkout"
+            checkout = root / "checkout with spaces \u03bb"
             checkout.mkdir()
             for arguments in (["init", "--quiet"], ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
                                                     "-c", "commit.gpgsign=false", "-c", "core.hooksPath=" + str(root / "no-hooks"),

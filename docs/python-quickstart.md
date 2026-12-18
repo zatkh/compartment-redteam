@@ -8,6 +8,9 @@ Requires Python 3.12+ and Git. There are no third-party Python packages or Node.
 dependencies. Run commands from the framework root. Python orchestrates requests;
 Ollama, vLLM or another separately started server loads and runs the model weights.
 
+See [Platform Support](platform-support.md) for Windows PowerShell and macOS/Linux
+venv commands, interpreter naming, UTF-8 settings and backend platform limits.
+
 ## Start Local Models
 
 With Ollama installed, download models explicitly and start its server:

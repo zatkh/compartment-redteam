@@ -77,7 +77,7 @@ def write_json(file, value, exclusive=False):
 def read_json(file):
     def reject_constant(value):
         raise ValueError(f"Invalid JSON constant: {value}")
-    return json.loads(Path(file).read_text(encoding="utf-8"), parse_constant=reject_constant)
+    return json.loads(Path(file).read_text(encoding="utf-8-sig"), parse_constant=reject_constant)
 
 
 def revision(directory):
