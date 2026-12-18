@@ -38,7 +38,7 @@ belong in the private overlay of `sandbox-vuln-kb`, never in this folder.
 
 ## Install
 ```
-sandbox-redteaming/
+compartment-redteam/
   .github/skills/            (or wherever your agent loads skills)
     sandbox-vuln-kb/
     redteam-team-design/

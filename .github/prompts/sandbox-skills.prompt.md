@@ -5,7 +5,7 @@ agent: agent
 
 # Coding-agent prompt: install, wire, use and maintain the sandbox red-team skills
 
-How to use this file: run it from the root of the `sandbox-redteaming` repo. Fill in the **Settings** block
+How to use this file: run it from the root of the `compartment-redteam` repo. Fill in the **Settings** block
 first; the values here are placeholders. Phases 0 to 3 describe the first install; Phases 4 to 6 are the
 ongoing routine and maintenance contract.
 
@@ -27,7 +27,7 @@ branch and do not merge anything.
 ## Settings
 
 ```text
-REPO          = <path to sandbox-redteaming>
+REPO          = <path to compartment-redteam>
 TARGETS_ROOT  = <folder holding sibling target checkouts>   # sibling folders = research and sandboxes to investigate
 DROP          = <folder where the downloaded packages are saved>
 PRIVATE       = <private overlay folder>   # OUTSIDE REPO, access-controlled; also $SVKB_PRIVATE_DIR

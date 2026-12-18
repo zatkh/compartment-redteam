@@ -80,7 +80,7 @@ an endless recursive seed expansion. A deferred variant makes coverage partial.
 
 ## Completion Check
 
-Run `node sandbox-redteam.mjs validate-cases reports/<campaign>/<target>/cases.json`.
+Run `node compartment-redteam.mjs validate-cases reports/<campaign>/<target>/cases.json`.
 Fix inconsistencies before updating the ledger. Record command result and coverage
 state separately. Validation checks declared obligations and evidence consistency;
 it cannot discover omitted interfaces, verify source citations, judge a model,

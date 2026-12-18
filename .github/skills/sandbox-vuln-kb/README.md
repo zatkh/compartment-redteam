@@ -27,7 +27,7 @@ one SQLite file with full-text search.
 
 ## Install into the repo
 ```
-sandbox-redteaming/
+compartment-redteam/
   .github/skills/sandbox-vuln-kb/   <- this folder (or skills/sandbox-vuln-kb/, wherever the agent loads skills)
 ```
 Then:

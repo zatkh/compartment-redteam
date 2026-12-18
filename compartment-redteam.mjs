@@ -121,7 +121,7 @@ async function main([command, ...args]) {
     console.log(JSON.stringify(await inventory(path.resolve(args[0]), limits), null, 2));
     return 0;
   }
-  console.error('Usage: sandbox-redteam.mjs team <validate|plan|run|results|compare> ... | init [target] | add <name|owner/repo|GitHub URL> | list | scan <target> | clean [target|all] [--deep] [--yes] | validate | validate-cases <file> | baseline [target|class|all ...] | inventory <directory>');
+  console.error('Usage: compartment-redteam.mjs team <validate|plan|run|results|compare> ... | init [target] | add <name|owner/repo|GitHub URL> | list | scan <target> | clean [target|all] [--deep] [--yes] | validate | validate-cases <file> | baseline [target|class|all ...] | inventory <directory>');
   return 2;
 }
 

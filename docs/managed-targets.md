@@ -8,13 +8,13 @@ pre-cloning all 21 maintained targets is no longer necessary.
 Run from the framework root:
 
 ```sh
-node sandbox-redteam.mjs init
-node sandbox-redteam.mjs list
-node sandbox-redteam.mjs add OpenShell
-node sandbox-redteam.mjs add microsoft/openvmm
-node sandbox-redteam.mjs add https://github.com/google/nsjail
-node sandbox-redteam.mjs scan OpenShell
-node sandbox-redteam.mjs scan microsoft/openvmm
+node compartment-redteam.mjs init
+node compartment-redteam.mjs list
+node compartment-redteam.mjs add OpenShell
+node compartment-redteam.mjs add microsoft/openvmm
+node compartment-redteam.mjs add https://github.com/google/nsjail
+node compartment-redteam.mjs scan OpenShell
+node compartment-redteam.mjs scan microsoft/openvmm
 ```
 
 Equivalent npm scripts are `npm run init`, `npm run add -- <selector>`,
@@ -41,7 +41,7 @@ are rejected. There is no automatic GitHub search or guessing.
 
 ## Start Investigating
 
-In Copilot Chat choose **Sandbox Red Team Campaign** and say:
+In Copilot Chat choose **Compartment Red Team Campaign** and say:
 
 ```text
 Investigate OpenShell using its latest source, then write the source investigation report.
@@ -73,7 +73,7 @@ reports/<run-id>/              Baselines, reports, cases and per-run workspace
 ```
 
 All three top-level directories are git-ignored. The CLI launcher is
-`sandbox-redteam.mjs` at the repository root, outside ignored `bin/`.
+`compartment-redteam.mjs` at the repository root, outside ignored `bin/`.
 Legacy `checkouts/` and `runs/` remain ignored and are not deleted or migrated
 automatically. This prevents accidental normal
 Git additions, not deliberate `git add -f`, disclosure or filesystem access.
@@ -81,9 +81,9 @@ New registrations are local; promote reviewed public mappings to the maintained
 registry separately when they should be shared with other users.
 
 ```sh
-node sandbox-redteam.mjs clean OpenShell
-node sandbox-redteam.mjs clean OpenShell --yes
-node sandbox-redteam.mjs clean all --yes
+node compartment-redteam.mjs clean OpenShell
+node compartment-redteam.mjs clean OpenShell --yes
+node compartment-redteam.mjs clean all --yes
 ```
 
 Cleanup deletes whole disposable clones rather than guessing which files are

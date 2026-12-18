@@ -54,7 +54,7 @@ jobs:
           node-version: "22"
       - name: Framework validation and tests
         run: |
-          node sandbox-redteam.mjs validate
+          node compartment-redteam.mjs validate
           npm test
       - name: Secret scan
         uses: gitleaks/gitleaks-action@v2

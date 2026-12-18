@@ -8,7 +8,7 @@ user-invocable: false
 
 Use this skill to find deeper issues by running several model team shapes over
 the same frozen source and turning their leads into verified cases. The runner is
-`node sandbox-redteam.mjs team ...` ([quick start](../../../docs/multi-model-quickstart.md)).
+`node compartment-redteam.mjs team ...` ([quick start](../../../docs/multi-model-quickstart.md)).
 The evidence base is the imported research in
 [team composition](../../../docs/Agent_Team_Composition_Research.md),
 [team design](../redteam-team-design/SKILL.md),

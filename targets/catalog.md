@@ -103,8 +103,8 @@ embedded version.
 
 ## Adding Targets
 
-For immediate use run `node bin/sandbox-redteam.mjs add owner/repo` followed by
-`node bin/sandbox-redteam.mjs scan owner/repo`, or scan a GitHub URL directly.
+For immediate use run `node compartment-redteam.mjs add owner/repo` followed by
+`node compartment-redteam.mjs scan owner/repo`, or scan a GitHub URL directly.
 No catalog edit, KB record or workspace edit is needed: new targets get a local
 registration and per-run workspace, then the agent derives a provisional profile.
 See [managed targets](../docs/managed-targets.md).

@@ -30,7 +30,7 @@ test('validation works without sibling clones and never scans managed target doc
   }
   await writeFile(path.join(root, 'targets', 'repositories.json'), '[]');
   await writeFile(path.join(root, 'targets', 'catalog.md'), '## Targets\n');
-  await writeFile(path.join(root, 'sandbox-redteaming.code-workspace'), '{"folders":[]}');
+  await writeFile(path.join(root, 'compartment-redteam.code-workspace'), '{"folders":[]}');
   await writeFile(path.join(root, 'README.md'), '[optional sibling](../missing-target/README.md)');
   await writeFile(path.join(root, 'checkouts', 'untrusted', 'README.md'), '[broken target link](missing.md)');
   await writeFile(path.join(root, 'bin', 'untrusted', 'README.md'), '[broken clone link](missing.md)');

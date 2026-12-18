@@ -1,4 +1,4 @@
-# sandbox-redteaming
+# compartment-redteam
 
 A framework for finding logic and systemic trust-boundary vulnerabilities in
 isolation compartments: process and container sandboxes, VMs and microVMs,
@@ -68,10 +68,10 @@ for the multi-model design.
 Requires Node.js 22+ and Git. Check the repository and see the registered targets:
 
 ```console
-$ node sandbox-redteam.mjs validate
+$ node compartment-redteam.mjs validate
 Checked 194 internal links, 53 skills, 21 catalog targets; skipped 334 optional sibling links.
 
-$ node sandbox-redteam.mjs list
+$ node compartment-redteam.mjs list
 [
   { "id": "openshell", "name": "OpenShell", "repository": "https://github.com/NVIDIA/OpenShell" },
   { "id": "firecracker", "name": "firecracker", "repository": "https://github.com/firecracker-microvm/firecracker" },
@@ -79,7 +79,7 @@ $ node sandbox-redteam.mjs list
 ]
 ```
 
-Then open this folder in VS Code, select **Sandbox Red Team Campaign** in Copilot
+Then open this folder in VS Code, select **Compartment Red Team Campaign** in Copilot
 Chat and ask, for example:
 
 ```text
@@ -152,7 +152,7 @@ implemented. Model output stays an unverified, partial-coverage lead.
 Validating the example job is offline:
 
 ```console
-$ node sandbox-redteam.mjs team validate templates/teams.example.json openshell-source
+$ node compartment-redteam.mjs team validate templates/teams.example.json openshell-source
 {
   "jobId": "openshell-source",
   "target": "OpenShell",
@@ -171,27 +171,27 @@ Copy the template to `.sandbox/teams.json`, set each endpoint and its API-key
 environment variable, then plan, inspect and approve:
 
 ```sh
-node sandbox-redteam.mjs team plan .sandbox/teams.json openshell-source   # prints run id and plan hash
-node sandbox-redteam.mjs team run <run-id> --approve <plan-hash>          # sends the frozen packet
-node sandbox-redteam.mjs team results <run-id>
+node compartment-redteam.mjs team plan .sandbox/teams.json openshell-source   # prints run id and plan hash
+node compartment-redteam.mjs team run <run-id> --approve <plan-hash>          # sends the frozen packet
+node compartment-redteam.mjs team results <run-id>
 ```
 
 ## Run a Campaign
 
 For managed, on-demand checkouts, open this repository folder, select
-**Sandbox Red Team Campaign**, and say `Scan OpenShell` or `Scan owner/repo`.
+**Compartment Red Team Campaign**, and say `Scan OpenShell` or `Scan owner/repo`.
 The agent clones or refreshes the selected target's latest default branch in
 `bin/<target-id>/` and continues a source investigation. Requests such as
 `Investigate OpenShell` use the same preparation workflow as `Scan OpenShell`.
 New targets do not need a hand-written catalog entry or profile first.
 
 ```sh
-node sandbox-redteam.mjs init
-node sandbox-redteam.mjs add containers/crun
-node sandbox-redteam.mjs scan OpenShell
-node sandbox-redteam.mjs scan https://github.com/containers/crun
-node sandbox-redteam.mjs clean OpenShell        # preview
-node sandbox-redteam.mjs clean OpenShell --yes  # delete disposable clone
+node compartment-redteam.mjs init
+node compartment-redteam.mjs add containers/crun
+node compartment-redteam.mjs scan OpenShell
+node compartment-redteam.mjs scan https://github.com/containers/crun
+node compartment-redteam.mjs clean OpenShell        # preview
+node compartment-redteam.mjs clean OpenShell --yes  # delete disposable clone
 ```
 
 The `scan` command prepares the investigation and prints the agent continuation
@@ -207,10 +207,10 @@ Existing `runs/` and `checkouts/` are retained as legacy local artifacts.
 The original multi-root workflow remains available for existing sibling checkouts:
 
 1. In VS Code choose **File > Open Workspace from File...** and open
-   [sandbox-redteaming.code-workspace](sandbox-redteaming.code-workspace). It
+   [compartment-redteam.code-workspace](compartment-redteam.code-workspace). It
    adds this repository and every target checkout as workspace roots so the
    agent and skills under `.github` are discovered.
-2. In Copilot Chat select **Sandbox Red Team Campaign**.
+2. In Copilot Chat select **Compartment Red Team Campaign**.
 3. Send a request, for example:
 
    ```text
@@ -226,7 +226,7 @@ Results go to `reports/<UTC-timestamp>/` (git-ignored, not access-controlled):
 
 | Path | Purpose |
 |---|---|
-| [.github/agents/sandbox-redteam.agent.md](.github/agents/sandbox-redteam.agent.md) | The campaign agent: mission, skill routing, KB tools, guardrails, workflow, output contract |
+| [.github/agents/compartment-redteam.agent.md](.github/agents/compartment-redteam.agent.md) | The campaign agent: mission, skill routing, KB tools, guardrails, workflow, output contract |
 | [.github/skills](.github/skills) | 53 skills (see below); pack indexes and gate tools in `_packs/` |
 | [.github/skills/sandbox-vuln-kb](.github/skills/sandbox-vuln-kb) | Public sandbox vulnerability knowledge base: 142 products, 62 vulnerabilities and incidents, 159 papers and tools, taxonomy, compartment model and CBSS scorer, query, feed and MCP scripts |
 | [.github/prompts/sandbox-skills.prompt.md](.github/prompts/sandbox-skills.prompt.md) | Maintenance procedure for skills, KB and gates |
@@ -237,7 +237,7 @@ Results go to `reports/<UTC-timestamp>/` (git-ignored, not access-controlled):
 | [research/architecture-comparison.md](research/architecture-comparison.md) | Cross-target comparison of isolation models, interfaces, boundaries, dependencies and recurring risks |
 | [docs](docs) | Architecture, managed targets, multi-model design and quick start, default models, team-composition research |
 | [templates](templates) | Report, case and team-configuration templates |
-| [sandbox-redteam.mjs](sandbox-redteam.mjs) | Helper CLI: `init`, `add`, `list`, `scan`, `clean`, `validate`, `validate-cases`, `baseline`, `inventory`, `team` |
+| [compartment-redteam.mjs](compartment-redteam.mjs) | Helper CLI: `init`, `add`, `list`, `scan`, `clean`, `validate`, `validate-cases`, `baseline`, `inventory`, `team` |
 | [src](src), [test](test) | CLI library code and unit tests |
 
 ### Skills
@@ -265,10 +265,10 @@ Requires Node.js 22 or later; no dependencies.
 
 ```sh
 npm test                                         # unit tests
-node sandbox-redteam.mjs validate            # links, agent/skill frontmatter, catalog and workspace coverage
-node sandbox-redteam.mjs validate-cases reports/<campaign>/<target>/cases.json
-node sandbox-redteam.mjs baseline gvisor vmm # HEAD, shallow state, dirty paths, manifest hashes (JSON)
-node sandbox-redteam.mjs inventory ../nsjail # manifest hashes for one directory
+node compartment-redteam.mjs validate            # links, agent/skill frontmatter, catalog and workspace coverage
+node compartment-redteam.mjs validate-cases reports/<campaign>/<target>/cases.json
+node compartment-redteam.mjs baseline gvisor vmm # HEAD, shallow state, dirty paths, manifest hashes (JSON)
+node compartment-redteam.mjs inventory ../nsjail # manifest hashes for one directory
 ```
 
 `baseline` accepts target names, isolation classes from the catalog, or `all`.

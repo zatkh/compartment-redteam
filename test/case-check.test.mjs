@@ -125,7 +125,7 @@ test('CLI validates artifacts and exits nonzero for contradictory results', asyn
   const directory = await mkdtemp(path.join(os.tmpdir(), 'redteam-cases-'));
   context.after(() => rm(directory, { recursive: true, force: true }));
   const file = path.join(directory, 'cases.json');
-  const cli = fileURLToPath(new URL('../sandbox-redteam.mjs', import.meta.url));
+  const cli = fileURLToPath(new URL('../compartment-redteam.mjs', import.meta.url));
   const run = promisify(execFile);
   const artifact = fixture();
   await writeFile(file, JSON.stringify(artifact));

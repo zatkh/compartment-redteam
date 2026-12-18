@@ -1,18 +1,18 @@
 {
-  "name": "sandbox-redteaming",
+  "name": "compartment-redteam",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
-    "init": "node sandbox-redteam.mjs init",
-    "add": "node sandbox-redteam.mjs add",
-    "list": "node sandbox-redteam.mjs list",
-    "scan": "node sandbox-redteam.mjs scan",
-    "clean": "node sandbox-redteam.mjs clean",
+    "init": "node compartment-redteam.mjs init",
+    "add": "node compartment-redteam.mjs add",
+    "list": "node compartment-redteam.mjs list",
+    "scan": "node compartment-redteam.mjs scan",
+    "clean": "node compartment-redteam.mjs clean",
     "test": "node --test test/*.test.mjs",
-    "validate": "node sandbox-redteam.mjs validate",
-    "baseline": "node sandbox-redteam.mjs baseline",
-    "inventory": "node sandbox-redteam.mjs inventory"
+    "validate": "node compartment-redteam.mjs validate",
+    "baseline": "node compartment-redteam.mjs baseline",
+    "inventory": "node compartment-redteam.mjs inventory"
   }
 }

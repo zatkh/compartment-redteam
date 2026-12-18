@@ -482,12 +482,12 @@ remain explicitly assumption-dependent, not a completeness certificate.
 These are the intended user interface, not currently available CLI commands:
 
 ```sh
-node sandbox-redteam.mjs team validate security-teams.yaml
-node sandbox-redteam.mjs team plan security-teams.yaml --job openshell-boundaries
-node sandbox-redteam.mjs team run reports/<run-id>/plan.preview.json
-node sandbox-redteam.mjs team resume <run-id>
-node sandbox-redteam.mjs team results <run-id>
-node sandbox-redteam.mjs team compare security-teams.yaml --experiment openshell-team-shapes
+node compartment-redteam.mjs team validate security-teams.yaml
+node compartment-redteam.mjs team plan security-teams.yaml --job openshell-boundaries
+node compartment-redteam.mjs team run reports/<run-id>/plan.preview.json
+node compartment-redteam.mjs team resume <run-id>
+node compartment-redteam.mjs team results <run-id>
+node compartment-redteam.mjs team compare security-teams.yaml --experiment openshell-team-shapes
 ```
 
 `plan` writes `plan.preview.json` and shows proposed members, unit assignments,

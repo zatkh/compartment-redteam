@@ -252,7 +252,7 @@ test('CLI validates configuration, rejects unapproved execution and unsafe resul
   const file = path.join(fx.root, 'teams.json');
   await writeFile(file, JSON.stringify(config()));
   const run = promisify(execFile);
-  const cli = fileURLToPath(new URL('../sandbox-redteam.mjs', import.meta.url));
+  const cli = fileURLToPath(new URL('../compartment-redteam.mjs', import.meta.url));
   const result = await run(process.execPath, [cli, 'team', 'validate', file, 'audit']);
   assert.equal(JSON.parse(result.stdout).members.length, 4);
   await assert.rejects(run(process.execPath, [cli, 'team', 'run', 'missing']), error => /Usage:/.test(error.stderr));

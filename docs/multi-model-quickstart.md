@@ -9,7 +9,7 @@ Requires Node.js 22+ and Git. There are no additional npm or Python dependencies
 ## Configure a Group
 
 Start with [the example configuration](../templates/teams.example.json). Put a
-working local configuration under ignored `.sandbox/`, after `node sandbox-redteam.mjs init`.
+working local configuration under ignored `.sandbox/`, after `node compartment-redteam.mjs init`.
 Edit it in your editor. Never put API keys in the file; `api_key_env` names the
 environment variable from which the runner reads the key at execution time.
 Set those variables directly in your terminal, not in chat or tracked scripts.
@@ -70,8 +70,8 @@ than being silently ignored.
 Run from the framework root, using your configured local file:
 
 ```sh
-node sandbox-redteam.mjs team validate .sandbox/teams.json openshell-source
-node sandbox-redteam.mjs team plan .sandbox/teams.json openshell-source
+node compartment-redteam.mjs team validate .sandbox/teams.json openshell-source
+node compartment-redteam.mjs team plan .sandbox/teams.json openshell-source
 ```
 
 `validate` is offline. `plan` registers the selected repository, clones it into
@@ -86,8 +86,8 @@ run ID and SHA-256 approval hash. Only after approving the selected source's
 disclosure, endpoints, model policies and potential charges, execute:
 
 ```sh
-node sandbox-redteam.mjs team run <run-id> --approve <plan-hash>
-node sandbox-redteam.mjs team results <run-id>
+node compartment-redteam.mjs team run <run-id> --approve <plan-hash>
+node compartment-redteam.mjs team results <run-id>
 ```
 
 The explicit hash is a local human approval mechanism, not a signed enterprise

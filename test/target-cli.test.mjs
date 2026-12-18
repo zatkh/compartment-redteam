@@ -12,8 +12,8 @@ test('public CLI initializes, registers, lists and previews cleanup without touc
   const root = await mkdtemp(path.join(os.tmpdir(), 'sandbox-cli-'));
   context.after(() => rm(root, { recursive: true, force: true }));
   const source = fileURLToPath(new URL('../', import.meta.url));
-  for (const entry of ['src', 'sandbox-redteam.mjs', 'targets', '.gitignore']) await cp(path.join(source, entry), path.join(root, entry), { recursive: true });
-  const cli = (...args) => run(process.execPath, [path.join(root, 'sandbox-redteam.mjs'), ...args]);
+  for (const entry of ['src', 'compartment-redteam.mjs', 'targets', '.gitignore']) await cp(path.join(source, entry), path.join(root, entry), { recursive: true });
+  const cli = (...args) => run(process.execPath, [path.join(root, 'compartment-redteam.mjs'), ...args]);
   await cli('init');
   await cli('add', 'example/new-sandbox');
   const listed = JSON.parse((await cli('list')).stdout);
@@ -22,11 +22,11 @@ test('public CLI initializes, registers, lists and previews cleanup without touc
   assert.equal(JSON.parse((await cli('clean')).stdout).dryRun, true);
   await assert.rejects(cli('clean', 'OpenShell', '--yes'), error => error.code === 1 && /ownership receipt/.test(error.stderr));
   await assert.rejects(cli('add', 'unregistered-name'), error => error.code === 1 && /Unknown sandbox/.test(error.stderr));
-  await assert.rejects(cli('clean', '--force'), error => error.code === 1);
+  await assert.rejects(cli('clean', '--force'), error => error.code === 2 && /Usage:/.test(error.stderr));
   await run('git', ['init', root]);
   await mkdir(path.join(root, 'bin', 'fixture'));
   const ignored = await run('git', ['-C', root, 'check-ignore', 'bin/fixture/artifact.exe', '.sandbox/targets.json', 'reports/evidence.bin', 'runs/evidence.bin', 'checkouts/legacy/file']);
   assert.equal(ignored.stdout.trim().split(/\r?\n/).length, 5);
-  await assert.rejects(run('git', ['-C', root, 'check-ignore', 'sandbox-redteam.mjs']), error => error.code === 1);
+  await assert.rejects(run('git', ['-C', root, 'check-ignore', 'compartment-redteam.mjs']), error => error.code === 1);
   assert.equal(JSON.parse(await readFile(path.join(root, '.sandbox', 'targets.json'), 'utf8')).length, 1);
 });

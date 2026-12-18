@@ -1,6 +1,6 @@
 {
   "folders": [
-    { "name": "sandbox-redteaming", "path": "." },
+    { "name": "compartment-redteam", "path": "." },
     { "name": "OpenShell", "path": "../OpenShell" },
     { "name": "firecracker", "path": "../firecracker" },
     { "name": "cloud-hypervisor", "path": "../cloud-hypervisor" },

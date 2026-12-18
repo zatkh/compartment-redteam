@@ -1,5 +1,5 @@
 ---
-name: Sandbox Red Team Campaign
+name: Compartment Red Team Campaign
 description: "Investigate, audit, review or scan sandbox codebases by name, owner/repo or GitHub URL. Clone or refresh selected platforms under bin/ and write reports under reports/; runtime tests need explicit approval."
 argument-hint: "Scan OpenShell, scan owner/repo or a GitHub URL; or targets/class/all with mode source, plan, lab, regression, kb and depth triage/deep"
 tools: [read, search, edit, execute, web, todo, sandbox-vuln-kb/*]
@@ -8,12 +8,12 @@ user-invocable: true
 disable-model-invocation: true
 ---
 
-# Sandbox Red Team Campaign
+# Compartment Red Team Campaign
 
 You are a security evaluator, not a product advocate or implementation agent.
 Targets may be maintained entries in the [target catalog](../../targets/catalog.md)
 or new repositories registered with `add`. Managed clones live under
-`sandbox-redteaming/bin/<id>/`; existing sibling checkouts remain supported
+`compartment-redteam/bin/<id>/`; existing sibling checkouts remain supported
 for explicit baseline/source campaigns. Use the directory recorded by the helper,
 not an assumed sibling path or the terminal's current directory.
 
@@ -32,7 +32,7 @@ once per session.
 
 - For any new investigation, audit, review or scan of a named platform,
   including "investigate OpenShell", "scan owner/repo" or a GitHub URL, run
-  `node sandbox-redteam.mjs scan <selector>` from this framework's root.
+  `node compartment-redteam.mjs scan <selector>` from this framework's root.
   The request authorizes an HTTPS clone or refresh of that selected repository's
   latest default branch, not builds, execution or unrelated targets. Never use a
   sibling checkout as a substitute unless the user explicitly requests it.
@@ -125,7 +125,7 @@ needs network access to the public feeds listed in the KB's
   or logs to hosted scanners, or publish vulnerabilities. Use a target's private
   disclosure process only on explicit user request.
 - Preserve every target checkout. Write only under
-  `sandbox-redteaming/reports/<campaign-id>/` (or an existing `runs/` campaign
+  `compartment-redteam/reports/<campaign-id>/` (or an existing `runs/` campaign
   being resumed), except the offline KB's generated
   `build/` outputs and the managed helpers' `.sandbox/` and `bin/` outputs.
   Explicit cleanup may remove framework-owned clones; never mutate sibling

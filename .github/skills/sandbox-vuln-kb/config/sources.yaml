@@ -94,7 +94,7 @@ watch_repos:        # releases + security advisories + commits touching device e
   - coconut-svsm/svsm
   - UKGovernmentBEIS/sandbox_escape_bench
   - specular-org/Specular
-  # catalog targets checked out beside sandbox-redteaming
+  # catalog targets checked out beside compartment-redteam
   - NVIDIA/OpenShell
   - libkrun/libkrun
   - superradcompany/microsandbox

@@ -18,7 +18,7 @@ source-excerpt reviews, not the proposal's full orchestration or verification en
 flowchart TD
   U[User invokes agent once] --> A[Campaign agent<br/>.github/agents]
   A --> C[sandbox-campaign skill<br/>ledger, scheduling, resume]
-  C --> B[sandbox-redteam.mjs baseline<br/>git metadata + manifest hashes]
+  C --> B[compartment-redteam.mjs baseline<br/>git metadata + manifest hashes]
   A --> K[targets/catalog.md]
   K --> P[Target profiles<br/>targets/*.md]
   A --> R[research/architecture-comparison.md]
@@ -33,7 +33,7 @@ flowchart TD
 
 ### Agent
 
-[sandbox-redteam.agent.md](../.github/agents/sandbox-redteam.agent.md) defines
+[compartment-redteam.agent.md](../.github/agents/compartment-redteam.agent.md) defines
 the following:
 
 | Part | What it defines |
@@ -110,7 +110,7 @@ catalog target maps to a KB product record.
 
 ### Helper CLI
 
-[sandbox-redteam.mjs](../sandbox-redteam.mjs) uses only Node built-ins
+[compartment-redteam.mjs](../compartment-redteam.mjs) uses only Node built-ins
 and provides four assessment commands, plus the managed-target commands described below:
 
 | Command | What it does |

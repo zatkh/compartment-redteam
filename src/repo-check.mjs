@@ -94,7 +94,7 @@ export async function checkRepository(root) {
 
   const catalog = parseCatalog(await readFile(path.join(root, 'targets', 'catalog.md'), 'utf8'));
   const registered = (await loadTargets(root)).targets;
-  const workspace = JSON.parse(await readFile(path.join(root, 'sandbox-redteaming.code-workspace'), 'utf8'));
+  const workspace = JSON.parse(await readFile(path.join(root, 'compartment-redteam.code-workspace'), 'utf8'));
   const workspaceDirs = new Set(workspace.folders.map(folder => path.basename(folder.path)));
   for (const row of catalog) {
     if (!registered.some(target => target.name.toLowerCase() === row.name.toLowerCase())) problems.push(`catalog ${row.name}: missing repository mapping`);

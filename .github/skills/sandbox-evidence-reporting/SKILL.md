@@ -65,7 +65,7 @@ disposition and any prior report correction separately from execution results.
 
 ## Completion Gate
 
-Use schema version 3 and run `node sandbox-redteam.mjs validate-cases <cases.json>`.
+Use schema version 3 and run `node compartment-redteam.mjs validate-cases <cases.json>`.
 Record its result, depth and coverage state. The validator checks declared
 families, nine systems-analysis obligations and evidence consistency; it does
 not verify citation truth, discover omitted families, or authenticate approval.

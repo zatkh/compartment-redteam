@@ -1,6 +1,6 @@
 # OpenShell Evaluation Profile
 
-Target: the OpenShell directory beside sandbox-redteaming. Resolve paths from this file,
+Target: the OpenShell directory beside compartment-redteam. Resolve paths from this file,
 not from whichever terminal or workspace folder happens to be active.
 
 ## Required Inputs

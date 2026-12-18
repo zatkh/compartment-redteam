@@ -16,7 +16,7 @@ work still needs the approval gate in the runtime-evaluation skill.
    isolation classes from the [catalog](../../../targets/catalog.md) (for example
    `vmm`, `process-jail`), registered targets, `owner/repo`, GitHub URLs or `all`.
    For any new scan, investigation, audit or review of a platform, use
-   `node sandbox-redteam.mjs scan <selector>` and resume its returned run/brief.
+   `node compartment-redteam.mjs scan <selector>` and resume its returned run/brief.
    It clones or refreshes only the explicitly selected target into `bin/<id>/`,
    without builds, submodules or LFS downloads. Reject unknown bare names instead
    of guessing. See [managed targets](../../../docs/managed-targets.md).
@@ -28,8 +28,8 @@ work still needs the approval gate in the runtime-evaluation skill.
    `YYYYMMDDTHHMMSSZ` or the helper's timestamp plus random suffix. Never overwrite
    another campaign; when the helper prepared this run, populate its templates
    and advance its ledger rather than creating a second campaign.
-3. Run `node sandbox-redteam.mjs baseline <target...>` from the
-   sandbox-redteaming root when Node.js is available. It records the HEAD,
+3. Run `node compartment-redteam.mjs baseline <target...>` from the
+   compartment-redteam root when Node.js is available. It records the HEAD,
    shallow state, dirty paths and manifest hashes without executing target code.
    If it is unavailable, collect the same data with read-only git commands.
    Use the managed checkout returned by preparation. Sibling fallback is only for
