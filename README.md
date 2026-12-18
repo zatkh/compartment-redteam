@@ -65,7 +65,32 @@ for the multi-model design.
 
 ## Quick Start
 
-Requires Node.js 22+ and Git. Check the repository and see the registered targets:
+For local, text-only multi-model reviews, use **Python 3.12+ and Git**. The
+Python runner has no third-party dependencies and does not invoke Node.js.
+It connects to an OpenAI-compatible local model server such as Ollama or vLLM;
+model serving is a separate process, not an embedded inference engine.
+
+Start your model server, set the model IDs in
+[templates/teams.local.json](templates/teams.local.json), then run from this root:
+
+```sh
+python -m compartment_redteam team validate templates/teams.local.json local-source
+python -m compartment_redteam team plan templates/teams.local.json local-source --checkout .
+python -m compartment_redteam team run <run-id> --approve <plan-hash>
+python -m compartment_redteam team results <run-id>
+```
+
+The example selects only this repository's README as a smoke test. For a real
+review, change `files` and `focus` in your config and point `--checkout` to the
+target's existing local Git checkout. Planning never clones, refreshes or executes
+target code. Inspect the frozen plan before approving it. Audio and images are
+not supported. See [the Python quickstart](docs/python-quickstart.md).
+
+### Repository Management and Campaign Agent
+
+The existing repository-management CLI and its tests remain JavaScript and require
+Node.js 22+. They are not dependencies of the Python team runner. To check the
+repository and see the registered targets:
 
 ```console
 $ node compartment-redteam.mjs validate
@@ -152,7 +177,7 @@ implemented. Model output stays an unverified, partial-coverage lead.
 Validating the example job is offline:
 
 ```console
-$ node compartment-redteam.mjs team validate templates/teams.example.json openshell-source
+$ python -m compartment_redteam team validate templates/teams.example.json openshell-source
 {
   "jobId": "openshell-source",
   "target": "OpenShell",
@@ -171,10 +196,13 @@ Copy the template to `.sandbox/teams.json`, set each endpoint and its API-key
 environment variable, then plan, inspect and approve:
 
 ```sh
-node compartment-redteam.mjs team plan .sandbox/teams.json openshell-source   # prints run id and plan hash
-node compartment-redteam.mjs team run <run-id> --approve <plan-hash>          # sends the frozen packet
-node compartment-redteam.mjs team results <run-id>
+python -m compartment_redteam team plan .sandbox/teams.json openshell-source --checkout bin/openshell
+python -m compartment_redteam team run <run-id> --approve <plan-hash>
+python -m compartment_redteam team results <run-id>
 ```
+
+Python plans and approval hashes are separate from existing JavaScript plans.
+The JavaScript CLI remains available for earlier runs and repository management.
 
 ## Run a Campaign
 

@@ -1,5 +1,10 @@
 # Multi-Model Source Reviews
 
+For the native Python workflow with local models, use the
+[Python quickstart](python-quickstart.md). It requires no Node.js and supports
+keyless loopback endpoints. The instructions below describe the legacy
+JavaScript runner and its plan format, which remain available for earlier runs.
+
 The first version uses public APIs directly. No model conversion, fine-tuning,
 Hugging Face upload, model download or GPU server is required. A local serving
 endpoint is also supported if it implements the same API.

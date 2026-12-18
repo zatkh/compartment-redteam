@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "models": {
+    "local-coder": {
+      "model": "qwen2.5-coder:7b",
+      "family": "qwen",
+      "endpoint": "http://127.0.0.1:11434/v1/chat/completions"
+    },
+    "local-critic": {
+      "model": "deepseek-r1:8b",
+      "family": "deepseek",
+      "endpoint": "http://127.0.0.1:11434/v1/chat/completions"
+    }
+  },
+  "groups": {
+    "solo": { "code-analysis": ["local-coder"] },
+    "local-team": {
+      "code-analysis": ["local-coder"],
+      "logic-analysis": ["local-critic"]
+    },
+    "hunt-refute": {
+      "code-analysis": ["local-coder"],
+      "refutation": ["local-critic"]
+    }
+  },
+  "jobs": {
+    "local-source": {
+      "target": "local-checkout",
+      "mode": "source",
+      "group": "local-team",
+      "workflow": "independent-review-v1",
+      "files": ["README.md"],
+      "focus": "Identify missing source context and trust-boundary claims requiring implementation evidence. Do not treat documentation alone as proof of a bug.",
+      "max_output_tokens": 2048,
+      "timeout_seconds": 300
+    },
+    "local-hunt-refute": {
+      "extends": "local-source",
+      "group": "hunt-refute",
+      "workflow": "hunt-refute-v1"
+    }
+  }
+}

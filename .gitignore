@@ -7,6 +7,7 @@ node_modules/
 *.log
 .env*
 __pycache__/
+.venv/
 # private overlay material must never enter this repo
 *.internal.md
 leak_terms.txt
