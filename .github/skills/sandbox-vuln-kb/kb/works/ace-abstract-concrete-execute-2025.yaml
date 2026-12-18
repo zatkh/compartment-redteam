@@ -1,0 +1,33 @@
+id: ace-abstract-concrete-execute-2025
+type: work
+kind: system
+role: defends
+title: 'ACE: Abstract-Concrete-Execute'
+year: 2025
+venue: NDSS 2026, [arXiv 2504.20984](https://arxiv.org/abs/2504.20984
+status: curated
+summary: Plans abstractly from trusted information only, maps the plan to concrete apps, and checks it
+  with static IFC; apps run in Docker workers
+unique: Combines planning-time IFC with a real container boundary
+interface_text: Abstract planner is still an LLM; Docker is the execution boundary
+layer:
+- agent-harness
+- os-process
+primitive:
+- ext-harness
+code:
+  repos:
+  - escottrose01/ace-llm
+  license:
+  - none-found
+  project_status:
+  - active
+  text: escottrose01/ace-llm · no LICENSE seen ❓ · active
+links:
+- https://arxiv.org/abs/2504.20984
+- https://github.com/escottrose01/ace-llm
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Isolating AI agents: academic architectures'
+updated: '2026-11-26'

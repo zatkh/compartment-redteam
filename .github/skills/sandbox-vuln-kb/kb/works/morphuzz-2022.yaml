@@ -1,0 +1,31 @@
+id: morphuzz-2022
+type: work
+kind: tool
+role: finds-bugs
+title: Morphuzz
+year: 2022
+venue: USENIX Security, BU + Red Hat
+status: curated
+summary: 'Spec-free, coverage-guided device fuzzing: 33 devices, 110 crashes'
+unique: Needs no per-device spec; emits qtest reproducers
+interface_text: MMIO, PIO, DMA (QEMU, bhyve)
+layer:
+- vmm
+interface:
+- mmio-pio-dma
+discovery_method:
+- coverage-fuzzing
+code:
+  repos: []
+  license:
+  - GPLv2
+  project_status: []
+  text: Artefact VMs on Zenodo (GPLv2)
+links:
+- https://zenodo.org/record/5655839
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: 'yes'

@@ -1,0 +1,35 @@
+id: microsoft-confidential-sidecar-containers
+type: product
+kind: substrate
+name: microsoft/confidential-sidecar-containers
+owner: microsoft
+internal: false
+status: curated
+repo: https://github.com/microsoft/confidential-sidecar-containers
+license: MIT
+project_status: Slow
+primitive:
+- ext-tee
+layer:
+- tee
+tee_form:
+- confidential-vm
+tee_impl:
+- generic
+attack_surface:
+- attestation-quote
+- interrupt-injection
+- page-management
+- vc-ve-handler
+isolation:
+  mechanism: SEV-SNP attestation via AMD PSP; MAA secure key release
+role: Confidential ACI, Kata CC
+identifiers:
+  github:
+  - microsoft/confidential-sidecar-containers
+  keywords:
+  - confidential-sidecar-containers
+tags_source: auto
+sources:
+- 'seed review (Nov 2026): GitHub Repository Catalogue'
+updated: '2026-11-26'

@@ -1,0 +1,40 @@
+id: kata-containers-kata-containers
+type: product
+kind: substrate
+name: kata-containers/kata-containers
+owner: kata-containers
+internal: false
+status: curated
+repo: https://github.com/kata-containers/kata-containers
+license: Apache-2.0
+project_status: Active
+primitive:
+- P3
+layer:
+- vmm
+attack_surface:
+- credential-broker
+- egress-proxy
+- identity-endpoint
+- snapshot-restore
+- virtio-device
+- virtio-fs
+- vmm-api
+- vsock-guest-agent
+isolation:
+  mechanism: VM per pod (QEMU/CH/Firecracker/Dragonball)
+role: AKS Pod Sandboxing
+identifiers:
+  github:
+  - kata-containers/kata-containers
+  keywords:
+  - kata-containers
+  - kata containers
+  osv:
+  - ecosystem: Go
+    name: github.com/kata-containers/kata-containers/src/runtime
+    check: true
+tags_source: auto
+sources:
+- 'seed review (Nov 2026): GitHub Repository Catalogue'
+updated: '2026-11-26'

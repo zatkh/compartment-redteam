@@ -1,0 +1,36 @@
+id: replit
+type: product
+kind: industry-hosted
+name: Replit
+internal: false
+status: curated
+docs:
+- https://frontier.replit.com/sandbox-engine-microvms-part-1/
+primitive:
+- ext-runc
+layer:
+- os-process
+attack_surface:
+- container-hooks
+- credential-broker
+- egress-proxy
+- mojo-ipc
+- privileged-local-service
+- procfs-mount
+- syscall
+isolation:
+  mechanism: Cloud Hypervisor microVM on KVM with runc inside; tinyconfig guest kernel; unprivileged VMM;
+    eBPF + LSM monitor
+  network_and_secrets: Host-side proxy checks SNI and filters DNS (the guest cannot disable it); credential
+    broker; package-registry firewall
+unique: Publicly migrated off shared-kernel containers; memory snapshots for warm pools; copy-on-write
+  forks
+identifiers:
+  github: []
+  keywords:
+  - replit
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

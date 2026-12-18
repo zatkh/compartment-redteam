@@ -1,0 +1,10 @@
+{"DocumentTitle": {"Value": "TEST FIXTURE"},
+ "ProductTree": {"FullProductName": [{"ProductID": "11111", "Value": "Windows Server 2099"}, {"ProductID": "22222", "Value": "Microsoft Edge (Chromium-based)"}]},
+ "Vulnerability": [
+  {"CVE": "CVE-2099-0004", "Title": {"Value": "Windows Hyper-V Remote Code Execution Vulnerability"},
+   "Notes": [{"Type": 2, "Value": "<p>A guest VM can send crafted VMBus messages to the root partition.</p>"}],
+   "ProductStatuses": [{"ProductID": ["11111"], "Type": 3}], "CWE": [{"ID": "CWE-125", "Value": "Out-of-bounds Read"}]},
+  {"CVE": "CVE-2099-0005", "Title": {"Value": "Microsoft Edge (Chromium-based) Security Feature Bypass Vulnerability"},
+   "Notes": [], "ProductStatuses": [{"ProductID": ["22222"], "Type": 3}]},
+  {"CVE": "CVE-2099-0006", "Title": {"Value": "Windows Print Spooler Elevation of Privilege Vulnerability"},
+   "Notes": [], "ProductStatuses": [{"ProductID": ["11111"], "Type": 3}]}]}

@@ -1,0 +1,36 @@
+id: coin-attacks-2020
+type: work
+kind: tool
+role: finds-bugs
+title: COIN attacks
+year: 2020
+venue: ASPLOS
+status: curated
+summary: 'Tests Concurrent, Order, Input and Nested calls: 52 bugs in 10 projects'
+unique: The taxonomy carries over to Mojo, VMBus and MCP
+interface_text: ECALL/OCALL
+layer:
+- tee
+tee_form:
+- enclave
+tee_impl:
+- intel-sgx
+interface:
+- enclave-export
+discovery_method:
+- coverage-fuzzing
+code:
+  repos:
+  - mustakimur/COIN-Attacks
+  license:
+  - GPL-3.0
+  project_status: []
+  text: mustakimur/COIN-Attacks · GPL-3.0 + conditions
+links:
+- https://github.com/mustakimur/COIN-Attacks
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: 'no'

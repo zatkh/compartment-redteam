@@ -1,0 +1,38 @@
+id: teerex-sgxfuzz-2020
+type: work
+kind: tool
+role: finds-bugs
+title: TeeRex; SGXFuzz
+year: 2020
+venue: 2022, USENIX Security
+status: curated
+summary: Symbolic execution and binary-only fuzzing found bugs in Intel, Baidu, WolfSSL and fingerprint-vendor enclaves
+  (79 bugs in 30 enclaves for SGXFuzz)
+unique: No SGX hardware needed; PoCs double as benchmarks
+interface_text: Host-to-enclave pointers; nested ECALL structures
+layer:
+- tee
+tee_form:
+- enclave
+tee_impl:
+- intel-sgx
+interface:
+- enclave-export
+discovery_method:
+- coverage-fuzzing
+code:
+  repos:
+  - uni-due-syssec/teerex-exploits
+  - uni-due-syssec/sgxfuzz
+  license: []
+  project_status: []
+  text: uni-due-syssec/teerex-exploits (PoCs); uni-due-syssec/sgxfuzz (mixed licences)
+links:
+- https://github.com/uni-due-syssec/teerex-exploits
+- https://github.com/uni-due-syssec/sgxfuzz
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: 'yes'

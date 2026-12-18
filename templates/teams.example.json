@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "models": {
+    "foundation-sec": {
+      "endpoint": "http://127.0.0.1:8001/v1/chat/completions",
+      "model": "fdtn-ai/Foundation-Sec-1.1-8B-Instruct",
+      "family": "cisco",
+      "api_key_env": "FOUNDATION_SEC_API_KEY"
+    },
+    "deepseek-flash": {
+      "endpoint": "https://router.huggingface.co/v1/chat/completions",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "family": "deepseek",
+      "api_key_env": "HF_TOKEN"
+    },
+    "ergo": {
+      "endpoint": "https://router.huggingface.co/v1/chat/completions",
+      "model": "Amazon-FMR/Ergo",
+      "family": "amazon",
+      "api_key_env": "HF_TOKEN"
+    },
+    "glm-flash": {
+      "endpoint": "https://router.huggingface.co/v1/chat/completions",
+      "model": "zai-org/GLM-5.3-Flash",
+      "family": "glm",
+      "api_key_env": "HF_TOKEN"
+    },
+    "mimo-flash": {
+      "endpoint": "https://router.huggingface.co/v1/chat/completions",
+      "model": "XiaomiMiMo/MiMo-V2.6-Flash-RL",
+      "family": "mimo",
+      "api_key_env": "HF_TOKEN"
+    },
+    "hy4": {
+      "endpoint": "http://127.0.0.1:8002/v1/chat/completions",
+      "model": "tencent/Hy4-preview-FP8",
+      "family": "hunyuan",
+      "api_key_env": "HY4_API_KEY"
+    },
+    "gpt-oss-120b": {
+      "endpoint": "https://router.huggingface.co/v1/chat/completions",
+      "model": "openai/gpt-oss-120b",
+      "family": "gpt-oss",
+      "api_key_env": "HF_TOKEN"
+    },
+    "qwen3-32b": {
+      "endpoint": "https://router.huggingface.co/v1/chat/completions",
+      "model": "Qwen/Qwen3-32B",
+      "family": "qwen",
+      "api_key_env": "HF_TOKEN"
+    },
+    "qwen-coder": {
+      "endpoint": "https://router.huggingface.co/v1/chat/completions",
+      "model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "family": "qwen",
+      "api_key_env": "HF_TOKEN"
+    },
+    "devstral-small": {
+      "endpoint": "http://127.0.0.1:8003/v1/chat/completions",
+      "model": "mistralai/Devstral-Small-2507",
+      "family": "mistral",
+      "api_key_env": "DEVSTRAL_API_KEY"
+    }
+  },
+  "groups": {
+    "boundary-team": {
+      "code-analysis": ["deepseek-flash", "qwen-coder"],
+      "logic-analysis": ["glm-flash"],
+      "fuzzing": ["gpt-oss-120b"]
+    },
+    "solo": {
+      "code-analysis": ["deepseek-flash"]
+    }
+  },
+  "jobs": {
+    "openshell-source": {
+      "target": "OpenShell",
+      "group": "boundary-team",
+      "workflow": "independent-review-v1",
+      "mode": "source",
+      "files": ["crates/openshell-server/src/lib.rs"],
+      "focus": "Review these excerpts for missing identity binding, authorization, lifecycle and failure-path checks. Identify omitted callers and tests as coverage gaps.",
+      "max_output_tokens": 2000,
+      "timeout_seconds": 120
+    }
+  }
+}

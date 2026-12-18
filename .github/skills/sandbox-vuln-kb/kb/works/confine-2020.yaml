@@ -1,0 +1,36 @@
+id: confine-2020
+type: work
+kind: system
+role: isolates
+title: Confine
+year: 2020
+venue: RAID
+status: curated
+summary: Static analysis generates per-container seccomp profiles; the temporal variant tightens filters
+  after start-up
+unique: Disabled at least 145 of 326 syscalls in over half of 150 images, neutralising 51 kernel CVEs
+interface_text: seccomp allow-list
+layer:
+- os-process
+interface:
+- command-allowlist
+- syscall
+primitive:
+- ext-gvisor
+code:
+  repos:
+  - shamedgh/confine
+  - shamedgh/temporal-specialization
+  license:
+  - MIT
+  project_status:
+  - dormant
+  text: shamedgh/confine · MIT · dormant; shamedgh/temporal-specialization · licence ❓
+links:
+- https://github.com/shamedgh/confine
+- https://github.com/shamedgh/temporal-specialization
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): User-space kernels and syscall-surface reduction'
+updated: '2026-11-26'

@@ -1,0 +1,35 @@
+id: specular-2025
+type: work
+kind: tool
+role: finds-bugs
+title: Specular
+year: 2025
+venue: formerly Specula, 2025–26
+status: curated
+summary: Coding agents write TLA+ specs and invariants from code, model-check them, then reproduce violations
+  in the real code
+unique: Ships agent skills and MCP tools; not yet tried on sandbox brokers
+interface_text: Concurrent and distributed protocol logic
+layer:
+- control-plane
+- vmm
+- hypervisor
+discovery_method:
+- formal-model-checking
+- llm-assisted
+code:
+  repos:
+  - specular-org/Specular
+  license:
+  - Apache-2.0
+  - MIT
+  project_status: []
+  text: specular-org/Specular · Apache-2.0 (earlier MIT) · v1.5.0 Nov 2026
+links:
+- https://github.com/specular-org/Specular
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: 'yes'

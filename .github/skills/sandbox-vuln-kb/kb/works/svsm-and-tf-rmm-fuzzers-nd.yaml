@@ -1,0 +1,33 @@
+id: svsm-and-tf-rmm-fuzzers-nd
+type: work
+kind: tool
+role: finds-bugs
+title: SVSM and TF-RMM fuzzers
+status: curated
+summary: cargo-fuzz and AFL++ harnesses for the security monitors themselves
+interface_text: Monitor ABIs
+layer:
+- tee
+tee_form:
+- confidential-vm
+tee_impl:
+- amd-sev-snp
+- arm-cca
+discovery_method:
+- coverage-fuzzing
+code:
+  repos:
+  - coconut-svsm/svsm
+  - TF-RMM/tf-rmm
+  license: []
+  project_status: []
+  text: In coconut-svsm/svsm and TF-RMM/tf-rmm
+links:
+- https://github.com/coconut-svsm/svsm
+- https://github.com/TF-RMM/tf-rmm
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: 'yes'

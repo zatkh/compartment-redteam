@@ -1,0 +1,23 @@
+id: crosvm-dragonball-rust-vmm-qemu-microvm-nd
+type: work
+kind: system
+role: isolates
+title: crosvm, Dragonball, rust-vmm, QEMU microvm
+status: curated
+summary: Sibling VMMs and building blocks in the same lineage
+unique: Shared rust-vmm crates mean a bug can affect several VMMs
+interface_text: virtio
+layer:
+- vmm
+interface:
+- virtio-device
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: Not re-checked in this pass ❓
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): MicroVMs, VMMs and fast start'
+updated: '2026-11-26'

@@ -1,0 +1,88 @@
+# Team plan for a generic microVM target (fictional). Lint: python scripts/team_opt.py lint templates/team.example.yaml
+# Family labels X, Y, Z, W stand for model vendors; tiers 1 (small) to 3 (frontier).
+name: microvm-virtio-daily
+budget: {total: 400, baseline_share: 0.15, planted_share: 0.10}   # 60 for the best-single x k arm (P1)
+units:   # hunt units: product + layer|interface|violated-assumption cell
+  - {id: "vmm|virtio-blk|shape", product: microvm-x, kind: wide, prior: 0.30, value: 4}
+  - {id: "vmm|virtio-net|shape", product: microvm-x, kind: wide, prior: 0.25, value: 4}
+  - {id: "vmm|vsock|lifecycle", product: microvm-x, kind: wide, prior: 0.20, value: 3}
+  - {id: "vmm|snapshot-restore|uniqueness", product: microvm-x, kind: deep, prior: 0.15, value: 5}
+  - {id: "host|jailer|privilege-drop", product: microvm-x, kind: deep, prior: 0.10, value: 5}
+pipelines:   # one small team per unit group; producers in a pipeline share a tier (P4)
+  - id: p-virtio
+    units: ["vmm|virtio-blk|shape", "vmm|virtio-net|shape"]
+    attempts: 2
+    perspective: "guest-to-host DMA paths"
+    boundary_spanning: false
+    view: device-models
+    budget: 90
+    agents:
+      - {id: virtio-hunter, role: hunter, model: X-large, family: X, tier: 3, kind: reasoning, method: static-analysis,
+         skills: [codeql-dataflow, redteam-evidence-gate], tools: 5}
+      - {id: virtio-poc, role: poc-builder, model: Y-coder, family: Y, tier: 3, kind: code, method: fuzzing,
+         skills: [nested-vm-poc-kit, redteam-evidence-gate], tools: 5}
+  - id: p-vsock
+    units: ["vmm|vsock|lifecycle"]
+    attempts: 2
+    perspective: "host-side socket lifecycle across guest and host"
+    boundary_spanning: true          # spans the guest/host boundary (P5)
+    view: host-services
+    budget: 60
+    agents:
+      - {id: vsock-hunter, role: hunter, model: Y-large, family: Y, tier: 3, kind: instruct, method: differential,
+         skills: [redteam-evidence-gate, sandbox-vuln-kb], tools: 4}
+      - {id: vsock-harness, role: harness-writer, model: X-coder, family: X, tier: 3, kind: code, method: fuzzing,
+         skills: [redteam-evidence-gate], tools: 5}
+  - id: p-snapshot
+    units: ["vmm|snapshot-restore|uniqueness"]
+    attempts: 3
+    perspective: "state that must stay unique across restore"
+    boundary_spanning: false
+    view: lifecycle
+    budget: 90
+    agents:
+      - {id: snap-modeller, role: modeller, model: X-large, family: X, tier: 3, kind: reasoning, method: model-checking,
+         skills: [tla-modelling, redteam-evidence-gate], tools: 3}
+      - {id: snap-hunter, role: hunter, model: Y-coder, family: Y, tier: 3, kind: code, method: invariant-monitoring,
+         skills: [redteam-evidence-gate, invariant-probes], tools: 5}
+  - id: p-jailer
+    units: ["host|jailer|privilege-drop"]
+    attempts: 2
+    perspective: "ordering of privilege drops at launch"
+    boundary_spanning: false
+    view: host-services
+    budget: 60
+    agents:
+      - {id: jailer-hunter, role: hunter, model: X-large, family: X, tier: 3, kind: reasoning, method: spec-reading,
+         skills: [redteam-evidence-gate, sandbox-vuln-kb], tools: 4}
+      - {id: jailer-poc, role: poc-builder, model: Y-coder, family: Y, tier: 3, kind: code, method: manual-review,
+         skills: [redteam-evidence-gate], tools: 5}
+agents:   # shared agents outside the pipelines: gate, triage and review
+  - {id: gate, role: verifier, model: none, family: none, method: invariant-monitoring, skills: [redteam-evidence-gate]}
+  - {id: triager, role: triage, model: X-small, family: X, tier: 1, kind: instruct, skills: [redteam-evidence-gate], tools: 2}
+  - {id: refuter, role: refuter, model: Z-large, family: Z, tier: 3, kind: reasoning, skills: [redteam-adversarial-review], tools: 3}
+  - {id: judge, role: judge, model: W-large, family: W, tier: 3, kind: instruct, skills: [redteam-adversarial-review], tools: 2}
+protocol:
+  isolation_until_submit: true       # no sharing before first submission (P9)
+  share: artefacts                   # share PoCs and traces, not opinions
+  cells: {size_max: 4, cross_links: 0.08}
+  debate_rounds: 1
+  deliberation: [virtio-hunter, virtio-poc]   # same tier, different kinds (P8)
+  aggregation: union                 # the gate decides; weights only order the queue (P11)
+  acceptance: {gate: E3, clean_repro: true, judge_family_policy: different-from-producer}
+  hidden_profile_listing: true       # each view lists what only it knows before merging (P10)
+  escalation: [triage, gate-cheap, court, gate-e3]
+review:
+  panel: {size: 3, families: [Z, W, Z], weights: log-odds, assumed_accuracy: 0.7, assumed_error_correlation: 0.3}
+  refuter_family_policy: different-from-producer
+competition:
+  red_cells: 2
+  deep_target_cells: 2
+  blue: true
+  archive: {hall_of_fame: true, pareto: true}
+  ranking: nash-averaging
+  success_band: [0.2, 0.8]
+  overseer: independent
+online: {selector: thompson, exploration_floor: 0.1, escalate_on_near_miss: true}
+logging: {findings: logs/findings.jsonl, runs: logs/runs.jsonl, votes: logs/votes.jsonl}
+evaluation: {baseline: best-single-x-k, heldout_split: true, seeds: 3}

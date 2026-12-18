@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "product.schema.json",
+  "title": "Sandbox product / platform / substrate",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "kind",
+    "name",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "type": {
+      "const": "product"
+    },
+    "kind": {
+      "enum": [
+        "platform",
+        "backend",
+        "substrate",
+        "component",
+        "industry-hosted",
+        "industry-local"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "internal": {
+      "type": "boolean",
+      "description": "true = non-public facts from a private overlay; never export to public stores"
+    },
+    "status": {
+      "$ref": "taxonomy:record_status"
+    },
+    "parent": {
+      "type": "string"
+    },
+    "primitive": {
+      "type": "array",
+      "items": {
+        "$ref": "taxonomy:primitive"
+      }
+    },
+    "layer": {
+      "type": "array",
+      "items": {
+        "$ref": "taxonomy:layer"
+      }
+    },
+    "tee_form": {
+      "type": "array",
+      "items": {
+        "$ref": "taxonomy:tee_form"
+      },
+      "description": "TEE form when layer includes tee"
+    },
+    "tee_impl": {
+      "type": "array",
+      "items": {
+        "$ref": "taxonomy:tee_impl"
+      },
+      "description": "Concrete TEE technology"
+    },
+    "attack_surface": {
+      "type": "array",
+      "items": {
+        "$ref": "taxonomy:interface"
+      },
+      "description": "interfaces to enumerate (see reference/hunt-playbooks.md)"
+    },
+    "priority": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "repo": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "docs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "license": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "isolation": {
+      "type": "object"
+    },
+    "identifiers": {
+      "type": "object",
+      "properties": {
+        "osv": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "ecosystem",
+              "name"
+            ]
+          }
+        },
+        "purl": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "github": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[^/]+/[^/]+$"
+          }
+        },
+        "cpe": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^cpe:2\\.3:"
+          }
+        },
+        "msrc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "tags_source": {
+      "enum": [
+        "auto",
+        "agent",
+        "curated"
+      ]
+    },
+    "unverified": {
+      "type": "boolean"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "updated": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+id: runloop-devboxes
+type: product
+kind: industry-hosted
+name: Runloop Devboxes
+internal: false
+status: curated
+docs:
+- https://docs.runloop.ai/docs/devboxes/overview
+layer:
+- hypervisor
+- protocol-edge
+attack_surface:
+- credential-broker
+- mcp-protocol
+isolation:
+  mechanism: VM (vendor); hypervisor ❓
+  network_and_secrets: Agent Gateway and MCP Hub keep real credentials outside the devbox
+unique: Many devboxes from one disk snapshot
+identifiers:
+  github: []
+  keywords:
+  - runloop devboxes
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

@@ -1,0 +1,32 @@
+type: vuln
+status: curated
+date: Sep 2025
+product_text: ChatGPT Deep Research
+title: '"ShadowLeak"'
+summary: 'ChatGPT Deep Research: Provider-side egress; crosses Email → provider-side browsing → attacker.'
+products:
+- chatgpt-deep-research
+boundary:
+- sandbox->network
+layer:
+- protocol-edge
+- agent-harness
+interface:
+- egress-proxy
+- prompt-context
+violated_assumption:
+- completeness
+root_cause:
+- overbroad-policy
+root_cause_text: Provider-side egress
+boundary_text: Email → provider-side browsing → attacker
+references:
+- https://www.radware.com/blog/threat-intelligence/shadowleak/
+exploit:
+  status: poc-public
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Public vulnerabilities in AI sandboxes and their substrates (2024 – Nov 2026)'
+updated: '2026-11-26'
+id: INC-2025-chatgpt-deep-research-shadowleak

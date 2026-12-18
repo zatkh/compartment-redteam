@@ -1,0 +1,22 @@
+id: ms-github-copilot-coding-agent
+type: product
+kind: platform
+name: GitHub Copilot coding agent
+owner: Microsoft
+internal: false
+status: curated
+layer:
+- agent-harness
+isolation:
+  unit: Ephemeral GitHub Actions runner (Ubuntu by default) + firewall
+  mechanism: Runner VM
+  hypervisor: Not documented
+evidence: 'Pub: GitHub docs. The firewall covers only Bash-tool processes'
+identifiers:
+  keywords:
+  - github copilot coding agent
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Stack Map: What Each Platform Runs On'
+updated: '2026-11-26'

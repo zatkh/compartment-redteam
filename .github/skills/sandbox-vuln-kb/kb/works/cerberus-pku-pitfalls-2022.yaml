@@ -1,0 +1,28 @@
+id: cerberus-pku-pitfalls-2022
+type: work
+kind: system
+role: isolates
+title: Cerberus + PKU Pitfalls
+year: 2022
+venue: EuroSys
+status: curated
+summary: Breaks "self-contained" PKU sandboxes through OS APIs, then hardens them
+unique: Shows MPK is an optimisation, not a boundary, unless syscalls are mediated
+interface_text: Filtered syscalls and OS APIs
+layer:
+- os-process
+interface:
+- syscall
+code:
+  repos:
+  - VolSec/pku-pitfalls
+  license: []
+  project_status: []
+  text: 'Cerberus: no public code ❓; VolSec/pku-pitfalls PoCs · licence ❓'
+links:
+- https://github.com/VolSec/pku-pitfalls
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Hardware-assisted in-process isolation'
+updated: '2026-11-26'

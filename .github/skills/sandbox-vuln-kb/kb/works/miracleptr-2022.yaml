@@ -1,0 +1,27 @@
+id: miracleptr-2022
+type: work
+kind: system
+role: isolates
+title: MiraclePtr
+year: 2022
+venue: 2022–24
+status: curated
+summary: raw_ptr<T> with reference counting and PartitionAlloc quarantine
+unique: Mitigated 57% of use-after-free bugs in privileged processes, for 5.5–8% desktop memory
+interface_text: Hardens the trusted side of IPC
+layer:
+- language-runtime
+interface:
+- interpreter-object
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: Google Security blog
+links:
+- https://security.googleblog.com/2024/01/miracleptr-protecting-users-from-use.html
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Browser sandboxes'
+updated: '2026-11-26'

@@ -1,0 +1,27 @@
+id: ms-azure-front-door-edge-actions
+type: product
+kind: platform
+name: Azure Front Door edge actions
+owner: Microsoft
+internal: false
+status: curated
+primitive:
+- P4
+layer:
+- vmm
+attack_surface:
+- host-function
+- snapshot-restore
+isolation:
+  unit: Hyperlight micro-VM per execution, no guest OS
+  mechanism: Hyperlight
+  hypervisor: Host hypervisor not documented
+evidence: 'Pub: Tech Community blog (GA/preview dates conflict)'
+identifiers:
+  keywords:
+  - azure front door edge actions
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Stack Map: What Each Platform Runs On'
+updated: '2026-11-26'

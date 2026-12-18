@@ -1,0 +1,29 @@
+id: microsoft-wassette
+type: product
+kind: substrate
+name: microsoft/wassette
+owner: microsoft
+internal: false
+status: curated
+repo: https://github.com/microsoft/wassette
+license: MIT (relicensed from Apache-2.0)
+project_status: Active; v0.8.1
+primitive:
+- P6
+layer:
+- language-runtime
+attack_surface:
+- host-function
+- interpreter-object
+isolation:
+  mechanism: Wasmtime SFI, no VM
+role: MCP tool runtime
+identifiers:
+  github:
+  - microsoft/wassette
+  keywords:
+  - wassette
+tags_source: auto
+sources:
+- 'seed review (Nov 2026): GitHub Repository Catalogue'
+updated: '2026-11-26'

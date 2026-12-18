@@ -1,0 +1,29 @@
+id: toolhive
+type: product
+kind: industry-local
+name: ToolHive
+internal: false
+status: curated
+docs:
+- https://docs.stacklok.com/toolhive/guides-cli/network-isolation
+repo: https://github.com/stacklok/toolhive
+license: Apache-2.0
+layer:
+- protocol-edge
+- os-process
+attack_surface:
+- egress-proxy
+isolation:
+  mechanism: Containers plus egress-proxy and DNS sidecars
+  network_and_secrets: Isolation on by default since v0.30.1; secrets passed as environment variables
+unique: Only HTTP(S) is filtered
+identifiers:
+  github:
+  - stacklok/toolhive
+  keywords:
+  - toolhive
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Local and developer-side sandboxes'
+updated: '2026-11-26'

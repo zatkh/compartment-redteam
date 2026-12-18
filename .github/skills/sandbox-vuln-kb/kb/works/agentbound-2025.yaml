@@ -1,0 +1,36 @@
+id: agentbound-2025
+type: work
+kind: system
+role: defends
+title: AgentBound
+year: 2025
+venue: FSE 2026, [arXiv 2510.21236](https://arxiv.org/abs/2510.21236
+status: curated
+summary: Android-style permission manifests for MCP servers; each server runs in its own container limited
+  to approved paths, environment variables and hosts
+unique: No changes to MCP servers; manifests auto-generated at 80.9% accuracy
+interface_text: Blocked 9 of 14 public attacks; does not address tool-description poisoning
+layer:
+- os-process
+- agent-harness
+interface:
+- mcp-protocol
+- tool-metadata
+primitive:
+- ext-harness
+code:
+  repos:
+  - dortort/agent-bound
+  license:
+  - MIT
+  project_status: []
+  text: Official artefact on Zenodo; independent MIT re-implementation at dortort/agent-bound
+links:
+- https://arxiv.org/abs/2510.21236
+- https://zenodo.org/records/19468201
+- https://github.com/dortort/agent-bound
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Isolating AI agents: academic architectures'
+updated: '2026-11-26'

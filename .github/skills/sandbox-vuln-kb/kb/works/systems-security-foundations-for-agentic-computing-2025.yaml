@@ -1,0 +1,28 @@
+id: systems-security-foundations-for-agentic-computing-2025
+type: work
+kind: system
+role: defends
+title: Systems Security Foundations for Agentic Computing
+year: 2025
+venue: SoK, 2025–26, [arXiv 2512.01295](https://arxiv.org/abs/2512.01295
+status: curated
+summary: Maps least privilege, complete mediation and IFC onto agents, with 11 real-world attack case
+  studies
+unique: Frames the LLM as a "probabilistic TCB"
+interface_text: No artefact
+layer:
+- agent-harness
+primitive:
+- ext-harness
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: None
+links:
+- https://arxiv.org/abs/2512.01295
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Isolating AI agents: academic architectures'
+updated: '2026-11-26'

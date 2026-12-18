@@ -1,0 +1,19 @@
+type: product
+status: curated
+internal: false
+tags_source: curated
+sources:
+- seed review (Nov 2026): curated identifiers
+updated: '2026-11-26'
+id: ollama
+name: Ollama
+kind: component
+repo: https://github.com/ollama/ollama
+identifiers:
+  osv:
+  - ecosystem: Go
+    name: github.com/ollama/ollama
+  github:
+  - ollama/ollama
+  keywords:
+  - ollama

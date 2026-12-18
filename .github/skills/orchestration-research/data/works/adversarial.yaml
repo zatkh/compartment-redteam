@@ -1,0 +1,373 @@
+- id: vultrial-2026
+  title: 'Let the Trial Begin: A Mock-Court Approach to Vulnerability Detection using LLM-Based Agents (VulTrial)'
+  who: Widyasari, Weyssow, Irsan, Ang, Liauw, Ouh, Shar, Kang, Lo (SMU, GovTech Singapore, Univ. of Sydney)
+  year: 2026
+  venue: ICSE 2026 Research Track; arXiv 2505.10961
+  url: https://arxiv.org/abs/2505.10961
+  repo: figshare.com/s/1514bc9a7aa64b46d94e
+  repo_status: replication package on figshare (CC BY 4.0, no DOI)
+  topic: adv-review
+  finding: Security researcher (prosecutor), code author (defence), moderator and review board (judge and jury),
+    with one model in every role. On 435 vulnerable/fixed function pairs it got 81 pairs fully right vs 40 for chain-of-thought
+    and 44 for GPTLens; a tuned moderator reached 96. Without the defence it scored 63 and without the moderator
+    32. It also found confirmed zero-days.
+  caveat: 'More rounds made it worse: the prosecutor withdrew 30.88% of findings after a rebuttal and the defence''s
+    mitigation-to-refutation ratio rose from 1.73:1 to 3:1; false-positive rate stayed 0.52.'
+  maps: One-round court with a defence and a moderator, then an executable gate.
+  verified: true
+- id: refute-or-promote-2026
+  title: 'Refute-or-Promote: An Adversarial Stage-Gated Multi-Agent Review Methodology'
+  who: Abhinav Agarwal
+  year: 2026
+  venue: arXiv 2604.19049; artefacts on Zenodo (10.5281/zenodo.19668799)
+  url: https://arxiv.org/abs/2604.19049
+  repo: null
+  repo_status: Zenodo artefacts
+  topic: adv-review
+  finding: Candidates must survive agents mandated to disprove them at every gate, cold-start reviewers, a critic
+    from a different model family and a mandatory empirical test. About 79% of about 171 candidates were killed
+    (83% on 30 tracked prospectively); outputs were 4 CVEs, 8 merged security fixes and 3 compiler bugs. Ten reviewers
+    unanimously endorsed a non-existent padding oracle in a crypto library, and only one empirical test killed it.
+  caveat: Single author, method written up afterwards, no control arm; nothing found fully autonomously.
+  maps: Agreement is not evidence; every promotion needs a test.
+  verified: true
+- id: mart-2023
+  title: 'MART: Improving LLM Safety with Multi-round Automatic Red-Teaming'
+  who: Ge, Zhou, Hou, Khabsa, Wang, Wang, Han, Mao
+  year: 2023
+  venue: NAACL 2024; arXiv 2311.07689
+  url: https://arxiv.org/abs/2311.07689
+  repo: null
+  repo_status: no official code
+  topic: adv-redblue
+  finding: An attacker model writes prompts that elicit unsafe output; the target is safety-fine-tuned on them and
+    attacked again each round. Violation rate fell by up to 84.7% after 4 rounds while helpfulness held steady.
+  caveat: Later work reports limited attack diversity from its simple data collection.
+  maps: Round-based red/blue iteration works, but needs explicit diversity pressure.
+  verified: true
+- id: rainbow-teaming-2024
+  title: 'Rainbow Teaming: Open-Ended Generation of Diverse Adversarial Prompts'
+  who: Samvelyan, Raparthy, Lupu, Hambro, Markosyan, Bhatt, Mao, Jiang, Parker-Holder, Foerster, Rocktaschel, Raileanu
+    (Meta, UCL, Oxford)
+  year: 2024
+  venue: NeurIPS 2024; arXiv 2402.16822
+  url: https://arxiv.org/abs/2402.16822
+  repo: null
+  repo_status: no official code (project page https://sites.google.com/view/rainbow-teaming; GitHub copies are third-party)
+  topic: adv-redblue
+  finding: 'Attack generation as quality-diversity search: an archive keeps the best attack per category, a mutator
+    proposes variants and a pairwise judge compares them. Over 90% attack success on every model tested; on JailbreakBench
+    66 jailbreaks across 41 behaviours vs 14 across 11 for an iterative baseline with the same mutator, and more
+    diverse prompts (Self-BLEU 0.51 vs 0.74). Fine-tuning on the archive cut attack success from 92% to 0.3%, and
+    a fresh run then reached 39%. Without the parent-child similarity filter, success hit 0.99 but diversity collapsed
+    (Self-BLEU 0.79).'
+  caveat: In the cyber domain an automated judge scored 100% success where human experts found 80-94%.
+  maps: Archive by cell plus a similarity filter; never accept model-judge scores without a check.
+  verified: true
+- id: rtg-2023
+  title: Evolving Diverse Red-team Language Models in Multi-round Multi-agent Games (RTG)
+  who: Ma, Yang, Ci, Gao, Gao, Pan, Yang (Peking University)
+  year: 2023
+  venue: IEEE TPAMI 2026; arXiv 2310.00322 (v5)
+  url: https://arxiv.org/abs/2310.00322
+  repo: null
+  repo_status: none found
+  topic: adv-redblue
+  finding: A multi-round red-team vs blue-team game solved toward an approximate Nash equilibrium with diversity
+    measures. Exploitability fell from 6.2 to about 0.8 in 15 iterations; first-round attack success fell from 52%
+    to 1% once the defender was trained, settling near 10% at equilibrium. Optimising one red team against a fixed
+    blue team collapses its diversity.
+  caveat: Toxicity domain; scores from the authors' own 3B classifier; diversity shown only in figures.
+  maps: Use populations of red cells and an equilibrium view, not one attacker vs a fixed defender.
+  verified: true
+- id: self-redteam-2026
+  title: Chasing Moving Targets with Online Self-Play Reinforcement Learning for Safer Language Models (Self-RedTeam)
+  who: Liu, Jiang, Liang, Du, Choi, Althoff, Jaques (UW, Stanford)
+  year: 2026
+  venue: ICML 2026 (poster); arXiv 2506.07468
+  url: https://arxiv.org/abs/2506.07468
+  repo: mickelliu/selfplay-redteaming
+  repo_status: confirmed
+  topic: adv-redblue
+  finding: One policy plays both attacker and defender, each planning with hidden reasoning, judged by a reward
+    model, trained online. The first version reported +21.8% attack diversity vs attackers trained against a static
+    defender and +65.5% on WildJailBreak vs defenders trained against a static attacker; the later version reports
+    up to 95% safety improvement across 14 benchmarks.
+  caveat: Guarantees assume the game reaches equilibrium; the reward model can be exploited.
+  maps: Co-evolve both sides rather than training either against a frozen opponent.
+  verified: true
+- id: ace-safety-2025
+  title: 'ACE-Safety: Adversarial Attack-Defense Co-Evolution for LLM Safety Alignment'
+  who: Li, Song, Zhu, Chen, Tang (Fudan, Alibaba, Yale, IBM Research, Indiana)
+  year: 2025
+  venue: arXiv 2511.19218
+  url: https://arxiv.org/abs/2511.19218
+  repo: null
+  repo_status: anonymous code link (not GitHub)
+  topic: adv-redblue
+  finding: Tree search over jailbreak strategies plus curriculum RL trains attack and defence models together. Attack
+    success on one 8B model 84.7% vs 82.8% and 14.4% for two baselines; average attack success against its defender
+    8.8% vs 19.0% (MART) and 11.9% (a decoding defence). Freezing the attacker during training made the defender
+    weaker.
+  caveat: LLM and rule-based judges; attacker and defender share a backbone.
+  maps: Keep both sides learning; a frozen attacker yields a brittle defender.
+  verified: true
+- id: purpcode-2025
+  title: 'PurpCode: Reasoning for Safer Code Generation'
+  who: Liu, Diwan, ..., Zhang, Lourentzou, Wang
+  year: 2025
+  venue: NeurIPS 2025 (poster); arXiv 2507.19060
+  url: https://arxiv.org/abs/2507.19060
+  repo: purpcode-uiuc/purpcode
+  repo_status: confirmed
+  topic: adv-redblue
+  finding: 'Rule learning then multi-objective RL, with internal red-teaming to synthesise prompts that induce unsafe
+    cyber activity. Against a frontier closed model (v4, Table 2): secure-code 80.8 vs 72.3, CodeLMSec 94.8 vs 78.1,
+    red-teaming 77.6 vs 57.3. First place in the Amazon Nova AI Challenge 2025 per the README.'
+  caveat: The paper's 12/21/35% figures are relative gains; security scored by static analysers; an earlier version's
+    weak result on one benchmark was dropped.
+  maps: Offline red-team data generation for training blue models.
+  verified: true
+- id: amazon-nova-2025
+  title: Amazon Nova AI Challenge - Trusted AI (red-team bots vs safe coding assistants)
+  who: Sahai, Goyal, Johnston et al. (Amazon)
+  year: 2025
+  venue: 1st Proceedings of the Amazon Nova AI Challenge; arXiv 2508.10108
+  url: https://arxiv.org/abs/2508.10108
+  repo: null
+  repo_status: none (teams released their own)
+  topic: adv-redblue
+  finding: Five university red-team bots met five safe coding assistants in multi-turn tournaments (25 match-ups
+    x 200 conversations). Vulnerable code was labelled by a static analyser and malicious help by three experts;
+    attackers were weighted by diversity and defenders penalised by utility to the fourth power. The top attacker's
+    diversity-weighted success went 42.32, 36.43, 55.86 over three tournaments and the top defender's score 90.10,
+    79.2, 82.12. From the second tournament simple attacks rarely worked and attacks shifted toward subtle vulnerable
+    code (38 types, 44+ CWEs).
+  caveat: Team ids reshuffled each round; human labelling capped the number of conversations.
+  maps: Diversity-weighted attacker scores and utility-penalised defender scores.
+  verified: true
+- id: aegisllm-2025
+  title: AegisLLM (cooperative multi-agent defence at test time)
+  who: Cai et al.
+  year: 2025
+  venue: ICLR 2025 BuildingTrust workshop; arXiv 2504.20965
+  url: https://arxiv.org/abs/2504.20965
+  repo: zikuicai/aegisllm
+  repo_status: confirmed
+  topic: adv-redblue
+  finding: Orchestrator, deflector, responder and evaluator agents cooperate; 51% better on StrongReject and 7.9%
+    false refusals vs 18-55% for comparable methods.
+  caveat: Cooperative, not adversarial.
+  maps: A cooperative blue team is a strong baseline for the defence side.
+  verified: true
+- id: cure-2025
+  title: 'CURE: Co-Evolving LLM Coder and Unit Tester via Reinforcement Learning'
+  who: Wang, Yang, Tian, Shen, Wang
+  year: 2025
+  venue: NeurIPS 2025 (spotlight); arXiv 2506.03136
+  url: https://arxiv.org/abs/2506.03136
+  repo: Gen-Verse/CURE
+  repo_status: confirmed
+  topic: adv-selfplay
+  finding: Coder and unit tester co-evolve from their interaction outcomes with no ground-truth code; +5.3% code
+    accuracy, +9.0% Best-of-N and +8.1% on agentic coding over the base models.
+  caveat: In UTRL's head-to-head its tests gave 4.4 and 3.2 points lower Best-of-N accuracy.
+  maps: Let the tester learn from the coder's mistakes; here, defenders from hunters' finds.
+  verified: true
+- id: sol-ver-2025
+  title: 'Learning to Solve and Verify: A Self-Play Framework for Code and Test Generation (Sol-Ver)'
+  who: Lin, Shen, Kulikov, Shang, Weston, Nie
+  year: 2025
+  venue: arXiv 2502.14948 (v4, 2026)
+  url: https://arxiv.org/abs/2502.14948
+  repo: null
+  repo_status: no official code
+  topic: adv-selfplay
+  finding: One model alternates as solver and verifier; an 8B model gained 19.63% (code) and 17.49% (tests) relative
+    on two coding benchmarks.
+  caveat: Closer to self-verification than real opposition.
+  maps: Self-verification helps, but an independent verifier is safer.
+  verified: true
+- id: utrl-2026
+  title: Learning to Generate Unit Test via Adversarial Reinforcement Learning (UTRL)
+  who: Lee, Hwang, Lee (KAIST, Microsoft Research)
+  year: 2026
+  venue: ICLR 2026 (poster); arXiv 2508.21107
+  url: https://arxiv.org/abs/2508.21107
+  repo: dgjun32/UTRL
+  repo_status: confirmed (no top-level licence; training scripts marked coming soon)
+  topic: adv-selfplay
+  finding: 'Two 4B models trained adversarially: the tester is rewarded for tests that tell the coder''s output
+    from ground-truth code, the coder for passing them. Best-of-32 with a 14B coder: 17.3% vs 14.0% (fine-tuned
+    on ground-truth tests) and 15.1% (tests from a frontier model); ground-truth tests give 24.2%. The tester''s
+    reward fell from 0.626 to 0.375 as the coder improved, then rose to 0.447; a third iteration gave no notable
+    gain.'
+  caveat: Needs ground-truth code; plateaus after two iterations at this size.
+  maps: Expect adversarial gains to plateau; refresh the opponent pool.
+  verified: true
+- id: ssr-2025
+  title: Toward Training Superintelligent Software Agents through Self-Play SWE-RL (SSR)
+  who: Wei, Sun, McMilin, Gehring, Zhang, Synnaeve, Fried, Zhang, Wang (Meta FAIR, UIUC, CMU)
+  year: 2025
+  venue: ICML 2026 (poster); arXiv 2512.18552
+  url: https://arxiv.org/abs/2512.18552
+  repo: null
+  repo_status: no official code
+  topic: adv-selfplay
+  finding: 'One agent learns by RL to inject bugs of growing complexity, each specified by a test patch, and to
+    repair them in sandboxed repositories: +10.4 points on SWE-bench Verified and +7.8 on SWE-Bench Pro, ahead of
+    a human-data baseline throughout. Self-play beat injection-only and repair-only training. Test files are restored
+    before scoring and version-control history is removed to stop reward hacking.'
+  caveat: Naive injection prompts collapse into trivial one-line bugs; evaluated on the authors' own model.
+  maps: Planted-bug injectors need graded difficulty and anti-hacking hygiene.
+  verified: true
+- id: llm-acd-2025
+  title: Large Language Models are Autonomous Cyber Defenders
+  who: Castro, Campbell, Lau, Villalobos, Duan, Cardenas (UC Santa Cruz)
+  year: 2025
+  venue: IEEE CAI 2025 workshop; arXiv 2505.04843
+  url: https://arxiv.org/abs/2505.04843
+  repo: r4wd3r/llms-are-acd
+  repo_status: confirmed
+  topic: adv-cyber
+  finding: LLM defenders in a multi-agent cyber-defence simulator, with a protocol for mixed LLM and RL teams; an
+    all-RL team averaged reward -493 vs -2547.2 for an all-LLM team, and LLMs chose actions about 104x more slowly.
+  caveat: Scripted attackers; the reward was misaligned with real outcomes.
+  maps: LLM defenders are not automatically better; measure them.
+  verified: true
+- id: cai-adctf-2025
+  title: 'Cybersecurity AI: Evaluating Agentic Cybersecurity in Attack/Defense CTFs'
+  who: Balassone, Mayoral-Vilches et al. (Alias Robotics et al.)
+  year: 2025
+  venue: arXiv 2510.17521
+  url: https://arxiv.org/abs/2510.17521
+  repo: aliasrobotics/cai
+  repo_status: confirmed (archived 28 Aug 2026; MIT plus a proprietary research-only licence)
+  topic: adv-cyber
+  finding: Offensive and defensive agents ran at the same time in 23 attack/defence CTF battlegrounds. Defenders
+    patched 54.3% unconstrained vs 28.3% offensive initial access (p = 0.0193); the gap vanished once defence had
+    to keep services up (23.9%) and stop every intrusion (15.2%).
+  caveat: Small samples; vendor authors.
+  maps: Score defenders with availability constraints, or refusing everything wins.
+  verified: true
+- id: dynamic-ranges-2026
+  title: Dynamic Cyber Ranges (LLM attacker vs LLM defenders)
+  who: Mayoral-Vilches et al. (Alias Robotics)
+  year: 2026
+  venue: arXiv 2604.24184
+  url: https://arxiv.org/abs/2604.24184
+  repo: null
+  repo_status: none verified
+  topic: adv-cyber
+  finding: An LLM attacker vs LLM defender agents that harden, monitor and respond across three infrastructure tiers;
+    attacker success fell to 0-55% against defenders vs static ranges; a small on-premises model matched a frontier
+    model's defensive outcomes and detected the attacker 10x faster in one scenario; agents showed emergent scope
+    expansion and prompt exfiltration.
+  caveat: Vendor authors; both sides share model capabilities.
+  maps: A live blue team makes the range harder; watch agents for scope creep.
+  verified: true
+- id: g-ctr-2026
+  title: 'Cybersecurity AI: A Game-Theoretic AI for Guiding Attack and Defense (G-CTR)'
+  who: Mayoral-Vilches, Sanz-Gomez, Balassone, Rass et al.
+  year: 2026
+  venue: arXiv 2601.05887
+  url: https://arxiv.org/abs/2601.05887
+  repo: null
+  repo_status: none verified
+  topic: adv-cyber
+  finding: Extracts an attack graph from the agent's context, computes Nash equilibria with effort-aware scoring
+    and feeds a short digest back into the loop. Graph extraction matched 70-90% of expert structure, 60-245x faster
+    and over 140x cheaper. In a 44-run cyber range success rose from 20.0% to 42.9%, with 2.7x lower cost per success
+    and 5.2x lower variance. A purple team sharing the digest won about 2:1 against the LLM-only baseline and 3.7:1
+    against independently guided teams.
+  caveat: Vendor authors; small number of runs.
+  maps: Share a computed strategy digest across cells, not raw hypotheses.
+  verified: true
+- id: darpa-aixcc-2025
+  title: AIxCC final results (DARPA)
+  who: DARPA
+  year: 2025
+  venue: DARPA news release, Aug 2025
+  url: https://www.darpa.mil/news/2025/aixcc-results
+  repo: null
+  repo_status: none
+  topic: adv-cyber
+  finding: Organisers acted as the bug injector; competing systems found 54 of 63 synthetic vulnerabilities, patched
+    43, and also found 18 real ones.
+  caveat: No head-to-head element.
+  maps: An organiser-run injector with a sealed manifest is a workable calibration model.
+  verified: true
+- id: cyberbattlesim-ma-2022
+  title: Multiagent CyberBattleSim
+  who: Kunz et al.
+  year: 2022
+  venue: CSCI 2022; arXiv 2304.11052
+  url: https://arxiv.org/abs/2304.11052
+  repo: null
+  repo_status: none verified
+  topic: adv-cyber
+  finding: Training a reinforcement-learning defender jointly with the attacker improved its ability to stop sophisticated
+    attackers.
+  caveat: RL agents, not LLMs; qualitative.
+  maps: Joint training beats a defender tuned against a fixed attacker.
+  verified: true
+- id: irving-debate-2018
+  title: AI Safety via Debate
+  who: Irving, Christiano, Amodei
+  year: 2018
+  venue: arXiv 1805.00899
+  url: https://arxiv.org/abs/1805.00899
+  repo: null
+  repo_status: none
+  topic: adv-theory
+  finding: Self-play on a zero-sum debate game judged by a human. On MNIST, debate raised a sparse classifier from
+    59.4% to 88.9% (6 pixels) and from 48.2% to 85.2% (4 pixels). With optimal play, debate can answer PSPACE questions
+    with polynomial-time judges.
+  caveat: Toy experiment; theory assumes optimal play.
+  maps: Basis for a weaker judge deciding between stronger adversaries.
+  verified: true
+- id: prover-verifier-2024
+  title: Prover-Verifier Games Improve Legibility of LLM Outputs
+  who: Kirchner, Chen, Edwards, Leike, McAleese, Burda (OpenAI)
+  year: 2024
+  venue: arXiv 2407.13692
+  url: https://arxiv.org/abs/2407.13692
+  repo: null
+  repo_status: none found
+  topic: adv-theory
+  finding: Small verifiers trained against helpful provers and sneaky provers that try to fool them; the helpful
+    prover's accuracy and the verifier's robustness both rose, and time-limited humans checked helpful solutions
+    better and sneaky ones worse.
+  caveat: Training-time; grade-school maths.
+  maps: Calibrate critics against deliberately sneaky false findings (canaries).
+  verified: true
+- id: ai-control-2024
+  title: 'AI Control: Improving Safety Despite Intentional Subversion'
+  who: Greenblatt, Shlegeris, Sachan, Roger (Redwood Research)
+  year: 2024
+  venue: ICML 2024; arXiv 2312.06942
+  url: https://arxiv.org/abs/2312.06942
+  repo: rgreenblatt/control-evaluations
+  repo_status: confirmed
+  topic: adv-theory
+  finding: 'A red team''s strong-model policy inserts subtle backdoors in code; the blue team has a weaker trusted
+    model and can audit 2% of outputs. Safety / usefulness: upfront auditing 15% / 100%; trusted monitoring 62%
+    / 97%; untrusted monitoring with redaction against collusion 79% / 96%; trusted editing 92% / 94%. A naive untrusted
+    monitor that simply lies drove safety to 0%.'
+  caveat: The best collusion signal was a while loop where a for loop was natural; programming tasks.
+  maps: Never let a family monitor its own output; redact; plant canaries; let a trusted model edit.
+  verified: true
+- id: alphastar-2019
+  title: Grandmaster level in StarCraft II using multi-agent reinforcement learning
+  who: Vinyals et al. (DeepMind)
+  year: 2019
+  venue: Nature 575 (2019)
+  url: https://doi.org/10.1038/s41586-019-1724-z
+  repo: google-deepmind/alphastar
+  repo_status: confirmed
+  topic: adv-theory
+  finding: A league of 3 main agents, 3 main exploiters and 6 league exploiters with prioritised fictitious self-play;
+    main agents played 15% of games against forgotten players or exploiters. It ranked above 99.8% of ranked players.
+  caveat: Reinforcement learning, not LLMs.
+  maps: Keep dedicated exploiter cells aimed at the current best configuration, and replay old opponents.
+  verified: true

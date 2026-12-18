@@ -1,0 +1,31 @@
+type: vuln
+status: curated
+date: Jul 2025
+product_text: Microsoft Copilot Enterprise Python sandbox
+title: '"How we Rooted Copilot"'
+summary: 'Microsoft Copilot Enterprise Python sandbox: Writable directory in PATH; crosses Sandbox user
+  → container root.'
+products:
+- microsoft-copilot-enterprise-python-sandbox
+boundary:
+- container->host
+layer:
+- os-process
+interface:
+- writable-root
+violated_assumption:
+- provenance
+root_cause:
+- path-symlink
+root_cause_text: Writable directory in PATH
+boundary_text: Sandbox user → container root
+references:
+- https://labs.eye.security/how-we-rooted-copilot/
+exploit:
+  status: poc-public
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): Public vulnerabilities in AI sandboxes and their substrates (2024 – Nov 2026)'
+updated: '2026-11-26'
+id: INC-2025-microsoft-copilot-enterprise-python-sandbox

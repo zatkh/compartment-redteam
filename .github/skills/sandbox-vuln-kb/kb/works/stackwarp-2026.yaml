@@ -1,0 +1,36 @@
+id: stackwarp-2026
+type: work
+kind: attack
+role: attacks
+title: StackWarp
+year: 2026
+venue: USENIX Security, CISPA
+status: curated
+summary: Flipping a stack-engine MSR bit on the SMT sibling shifts the guest's stack pointer
+unique: Zen 1–5 affected (CVE-2025-29943); found with an MSR-sweeping fuzzer
+interface_text: Core-shared MSR state
+layer:
+- tee
+tee_form:
+- confidential-vm
+tee_impl:
+- amd-sev-snp
+interface:
+- msr
+primitive:
+- ext-tee
+code:
+  repos:
+  - cispa/StackWarp
+  license: []
+  project_status: []
+  text: cispa/StackWarp · licence ❓
+links:
+- https://github.com/cispa/StackWarp
+related_cves:
+- CVE-2025-29943
+tags_source: curated
+unverified: true
+sources:
+- 'seed review (Nov 2026): Confidential VMs, TEEs and VBS: attacks across the host → guest interface'
+updated: '2026-11-26'

@@ -1,0 +1,15 @@
+id: docker-ask-gordon-mcp-gateway
+type: product
+kind: component
+name: Docker Ask Gordon / MCP Gateway
+status: stub
+internal: false
+layer:
+- agent-harness
+identifiers:
+  keywords:
+  - docker ask gordon / mcp gateway
+tags_source: auto
+sources:
+- stub from INC-2025-docker-ask-gordon-mcp-gateway-dockerdash-and
+updated: '2026-11-26'

@@ -1,0 +1,952 @@
+- id: march-1991
+  title: Exploration and exploitation in organizational learning
+  who: March
+  year: 1991
+  venue: Organization Science 2(1):71-87
+  url: https://doi.org/10.1287/orsc.2.1.71
+  repo: null
+  topic: fields-org
+  finding: Fast socialisation to a shared code homogenises beliefs and lowers long-run knowledge; slow learners,
+    mixed rates and moderate turnover preserve exploration.
+  unique: 'Mutual-learning model (30 dimensions, 50 members, 80 runs): mixed p1=0.1/0.9 learners beat uniform populations;
+    turnover 0.1 sustains knowledge under turbulence 0.02.'
+  maps: Keep some slow-updating agents and rotate fresh ones instead of syncing everyone to the shared knowledge
+    base.
+  verified: true
+- id: lazer-2007
+  title: The network structure of exploration and exploitation
+  who: Lazer & Friedman
+  year: 2007
+  venue: Administrative Science Quarterly 52(4):667-694
+  url: https://doi.org/10.2189/asqu.52.4.667
+  repo: null
+  topic: fields-org
+  finding: Fully connected networks converge fast and lead early but lose long-run as diversity collapses; sparse
+    networks finish higher.
+  unique: '100 agents, NK N=20 K=5, 1,000 landscapes: the linear network overtakes the fully connected one after
+    about 18 rounds.'
+  maps: On long campaigns over rugged targets, sparse sharing among hunters beats broadcasting every lead.
+  verified: true
+- id: mason-2012
+  title: Collaborative learning in networks
+  who: Mason & Watts
+  year: 2012
+  venue: PNAS 109(3):764-769
+  url: https://doi.org/10.1073/pnas.1110069108
+  repo: null
+  topic: fields-org
+  finding: In human experiments, networks with shorter paths performed better and their members explored more, contradicting
+    simulations.
+  unique: 8 topologies, 232 networked games in 29 sessions plus 24 baselines; path-length coefficient -4.63 (P about
+    0.01).
+  maps: Topology effects depend on real copying behaviour; tune topology empirically for LLM agents.
+  verified: true
+- id: fang-2010
+  title: 'Balancing exploration and exploitation through structural design: the isolation of subgroups and organizational
+    learning'
+  who: Fang, Lee & Schilling
+  year: 2010
+  venue: Organization Science 21(3):625-642
+  url: https://doi.org/10.1287/orsc.1090.0468
+  repo: null
+  topic: fields-org
+  finding: Semi-isolated subgroups with moderate cross-group linking give the highest equilibrium performance, robust
+    to complexity, change and turnover.
+  unique: 'From the authors'' preprint (unverified against the published version): performance peaks at cross-group
+    rewiring of about 0.05-0.10; 63.6 with no cross-links vs 36.7 fully connected.'
+  maps: Run hunters in semi-isolated cells with a small, controlled rate of cross-cell exchange.
+  verified: false
+- id: derex-2016
+  title: Partial connectivity increases cultural accumulation within groups
+  who: Derex & Boyd
+  year: 2016
+  venue: PNAS 113(11):2982-2987
+  url: https://doi.org/10.1073/pnas.1518798113
+  repo: null
+  topic: fields-org
+  finding: Partially connected lab groups explored different technological paths and recombined them, beating fully
+    connected groups long-run.
+  unique: '144 participants in groups of 6: 58.3% of partially connected groups reached both top innovations vs
+    0% of fully connected groups.'
+  maps: Partial connectivity suits multi-step discovery chains such as exploit chains.
+  verified: true
+- id: barkoczi-2016
+  title: Social learning strategies modify the effect of network structure on group performance
+  who: Barkoczi & Galesic
+  year: 2016
+  venue: Nature Communications 7:13109
+  url: https://doi.org/10.1038/ncomms13109
+  repo: dnlbrkc/social_learning
+  repo_status: stated by the authors
+  topic: fields-org
+  finding: Best-member copying favours sparse networks; conformity favours efficient networks.
+  unique: '100 agents on NK landscapes (N=15; K=0 and 7): diameter-performance correlation r=0.83 under best-member
+    copying vs -0.77 under conformity.'
+  maps: 'Choose topology and aggregation together: sparse if agents adopt the best lead, denser if they vote.'
+  verified: true
+- id: bernstein-2018
+  title: How intermittent breaks in interaction improve collective intelligence
+  who: Bernstein, Shore & Lazer
+  year: 2018
+  venue: PNAS 115(35):8734-8739
+  url: https://doi.org/10.1073/pnas.1802407115
+  repo: https://doi.org/10.7910/DVN/TSSQLY
+  repo_status: authors' code or data (not GitHub)
+  topic: fields-org
+  finding: Intermittent interaction matched isolated groups at finding the optimum and constantly interacting groups
+    on average quality.
+  unique: Optimum found in 48.3% (intermittent), 44.1% (none) and 33.3% (constant) of trials; the edge vanished
+    when subjects could reload their own best solution.
+  maps: Use scheduled sync points; test whether persistent agent memory erases the benefit.
+  verified: true
+- id: levinthal-1997
+  title: Adaptation on rugged landscapes
+  who: Levinthal
+  year: 1997
+  venue: Management Science 43(7):934-950
+  url: https://doi.org/10.1287/mnsc.43.7.934
+  repo: null
+  topic: fields-org
+  finding: On rugged landscapes local search preserves founding diversity; long jumps are rare, and tightly coupled
+    organisations fail more after shocks.
+  unique: N=10, 100 organisations, 100 landscapes; more distinct forms survive at higher K; with K=0 all incumbents
+    survived a reshuffle at period 25.
+  maps: Seed hunters at different entry points and budget for random restarts.
+  verified: true
+- id: rivkin-2003
+  title: 'Balancing search and stability: interdependencies among elements of organizational design'
+  who: Rivkin & Siggelkow
+  year: 2003
+  venue: Management Science 49(3):290-311
+  url: https://doi.org/10.1287/mnsc.49.3.290.12740
+  repo: null
+  topic: fields-org
+  finding: Search-broadening and stabilising design elements are complements; an active screening CEO helps under
+    high interaction only with rich information flow.
+  unique: CEO-plus-two-departments simulation; qualitative complementarity result (model parameters not extracted).
+  maps: A screening judge needs full evidence, not thin summaries, or it locks the team in early.
+  verified: true
+- id: siggelkow-2003
+  title: 'Temporarily divide to conquer: centralized, decentralized, and reintegrated organizational approaches
+    to exploration and adaptation'
+  who: Siggelkow & Levinthal
+  year: 2003
+  venue: Organization Science 14(6):650-669
+  url: https://doi.org/10.1287/orsc.14.6.650.24840
+  repo: null
+  topic: fields-org
+  finding: With pervasive interactions, temporary decentralisation then reintegration beats permanent centralisation
+    or decentralisation.
+  unique: 'K=5 with a large shock: 15.85% of reintegrating firms reached the global peak vs 0.91% of centralised
+    firms (10,000 landscapes).'
+  maps: Independent discovery cells first, consolidation under a judge later; lengthen the first phase for coupled
+    targets.
+  verified: true
+- id: garicano-2000
+  title: Hierarchies and the organization of knowledge in production
+  who: Garicano
+  year: 2000
+  venue: Journal of Political Economy 108(5):874-904
+  url: https://doi.org/10.1086/317671
+  repo: null
+  topic: fields-org
+  finding: Workers solve routine problems and pass exceptions to specialist layers, forming a pyramid shaped by
+    communication vs knowledge costs.
+  unique: 'Closed-form comparative statics: cheaper communication widens spans and reduces worker knowledge; cheaper
+    knowledge widens spans and removes layers.'
+  maps: 'Escalation ladder: cheap triage agents, expensive verifiers only for exceptions.'
+  verified: true
+- id: becker-1992
+  title: The division of labor, coordination costs, and knowledge
+  who: Becker & Murphy
+  year: 1992
+  venue: Quarterly Journal of Economics 107(4):1137-1160
+  url: https://doi.org/10.2307/2118383
+  repo: null
+  topic: fields-org
+  finding: Specialisation is limited by coordination costs and general knowledge rather than market size.
+  unique: 'Theory: optimal specialisation rises with knowledge and falls with coordination cost (no empirical number).'
+  maps: Add a specialist agent only if its marginal unique finds exceed its coordination overhead.
+  verified: true
+- id: colfer-2016
+  title: 'The mirroring hypothesis: theory, evidence, and exceptions'
+  who: Colfer & Baldwin
+  year: 2016
+  venue: Industrial and Corporate Change 25(5):709-738
+  url: https://doi.org/10.1093/icc/dtw027
+  repo: null
+  topic: fields-org
+  finding: Organisational ties usually mirror technical dependencies, but open collaborative projects with transparent
+    shared artefacts often break the mirror.
+  unique: '142 studies: 70% of descriptive firm/industry studies strongly supported mirroring; 56% of descriptive
+    open-collaboration studies did not.'
+  maps: Align cells to trust-boundary components and add cross-boundary roles for interface bugs.
+  verified: true
+- id: wu-2019
+  title: Large teams develop and small teams disrupt science and technology
+  who: Wu, Wang & Evans
+  year: 2019
+  venue: Nature 566:378-382
+  url: https://doi.org/10.1038/s41586-019-0941-9
+  repo: http://lingfeiwu.github.io/smallTeams
+  repo_status: authors' code or data (not GitHub)
+  topic: fields-org
+  finding: Larger teams tend to develop existing ideas while smaller teams more often disrupt.
+  unique: Over 65 million works; from 1 to 50 members disruption falls about 70 (papers), 30 (patents) and 50 (software)
+    percentile points.
+  maps: Small cells to discover novel bug classes, larger pipelines to develop confirmed findings.
+  verified: true
+- id: guimera-2005
+  title: Team assembly mechanisms determine collaboration network structure and team performance
+  who: Guimera, Uzzi, Spiro & Amaral
+  year: 2005
+  venue: Science 308(5722):697-702
+  url: https://doi.org/10.1126/science.1106340
+  repo: null
+  topic: fields-org
+  finding: Incumbent share (p) and repeat collaboration (q) shape collaboration networks; higher p and lower q predicted
+    higher journal impact in several fields.
+  unique: 'Estimated (p,q): Broadway 0.52/0.77, economics 0.57/0.73, astronomy 0.76/0.82; impact rose with p and
+    fell with q except in astronomy.'
+  maps: Use proven configurations but rotate pairings across campaigns.
+  verified: true
+- id: kitcher-1990
+  title: The division of cognitive labor
+  who: Kitcher
+  year: 1990
+  venue: Journal of Philosophy 87(1):5-22
+  url: https://doi.org/10.2307/2026796
+  repo: null
+  topic: fields-epistemology
+  finding: Individually rational scientists all choose the best-looking method; prize-sharing credit seekers spread
+    effort near the optimum.
+  unique: 'Equilibrium allocation to method 1 under prize sharing: n* = p1*N/(p1+p2).'
+  maps: Credit unique confirmed finds so agents spread across attack surfaces.
+  verified: true
+- id: zollman-2007
+  title: The communication structure of epistemic communities
+  who: Zollman
+  year: 2007
+  venue: Philosophy of Science 74(5):574-587
+  url: https://doi.org/10.1086/525605
+  repo: null
+  topic: fields-epistemology
+  finding: Sparse networks converge on the better action more reliably than complete networks, but much more slowly.
+  unique: 'As reported by Rosenstock et al. (unverified against Zollman''s figures): 100 agents, cycle right 100%
+    vs 99.12% for complete, 1,977 vs 20 rounds.'
+  maps: Sparse communication buys reliability at the cost of speed; use it only on hard, noisy questions.
+  verified: false
+- id: zollman-2010
+  title: The epistemic benefit of transient diversity
+  who: Zollman
+  year: 2010
+  venue: Erkenntnis 72(1):17-35
+  url: https://doi.org/10.1007/s10670-009-9194-6
+  repo: null
+  topic: fields-epistemology
+  finding: Diversity can be kept by limited communication or extreme priors; with both, groups may never converge,
+    so diversity should be transient.
+  unique: With very strong priors (up to about 3,000) network structure barely matters (1,000 trials per round,
+    10,000 rounds).
+  maps: Stubborn agents and sparse links are substitutes; schedule eventual convergence.
+  verified: true
+- id: rosenstock-2017
+  title: In epistemic networks, is less really more?
+  who: Rosenstock, Bruner & O'Connor
+  year: 2017
+  venue: Philosophy of Science 84(2):234-252
+  url: https://doi.org/10.1086/690717
+  repo: null
+  repo_status: journal online supplement (Python code; not opened)
+  topic: fields-epistemology
+  finding: Sparse networks help only when learning is hard (close options, little data per round, small groups);
+    otherwise they just slow learning.
+  unique: '10 agents, 1,000 trials per round: the cycle''s edge is under 2% at success rate 0.51 and zero at 0.525
+    or more.'
+  maps: Isolate agents only on hard, noisy questions; share strong verifiable signals at once.
+  verified: true
+- id: weisberg-2009
+  title: Epistemic landscapes and the division of cognitive labor
+  who: Weisberg & Muldoon
+  year: 2009
+  venue: Philosophy of Science 76(2):225-252
+  url: https://doi.org/10.1086/644786
+  repo: null
+  topic: fields-epistemology
+  finding: Mavericks explored a two-peak landscape fastest; follower-only groups did poorly; a few mavericks helped
+    follower groups.
+  unique: 10 mavericks found both peaks in 99% of runs (mean 80 cycles); 10 followers never did.
+  maps: Superficially supports explorer agents, but the critique shows the result is fragile.
+  verified: true
+- id: alexander-2015
+  title: Epistemic landscapes, optimal search, and the division of cognitive labor
+  who: Alexander, Himmelreich & Thompson
+  year: 2015
+  venue: Philosophy of Science 82(3):424-453
+  url: https://doi.org/10.1086/681766
+  repo: https://johanneshimmelreich.net/assets/papers/epistemic-landscapes/epistemic-labor-model.nlogo
+  repo_status: authors' code or data (not GitHub)
+  topic: fields-epistemology
+  finding: The maverick benefit came largely from implementation errors; after fixes, adding mavericks gave no gain.
+  unique: Corrected followers explored 23% of the landscape after 1,000 steps vs 21% with mavericks; random walkers
+    beat the original controls about 24-fold.
+  maps: Audit code and run ablations before role-diversity claims shape the architecture.
+  verified: true
+- id: grim-2019
+  title: Diversity, ability, and expertise in epistemic communities
+  who: Grim, Singer, Bramson et al.
+  year: 2019
+  venue: Philosophy of Science 86(1):98-123
+  url: https://doi.org/10.1086/701070
+  repo: null
+  topic: fields-epistemology
+  finding: The diversity result replicates on random landscapes but reverses on smoother ones, where ability acts
+    like expertise.
+  unique: Random groups won 97.6% of 1,000 runs on random landscapes; the advantage reversed from smoothing factor
+    4.
+  maps: Specialists for well-understood bug classes, diversity for novel rugged surfaces.
+  verified: true
+- id: stasser-1985
+  title: 'Pooling of unshared information in group decision making: biased information sampling during discussion'
+  who: Stasser & Titus
+  year: 1985
+  venue: Journal of Personality and Social Psychology 48(6):1467-1478
+  url: https://doi.org/10.1037/0022-3514.48.6.1467
+  repo: null
+  topic: fields-psych
+  finding: Groups discuss shared information and miss hidden profiles; discussion reinforces initial preferences.
+  unique: Best candidate chosen by 83% of full-information groups vs 18% of hidden-profile groups (N=228).
+  maps: Require agents to report the evidence only they hold before aggregation.
+  verified: true
+- id: lu-2012
+  title: 'Twenty-five years of hidden profiles in group decision making: a meta-analysis'
+  who: Lu, Yuan & McLeod
+  year: 2012
+  venue: Personality and Social Psychology Review 16(1):54-75
+  url: https://doi.org/10.1177/1088868311417243
+  repo: null
+  topic: fields-psych
+  finding: Hidden-profile groups rarely solve the task and mention shared far more than unique information; medium
+    does not matter.
+  unique: '65 studies, 3,189 groups: about 8x less likely to solve (OR 8.05); shared vs unique mentions d=2.03.'
+  maps: The bias is robust; build the countermeasure into protocol, not prompts.
+  verified: true
+- id: diehl-1987
+  title: 'Productivity loss in brainstorming groups: toward the solution of a riddle'
+  who: Diehl & Stroebe
+  year: 1987
+  venue: Journal of Personality and Social Psychology 53(3):497-509
+  url: https://doi.org/10.1037/0022-3514.53.3.497
+  repo: null
+  topic: fields-psych
+  finding: Brainstorming groups lose productivity mainly through production blocking, not free riding or evaluation
+    fear.
+  unique: 'Experiment 4: real groups 55.67 ideas vs 102.67 for unblocked individuals per 4-person unit.'
+  maps: Generate hypotheses independently in parallel, then merge.
+  verified: true
+- id: becker-2017
+  title: Network dynamics of social influence in the wisdom of crowds
+  who: Becker, Brackbill & Centola
+  year: 2017
+  venue: PNAS 114(26):E5070-E5076
+  url: https://doi.org/10.1073/pnas.1615978114
+  repo: joshua-a-becker/degroot-simulation
+  repo_status: stated by the authors
+  topic: fields-psych
+  finding: In decentralised networks social influence improved accuracy because accurate people revised less; centralised
+    hubs could mislead.
+  unique: 'N=1,360: individual error fell 23% and group-mean error from 0.69 to 0.62 SD; a misled central node raised
+    error 19%.'
+  maps: Exchange after independent estimates only if no agent acts as a dominant hub.
+  verified: true
+- id: schweiger-1986
+  title: 'Group approaches for improving strategic decision making: a comparative analysis of dialectical inquiry,
+    devil''s advocacy, and consensus'
+  who: Schweiger, Sandberg & Ragan
+  year: 1986
+  venue: Academy of Management Journal 29(1):51-71
+  url: https://doi.org/10.5465/255859
+  repo: null
+  topic: fields-psych
+  finding: Dialectical inquiry and devil's advocacy produced better recommendations and assumptions than consensus,
+    with lower satisfaction.
+  unique: '120 MBA students in 30 groups: assumption validity 4.27 (DI), 3.81 (DA), 3.16 (consensus).'
+  maps: Structured conflict raises quality; don't optimise agent teams for agreement.
+  verified: true
+- id: nemeth-2001
+  title: 'Devil''s advocate versus authentic dissent: stimulating quantity and quality'
+  who: Nemeth, Brown & Rogers
+  year: 2001
+  venue: European Journal of Social Psychology 31(6):707-720
+  url: https://doi.org/10.1002/ejsp.58
+  repo: null
+  topic: fields-psych
+  finding: Authentic dissent stimulated more solutions than an assigned devil's advocate using the same arguments.
+  unique: Mean solutions 2.76 (authentic) vs 1.86 (assigned) vs 1.84 (control); 94 participants.
+  maps: Ground critics' dissent in different evidence or methods rather than prompted contrarianism.
+  verified: true
+- id: janis-1982
+  title: 'Groupthink: Psychological Studies of Policy Decisions and Fiascoes (2nd ed.; 1st ed. Victims of Groupthink,
+    1972)'
+  who: Janis
+  year: 1982
+  venue: Houghton Mifflin (book)
+  url: https://archive.org/details/victimsofgroupth0000jani
+  repo: null
+  topic: fields-psych
+  finding: Cohesive, insulated groups with directive leaders seek concurrence and stop examining alternatives.
+  unique: Qualitative case studies; its remedies (leaders withhold preferences, critical evaluators, outside experts)
+    became red-team practice.
+  maps: The planner or judge should not reveal preferred hypotheses early; include outside critics.
+  verified: true
+- id: esser-1998
+  title: 'Alive and well after 25 years: a review of groupthink research'
+  who: Esser
+  year: 1998
+  venue: Organizational Behavior and Human Decision Processes 73(2-3):116-141
+  url: https://doi.org/10.1006/obhd.1998.2758
+  repo: null
+  topic: fields-psych
+  finding: Groupthink has partial support; directive leadership and lack of methodical procedures matter most, cohesiveness
+    little.
+  unique: Review including 11 laboratory studies.
+  maps: 'Protective levers are procedural: non-directive leadership and mandated methods.'
+  verified: true
+- id: woolley-2010
+  title: Evidence for a collective intelligence factor in the performance of human groups
+  who: Woolley, Chabris, Pentland, Hashmi & Malone
+  year: 2010
+  venue: Science 330(6004):686-688
+  url: https://doi.org/10.1126/science.1193147
+  repo: null
+  topic: fields-psych
+  finding: A single collective-intelligence factor predicted group performance, linked to social sensitivity and
+    equal turn-taking more than IQ.
+  unique: 699 people, 192 groups; first factor 43-44% of variance; r=.15 with average IQ and r=-.41 with unequal
+    turn-taking.
+  maps: Process may matter, but critiques caution against a general team score.
+  verified: true
+- id: crede-2017
+  title: 'The structure of group task performance - a second look at collective intelligence: comment on Woolley
+    et al. (2010)'
+  who: Crede & Howardson
+  year: 2017
+  venue: Journal of Applied Psychology 102(10):1483-1492
+  url: https://doi.org/10.1037/apl0000176
+  repo: null
+  topic: fields-psych
+  finding: Reanalysis found weak support for a single collective-intelligence factor.
+  unique: Across 6 samples the factor captured only .22-.35 of variance, with loadings as low as .11 (accepted manuscript).
+  maps: Don't assume a general quality score for agent teams.
+  verified: true
+- id: bates-2017
+  title: 'Smart groups of smart people: evidence for IQ as the origin of collective intelligence in the performance
+    of human groups'
+  who: Bates & Gupta
+  year: 2017
+  venue: Intelligence 60:46-56
+  url: https://doi.org/10.1016/j.intell.2016.11.004
+  repo: null
+  topic: fields-psych
+  finding: Group IQ was largely explained by members' IQ; share of women and turn-taking added nothing.
+  unique: 'Three studies, 312 people: member IQ explained about 80% of group-IQ differences (beta 0.86) (accepted
+    manuscript).'
+  maps: Member capability may dominate process in agent teams; test before engineering conversation.
+  verified: true
+- id: riedl-2021
+  title: Quantifying collective intelligence in human groups
+  who: Riedl, Kim, Gupta, Malone & Woolley
+  year: 2021
+  venue: PNAS 118(21):e2005737118 (correction PNAS 119(19):e2204380119, 2022)
+  url: https://doi.org/10.1073/pnas.2005737118
+  repo: riedlc/QuantifyingCI
+  repo_status: stated by the authors
+  topic: fields-psych
+  finding: Meta-analysis supports a general group-performance factor predicting new tasks; process and social perceptiveness
+    matter more than skill.
+  unique: 5,279 individuals in 1,356 groups; a 2022 correction cut average variance extracted from 44% to 19.6%.
+  maps: Even best-case team-level c is modest; evaluate agent teams per task family.
+  verified: true
+- id: wegner-1987
+  title: 'Transactive memory: a contemporary analysis of the group mind'
+  who: Wegner
+  year: 1987
+  venue: In Mullen & Goethals (eds), Theories of Group Behavior, Springer, 185-208
+  url: https://doi.org/10.1007/978-1-4612-4634-3_9
+  repo: null
+  topic: fields-psych
+  finding: 'Groups remember through transactive memory: knowing who knows what, allocating new information and coordinating
+    retrieval.'
+  unique: Conceptual chapter defining directory updating, information allocation and retrieval coordination.
+  maps: Keep a queryable who-knows-what directory and route questions.
+  verified: true
+- id: lewis-2003
+  title: 'Measuring transactive memory systems in the field: scale development and validation'
+  who: Lewis
+  year: 2003
+  venue: Journal of Applied Psychology 88(4):587-604
+  url: https://doi.org/10.1037/0021-9010.88.4.587
+  repo: null
+  topic: fields-psych
+  finding: A 15-item scale measuring specialisation, credibility and coordination predicts team performance.
+  unique: Validated on 124 lab, 64 MBA and 27 company teams; correlation with performance up to r=.73.
+  maps: Use the three dimensions as health checks for the routing layer.
+  verified: true
+- id: avizienis-1985
+  title: The N-version approach to fault-tolerant software
+  who: Avizienis
+  year: 1985
+  venue: IEEE Transactions on Software Engineering SE-11(12):1491-1501
+  url: https://doi.org/10.1109/TSE.1985.231893
+  repo: null
+  topic: fields-reliability
+  finding: 'Defines N-version programming: independent versions from one spec run in parallel with voting and deliberate
+    design diversity.'
+  unique: Position paper on the UCLA DEDIX testbed (e.g., 30 programmers started and 18 delivered in one specification
+    exercise).
+  maps: Template for redundant hunters and verifiers with adjudication.
+  verified: true
+- id: knight-1986
+  title: An experimental evaluation of the assumption of independence in multiversion programming
+  who: Knight & Leveson
+  year: 1986
+  venue: IEEE Transactions on Software Engineering SE-12(1):96-109
+  url: https://doi.org/10.1109/TSE.1986.6312924
+  repo: null
+  topic: fields-reliability
+  finding: Independently written versions failed together far more often than independence predicts.
+  unique: '27 versions, 1,000,000 tests: 1,255 coincident-failure tests; independence rejected at 99% confidence
+    (z=100.51).'
+  maps: Measure coincident misses among agents rather than assume independence.
+  verified: true
+- id: ron-2026
+  title: N-Version Programming with Coding Agents
+  who: Ron, Baudry & Monperrus
+  year: 2026
+  venue: arXiv:2606.20158 (preprint)
+  url: https://doi.org/10.48550/arXiv.2606.20158
+  repo: ASSERT-KTH/Knight-Leveson-Redux
+  repo_status: stated by the authors
+  topic: fields-reliability
+  finding: Coding-agent implementations reproduce Knight-Leveson common-mode failure, yet three-version voting still
+    helps.
+  unique: '48 implementations from 5 agent systems and 23 models: 429 coincident failures vs 115.36 expected (z=29.20);
+    mean failures 387.44 to 130.99 with voting.'
+  maps: LLM agents share failure modes across vendors; redundancy helps but less than independence implies.
+  verified: true
+- id: eckhardt-1985
+  title: A theoretical basis for the analysis of multiversion software subject to coincident errors
+  who: Eckhardt & Lee
+  year: 1985
+  venue: IEEE Transactions on Software Engineering SE-11(12):1511-1517
+  url: https://doi.org/10.1109/TSE.1985.231895
+  repo: null
+  topic: fields-reliability
+  finding: Variation in input difficulty makes independently developed versions fail together, so independence-based
+    estimates are optimistic.
+  unique: Joint failure exceeds independence by the variance of difficulty; in the authors' NASA TM illustration
+    5 versions gained about 2 orders of magnitude vs more than 5 predicted.
+  maps: Bugs that are hard for every agent will be missed by all unless methods differ.
+  verified: true
+- id: littlewood-1989
+  title: Conceptual modeling of coincident failures in multiversion software
+  who: Littlewood & Miller
+  year: 1989
+  venue: IEEE Transactions on Software Engineering 15(12):1596-1614
+  url: https://doi.org/10.1109/32.58771
+  repo: null
+  topic: fields-reliability
+  finding: Forced diversity of development methods can reduce coincident failure, in principle below independence.
+  unique: Theoretical covariance formulation of methods' difficulty functions (taken from a 2001 review; full text
+    unverified).
+  maps: Diversify by method, not just vendor, to decorrelate difficulty profiles.
+  verified: false
+- id: basili-1996
+  title: The empirical investigation of perspective-based reading
+  who: Basili, Green, Laitenberger, Lanubile, Shull, Sorumgard & Zelkowitz
+  year: 1996
+  venue: Empirical Software Engineering 1(2):133-164
+  url: https://doi.org/10.1007/BF00368702
+  repo: null
+  topic: fields-reliability
+  finding: Perspective-based reading improved professionals' defect detection relative to their usual methods.
+  unique: '1995 run, generic documents: individual detection 32.14 vs 24.64 (about 30% gain); NASA documents not
+    significant.'
+  maps: Give each reviewer agent a distinct perspective with an operational procedure.
+  verified: true
+- id: porter-1995
+  title: 'Comparing detection methods for software requirements inspections: a replicated experiment'
+  who: Porter, Votta & Basili
+  year: 1995
+  venue: IEEE Transactions on Software Engineering 21(6):563-575
+  url: https://doi.org/10.1109/32.391380
+  repo: null
+  topic: fields-reliability
+  finding: Scenario-based reading beat ad hoc and checklist reading; meeting gains were offset by meeting losses.
+  unique: 48 students in 16 teams; scenarios found about 35% more faults.
+  maps: Assign fault-class scenarios rather than generic checklists.
+  verified: true
+- id: votta-1993
+  title: Does every inspection need a meeting?
+  who: Votta
+  year: 1993
+  venue: Proc. ACM SIGSOFT FSE '93, Software Engineering Notes 18(5):107-114
+  url: https://doi.org/10.1145/167049.167070
+  repo: null
+  topic: fields-reliability
+  finding: Inspection meetings add few defects relative to their cost; alternatives such as depositions are proposed.
+  unique: Meeting-only faults about 3.9% of the total (reported by Porter et al. 1995; unverified against Votta's
+    text).
+  maps: Don't rely on debate rounds for discovery.
+  verified: false
+- id: johnson-1998
+  title: Does every inspection really need a meeting?
+  who: Johnson & Tjahjono
+  year: 1998
+  venue: Empirical Software Engineering 3(1):9-35
+  url: https://doi.org/10.1023/A:1009787822215
+  repo: null
+  topic: fields-reliability
+  finding: Review meetings did not find significantly more defects but filtered false positives much better.
+  unique: '72 students: false alarms 5.3% with meetings vs 22% merged (from the authors'' 1996 report; unverified
+    against the journal).'
+  maps: Use interaction for false-positive triage, not discovery.
+  verified: false
+- id: martin-1990
+  title: 'N-fold inspection: a requirements analysis technique'
+  who: Martin & Tsai
+  year: 1990
+  venue: Communications of the ACM 33(2):225-232
+  url: https://doi.org/10.1145/75577.75587
+  repo: null
+  topic: fields-reliability
+  finding: N independent inspection teams found far more requirements faults than one team, because overlap was
+    low.
+  unique: '10 teams on 92 faults: one team about 27%, all teams about 80% (from the authors'' 1992 follow-up; unverified).'
+  maps: Run multiple independent cells per target and merge by root cause.
+  verified: false
+- id: briand-2000
+  title: A comprehensive evaluation of capture-recapture models for estimating software defect content
+  who: Briand, El Emam, Freimut & Laitenberger
+  year: 2000
+  venue: IEEE Transactions on Software Engineering 26(6):518-540
+  url: https://doi.org/10.1109/32.852741
+  repo: null
+  topic: fields-reliability
+  finding: Capture-recapture accuracy depends on the number of inspectors; heterogeneity models (Mh, jackknife)
+    work best and few inspectors underestimate.
+  unique: With 4 or more inspectors median error 5-16%; with 3, Mh-jackknife median error -27%.
+  maps: Use at least four independent cells and heterogeneity-aware estimators.
+  verified: true
+- id: eick-1992
+  title: Estimating software fault content before coding
+  who: Eick, Loader, Long, Votta & Vander Wiel
+  year: 1992
+  venue: Proc. ICSE '92, 59-65
+  url: https://doi.org/10.1145/143062.143090
+  repo: null
+  topic: fields-reliability
+  finding: First use of capture-recapture on independent review findings to estimate total and remaining faults.
+  unique: 13 review meetings; assumed equal detectability (remaining-fault estimates unverified).
+  maps: Independent logging before merging is what enables recall estimation.
+  verified: false
+- id: bohme-2021
+  title: Estimating residual risk in greybox fuzzing
+  who: Bohme, Liyanage & Wustholz
+  year: 2021
+  venue: Proc. ESEC/FSE '21, 230-241
+  url: https://doi.org/10.1145/3468264.3468570
+  repo: Adaptive-Bias/fse21_paper270
+  repo_status: stated by the authors
+  topic: fields-reliability
+  finding: Adaptive coverage-guided sampling biases classic discovery estimators; adjusted estimators fix much of
+    the bias.
+  unique: Classic estimators were off by up to four orders of magnitude; the best adjusted estimator stayed within
+    one.
+  maps: Adaptive agents violate estimator assumptions; correct or calibrate.
+  verified: true
+- id: finifter-2013
+  title: An empirical study of vulnerability rewards programs
+  who: Finifter, Akhawe & Wagner
+  year: 2013
+  venue: Proc. USENIX Security '13, 273-288
+  url: https://www.usenix.org/conference/usenixsecurity13/technical-sessions/presentation/finifter
+  repo: null
+  topic: fields-sececo
+  finding: Reward programmes were cost-effective and out-found top internal researchers, but insiders found most
+    severe bugs.
+  unique: Chrome about $580K and Firefox about $570K over three years; only 2.25% of Chrome programme bugs were
+    duplicates.
+  maps: Pair many broad hunters with a few deep specialists.
+  verified: true
+- id: zhao-2015
+  title: An empirical study of web vulnerability discovery ecosystems
+  who: Zhao, Grossklags & Liu
+  year: 2015
+  venue: Proc. ACM CCS '15, 1105-1117
+  url: https://doi.org/10.1145/2810103.2813704
+  repo: null
+  topic: fields-sececo
+  finding: Wooyun and HackerOne both rely on large, heterogeneous hunter populations.
+  unique: Wooyun 7,744 hunters and 64,134 reports; HackerOne 1,653 hunters and 10,997 resolved reports.
+  maps: Breadth comes from many heterogeneous contributors.
+  verified: true
+- id: ablon-2017
+  title: 'Zero Days, Thousands of Nights: The Life and Times of Zero-Day Vulnerabilities and Their Exploits'
+  who: Ablon & Bogart
+  year: 2017
+  venue: RAND RR-1751-RC
+  url: https://doi.org/10.7249/RR1751
+  repo: null
+  topic: fields-sececo
+  finding: Zero-days live long and are rarely rediscovered by others in a given year.
+  unique: '207 exploits: mean lifetime 6.9 years; about 5.7% per year rediscovered.'
+  maps: High overlap among agents signals redundancy, not thoroughness.
+  verified: true
+- id: herr-2017
+  title: 'Taking Stock: Estimating Vulnerability Rediscovery'
+  who: Herr, Schneier & Morris
+  year: 2017
+  venue: Belfer Center, Harvard Kennedy School (SSRN 2928758)
+  url: https://doi.org/10.2139/ssrn.2928758
+  repo: mase-gh/Vulnerability-Rediscovery
+  repo_status: stated by the authors
+  topic: fields-sececo
+  finding: Vulnerability rediscovery is more frequent than RAND estimated and often fast.
+  unique: Revised estimate 12.7% overall (Chrome 10.8%, Firefox 14%, Android 21.9%, OpenSSL 3.4%).
+  maps: Use target-specific rediscovery rates as priors for overlap-based estimates.
+  verified: true
+- id: meneely-2009
+  title: 'Secure open source collaboration: an empirical study of Linus'' law'
+  who: Meneely & Williams
+  year: 2009
+  venue: Proc. ACM CCS '09, 453-462
+  url: https://doi.org/10.1145/1653662.1653717
+  repo: null
+  topic: fields-sececo
+  finding: Files changed by many or loosely connected developers were more likely to be vulnerable in the RHEL4
+    kernel.
+  unique: 33.3% of files changed by 9 or more developers were vulnerable vs a 1.96% base rate (about 16x).
+  maps: Keep artefact ownership clear; many editors add defects.
+  verified: true
+- id: raymond-1999
+  title: The Cathedral and the Bazaar
+  who: Raymond
+  year: 1999
+  venue: O'Reilly (book; essay online)
+  url: https://www.catb.org/~esr/writings/cathedral-bazaar/cathedral-bazaar/ar01s04.html
+  repo: null
+  topic: fields-sececo
+  finding: 'Formulates Linus''s law: with many testers and co-developers, bugs are characterised quickly and fixes
+    become obvious to someone.'
+  unique: Essay without data; explains the effect by each debugger seeing the problem differently.
+  maps: The operative ingredient is different eyes, not more eyes.
+  verified: true
+- id: alhazmi-2008
+  title: Application of vulnerability discovery models to major operating systems
+  who: Alhazmi & Malaiya
+  year: 2008
+  venue: IEEE Transactions on Reliability 57(1):14-22
+  url: https://doi.org/10.1109/TR.2008.916872
+  repo: null
+  topic: fields-sececo
+  finding: An S-shaped logistic discovery model best fits cumulative vulnerabilities in major operating systems.
+  unique: The logistic model fit all four systems; Rescorla's quadratic model fit 2 of 4.
+  maps: Fit saturation curves to cumulative unique finds as a reallocation signal.
+  verified: true
+- id: ozment-2006
+  title: 'Milk or wine: does software security improve with age?'
+  who: Ozment & Schechter
+  year: 2006
+  venue: Proc. USENIX Security '06, 93-104
+  url: https://www.usenix.org/conference/15th-usenix-security-symposium/milk-or-wine-does-software-security-improve-age
+  repo: null
+  topic: fields-sececo
+  finding: OpenBSD showed depletion of vulnerabilities present since the first studied release.
+  unique: 140 vulnerabilities over 7.5 years; reports of foundational vulnerabilities fell from 58 to 28 between
+    halves.
+  maps: Expect slow depletion on mature targets.
+  verified: true
+- id: rescorla-2005
+  title: Is finding security holes a good idea?
+  who: Rescorla
+  year: 2005
+  venue: IEEE Security & Privacy 3(1):14-19
+  url: https://doi.org/10.1109/MSP.2005.17
+  repo: null
+  topic: fields-sececo
+  finding: Available data showed no clear depletion of vulnerabilities from finding and fixing them.
+  unique: Could not rule out a constant discovery rate (best-case half-life about 2.5 years from the WEIS version;
+    unverified).
+  maps: Test for depletion per target before assuming a stopping curve.
+  verified: false
+- id: votipka-2018
+  title: 'Hackers vs. testers: a comparison of software vulnerability discovery processes'
+  who: Votipka, Stevens, Redmiles, Hu & Mazurek
+  year: 2018
+  venue: Proc. IEEE S&P 2018, 374-391
+  url: https://doi.org/10.1109/SP.2018.00003
+  repo: null
+  topic: fields-sececo
+  finding: Hackers and testers use similar processes but find different bugs because of different exposure and experience.
+  unique: '25 interviews: 13 of 15 hackers vs 4 of 10 testers had done hacking exercises.'
+  maps: Give hunters different exemplar corpora to diversify what they recognise.
+  verified: true
+- id: loreau-2001
+  title: Partitioning selection and complementarity in biodiversity experiments
+  who: Loreau & Hector
+  year: 2001
+  venue: Nature 412:72-76
+  url: https://doi.org/10.1038/35083573
+  repo: null
+  topic: fields-ecology
+  finding: An additive partition separates selection (dominance by productive species) from complementarity; in
+    BIODEPTH complementarity was positive and selection averaged zero.
+  unique: Net effect = N*mean(dRY)*mean(M) + N*cov(dRY, M).
+  maps: Partition agent-team gains into best-member dominance vs complementarity using solo and team runs.
+  verified: true
+- id: fox-2005
+  title: Interpreting the 'selection effect' of biodiversity on ecosystem function
+  who: Fox
+  year: 2005
+  venue: Ecology Letters 8(8):846-856
+  url: https://doi.org/10.1111/j.1461-0248.2005.00795.x
+  repo: null
+  topic: fields-ecology
+  finding: Refines the partition into dominance, trait-dependent complementarity and trait-independent complementarity.
+  unique: Price-equation derivation showing the selection term only partly reflects dominance.
+  maps: Distinguish agents that crowd others out from agents whose skills make others better.
+  verified: true
+- id: cardinale-2006
+  title: Effects of biodiversity on the functioning of trophic groups and ecosystems
+  who: Cardinale, Srivastava, Duffy, Wright, Downing, Sankaran & Jouseau
+  year: 2006
+  venue: Nature 443:989-992
+  url: https://doi.org/10.1038/nature05202
+  repo: null
+  topic: fields-ecology
+  finding: Diverse mixtures beat the average monoculture but typically only matched the best single species.
+  unique: Meta-analysis of 111 experiments across four trophic groups.
+  maps: Expect agent teams to match their best member unless niches are engineered; test it explicitly.
+  verified: true
+- id: macarthur-1958
+  title: Population ecology of some warblers of northeastern coniferous forests
+  who: MacArthur
+  year: 1958
+  venue: Ecology 39(4):599-619
+  url: https://doi.org/10.2307/1931600
+  repo: null
+  topic: fields-ecology
+  finding: Five similar warbler species coexisted by partitioning feeding zones, foraging movements and nest sites
+    within the same trees.
+  unique: 16 within-tree feeding zones recorded; movement profiles differed (chi-square P<.01) for all pairs but
+    one.
+  maps: Assign niches (code regions, phases, bug classes) to make similar agents non-redundant.
+  verified: true
+- id: bonabeau-1996
+  title: Quantitative study of the fixed threshold model for the regulation of division of labour in insect societies
+  who: Bonabeau, Theraulaz & Deneubourg
+  year: 1996
+  venue: Proceedings of the Royal Society B 263(1376):1565-1569
+  url: https://doi.org/10.1098/rspb.1996.0229
+  repo: null
+  topic: fields-ecology
+  finding: 'Fixed response thresholds explain flexible division of labour: high-threshold workers take over when
+    specialists are removed.'
+  unique: Response probability s^2/(s^2+theta^2); simulations reproduce Pheidole majors taking over below a 1:1
+    minor:major ratio.
+  maps: Publish task stimuli and let agents with heterogeneous thresholds self-select.
+  verified: true
+- id: list-2009
+  title: 'Independence and interdependence in collective decision making: an agent-based model of nest-site choice
+    by honeybee swarms'
+  who: List, Elsholtz & Seeley
+  year: 2009
+  venue: Philosophical Transactions of the Royal Society B 364(1518):755-762
+  url: https://doi.org/10.1098/rstb.2008.0277
+  repo: null
+  topic: fields-ecology
+  finding: Independent assessment plus interdependent attention lets honeybee swarms pick the best site; either
+    alone fails.
+  unique: '200 scouts, 5 sites: best site won 246/250 runs at interdependence 0.8 vs 11/250 at 0.2 under a strict
+    quorum.'
+  maps: Follow peers' leads for attention but verify independently before endorsing.
+  verified: true
+- id: heuer-1999
+  title: Psychology of Intelligence Analysis (ch. 8, Analysis of Competing Hypotheses)
+  who: Heuer
+  year: 1999
+  venue: CIA Center for the Study of Intelligence (book)
+  url: https://www.cia.gov/resources/csi/static/Pyschology-of-Intelligence-Analysis.pdf
+  repo: null
+  topic: fields-intel
+  finding: ACH is an eight-step method that weighs evidence against all hypotheses and seeks disconfirmation.
+  unique: Ranks hypotheses by least inconsistent evidence; no controlled test in the book.
+  maps: Judges keep a hypothesis-by-evidence matrix per candidate vulnerability.
+  verified: true
+- id: dhami-2019
+  title: The analysis of competing hypotheses in intelligence analysis
+  who: Dhami, Belton & Mandel
+  year: 2019
+  venue: Applied Cognitive Psychology 33(6):1080-1090
+  url: https://doi.org/10.1002/acp.3550
+  repo: null
+  topic: fields-intel
+  finding: In a randomised test, ACH users skipped steps and showed mixed bias reduction, with possibly more inconsistency
+    and error.
+  unique: 50 intelligence analysts randomly assigned to ACH or not.
+  maps: Make each ACH cell an executable check rather than a rating.
+  verified: true
+- id: teamb-1976
+  title: 'Intelligence Community Experiment in Competitive Analysis - Soviet Strategic Objectives: An Alternative
+    View (Report of Team B)'
+  who: Team B (Pipes et al.)
+  year: 1976
+  venue: Declassified report, CIA Reading Room
+  url: https://www.cia.gov/readingroom/docs/CIA-RDP91M00696R001000110006-8.pdf
+  repo: null
+  topic: fields-intel
+  finding: An outside panel chosen for its darker priors concluded official Soviet estimates understated the threat.
+  unique: Members deliberately selected for known views; about 12 weeks of work; three B teams in total.
+  maps: Red teams stacked with one prior confirm that prior; balance composition.
+  verified: true
+- id: ssci-1978
+  title: The National Intelligence Estimates A-B Team Episode Concerning Soviet Strategic Capability and Objectives
+  who: US Senate Select Committee on Intelligence
+  year: 1978
+  venue: Committee Print, 95th Congress
+  url: https://www.intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-filesations-95nie-ab.pdf
+  repo: null
+  topic: fields-intel
+  finding: The objectives panel's composition predetermined its outcome; the technical B teams contributed constructively.
+  unique: Recommended broadly representative outside panels, stricter monitoring, and that policymakers define questions,
+    not answers.
+  maps: Run adversarial review on technical, testable questions with balanced teams and oversight.
+  verified: true
+- id: ukmod-2021
+  title: Red Teaming Handbook (3rd edition)
+  who: UK MoD DCDC
+  year: 2021
+  venue: UK Ministry of Defence, Development, Concepts and Doctrine Centre
+  url: https://www.gov.uk/government/publications/a-guide-to-red-teaming
+  repo: null
+  topic: fields-intel
+  finding: Defines red teaming as independent application of structured, creative and critical thinking techniques,
+    combining quick mindset techniques with formal methods.
+  unique: 'Rules: everyone speaks once before anyone twice, seniors speak last; leaders hide preferences; rotate
+    or import devil''s advocates.'
+  maps: Judge speaks last; rotate the devil's-advocate role; include an outsider critic.
+  verified: true
+- id: ufmcs-2019
+  title: 'The Red Team Handbook: The Army''s Guide to Making Better Decisions, version 9.0'
+  who: UFMCS / TRADOC G-2
+  year: 2019
+  venue: US Army UFMCS handbook (undated; year inferred, unverified)
+  url: https://home.army.mil/wood/6115/8222/0759/RedTeamHB.pdf
+  repo: null
+  topic: fields-intel
+  finding: Red teaming rests on four principles and tools such as Think-Write-Share, devil's advocacy, premortem,
+    ACH and Team A/Team B.
+  unique: Groupthink mitigation operationalised as independent writing before sharing plus a designated contrarian.
+  maps: Commit independent outputs before reveal; use Team A/Team B only for genuinely competing hypotheses.
+  verified: true

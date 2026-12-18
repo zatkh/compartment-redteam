@@ -1,0 +1,23 @@
+id: drawbridge-2011
+type: work
+kind: system
+role: isolates
+title: Drawbridge
+year: 2011
+venue: MSR
+status: curated
+summary: Windows picoprocess library OS
+unique: Conceptual ancestor of narrow-interface library OSes
+interface_text: Small picoprocess ABI
+layer:
+- vmm
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: No public code found ❓
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Unikernels and library OSes'
+updated: '2026-11-26'

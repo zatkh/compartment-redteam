@@ -1,0 +1,7 @@
+{"resultsPerPage": 1, "startIndex": 0, "totalResults": 1, "format": "NVD_CVE", "version": "2.0",
+ "vulnerabilities": [{"cve": {"id": "CVE-2099-0002", "published": "2099-02-01T00:00:00.000", "lastModified": "2099-02-02T00:00:00.000",
+   "descriptions": [{"lang": "en", "value": "TEST FIXTURE. In Docker Sandboxes, the socket relay checks a path and then reconnects by name, allowing a microVM guest to reach host sockets."}],
+   "metrics": {"cvssMetricV31": [{"cvssData": {"version": "3.1", "baseScore": 8.8, "vectorString": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H"}}]},
+   "weaknesses": [{"description": [{"lang": "en", "value": "CWE-367"}]}],
+   "configurations": [{"nodes": [{"cpeMatch": [{"vulnerable": true, "criteria": "cpe:2.3:a:docker:sandboxes:*:*:*:*:*:*:*:*"}]}]}],
+   "references": [{"url": "https://example.invalid/nvd"}]}}]}

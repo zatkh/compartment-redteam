@@ -1,0 +1,29 @@
+id: inspect-sandbox-providers-2024
+type: work
+kind: benchmark
+role: evaluates
+title: Inspect sandbox providers
+year: 2024
+venue: UK AISI
+status: curated
+summary: 'Pluggable sandbox environments for evaluations: Docker built in, plus Kubernetes (gVisor + Cilium),
+  Proxmox VMs and microVM providers'
+unique: 'Isolation protocol along three axes: tooling, host and network'
+interface_text: Only explicit sandbox() calls are isolated; tool code runs in the eval process
+layer:
+- os-process
+- language-runtime
+code:
+  repos:
+  - UKGovernmentBEIS/inspect_k8s_sandbox
+  license:
+  - MIT
+  project_status: []
+  text: inspect_k8s_sandbox · MIT; inspect_proxmox_sandbox (licence ❓)
+links:
+- https://github.com/UKGovernmentBEIS/inspect_k8s_sandbox
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Containment benchmarks and evaluation sandboxes'
+updated: '2026-11-26'

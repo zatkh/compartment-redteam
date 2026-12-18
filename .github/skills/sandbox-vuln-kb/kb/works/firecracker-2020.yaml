@@ -1,0 +1,32 @@
+id: firecracker-2020
+type: work
+kind: system
+role: isolates
+title: Firecracker
+year: 2020
+venue: NSDI, AWS
+status: curated
+summary: Minimal KVM virtual machine monitor for serverless and sandboxes
+unique: Tiny device model plus a jailer process, seccomp and a pre-booted pool behind Lambda
+interface_text: virtio-net/blk/vsock over MMIO, serial console; host REST API
+layer:
+- vmm
+- hypervisor
+interface:
+- virtio-device
+- vmm-api
+- vsock-guest-agent
+code:
+  repos:
+  - firecracker-microvm/firecracker
+  license:
+  - Apache-2.0
+  project_status: []
+  text: firecracker-microvm/firecracker · Apache-2.0
+links:
+- https://github.com/firecracker-microvm/firecracker
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): MicroVMs, VMMs and fast start'
+updated: '2026-11-26'

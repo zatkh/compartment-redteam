@@ -1,0 +1,36 @@
+id: amd-sb-3038-2026
+type: work
+kind: attack
+role: attacks
+title: AMD-SB-3038
+year: 2026
+venue: Nov 2026
+status: curated
+summary: Host could overlap MMIO regions with DRAM, breaking integrity (CVE-2026-40670)
+unique: Recent, still being patched
+interface_text: Host-defined memory map
+layer:
+- tee
+tee_form:
+- confidential-vm
+tee_impl:
+- amd-sev-snp
+interface:
+- dram-bus
+- mmio-pio-dma
+primitive:
+- ext-tee
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: Advisory
+links:
+- https://github.com/advisories/GHSA-jp9h-f3pq-h495
+related_cves:
+- CVE-2026-40670
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Confidential VMs, TEEs and VBS: attacks across the host → guest interface'
+updated: '2026-11-26'

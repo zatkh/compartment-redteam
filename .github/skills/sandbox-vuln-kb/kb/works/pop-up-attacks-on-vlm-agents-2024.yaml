@@ -1,0 +1,26 @@
+id: pop-up-attacks-on-vlm-agents-2024
+type: work
+kind: attack
+role: attacks
+title: Pop-up attacks on VLM agents
+year: 2024
+venue: ACL 2025, [arXiv 2411.02391](https://arxiv.org/abs/2411.02391
+status: curated
+summary: Adversarial pop-ups are clicked 86% of the time in OSWorld and VisualWebArena
+interface_text: The visual channel of computer-use agents
+layer:
+- agent-harness
+code:
+  repos:
+  - SALT-NLP/PopupAttack
+  license: []
+  project_status: []
+  text: SALT-NLP/PopupAttack · licence ❓
+links:
+- https://arxiv.org/abs/2411.02391
+- https://github.com/SALT-NLP/PopupAttack
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Attacks that cross agent and tool boundaries'
+updated: '2026-11-26'

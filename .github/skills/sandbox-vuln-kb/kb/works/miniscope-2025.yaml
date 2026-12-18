@@ -1,0 +1,30 @@
+id: miniscope-2025
+type: work
+kind: system
+role: defends
+title: MiniScope
+year: 2025
+venue: v2 Oct 2026, UC Berkeley / IBM, [arXiv 2512.11147](https://arxiv.org/abs/2512.11147
+status: curated
+summary: Task-centric, hierarchical permissions enforced at run time
+unique: 43–89% fewer confirmations than per-tool prompts; found over-privileged connectors in commercial
+  assistants
+interface_text: Depends on how fine-grained provider scopes are
+layer:
+- protocol-edge
+interface:
+- oauth-scopes
+primitive:
+- ext-harness
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: No public code found (the security-pride/MiniScope repo is unrelated)
+links:
+- https://arxiv.org/abs/2512.11147
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Isolating AI agents: academic architectures'
+updated: '2026-11-26'

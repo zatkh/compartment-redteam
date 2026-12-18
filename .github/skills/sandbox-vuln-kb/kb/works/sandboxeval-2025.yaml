@@ -1,0 +1,26 @@
+id: sandboxeval-2025
+type: work
+kind: benchmark
+role: evaluates
+title: SandboxEval
+year: 2025
+venue: UL Research Institutes, [arXiv 2504.00018](https://arxiv.org/abs/2504.00018
+status: curated
+summary: Probes a sandbox for information exposure, filesystem changes, outbound communication and dangerous
+  operations
+unique: Tests the sandbox rather than the model
+interface_text: Small hand-written suite; one platform (Dyff)
+layer:
+- agent-harness
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: No public code found ❓
+links:
+- https://arxiv.org/abs/2504.00018
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Containment benchmarks and evaluation sandboxes'
+updated: '2026-11-26'

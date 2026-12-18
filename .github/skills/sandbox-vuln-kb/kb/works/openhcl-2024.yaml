@@ -1,0 +1,36 @@
+id: openhcl-2024
+type: work
+kind: system
+role: isolates
+title: OpenHCL
+year: 2024
+venue: Microsoft
+status: curated
+summary: Paravisor in a higher VTL that emulates devices for the guest
+unique: Lets unenlightened OSes run as CVMs
+interface_text: VMBus and emulated devices fed by the untrusted host
+layer:
+- tee
+- hypervisor
+tee_form:
+- confidential-vm
+tee_impl:
+- generic
+interface:
+- vmbus
+primitive:
+- ext-tee
+code:
+  repos:
+  - microsoft/openvmm
+  license:
+  - MIT
+  project_status: []
+  text: microsoft/openvmm · MIT
+links:
+- https://github.com/microsoft/openvmm
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): CPU TEE stacks, paravisors and attestation'
+updated: '2026-11-26'

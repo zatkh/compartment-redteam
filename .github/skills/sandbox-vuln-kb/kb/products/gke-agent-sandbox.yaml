@@ -1,0 +1,33 @@
+id: gke-agent-sandbox
+type: product
+kind: industry-hosted
+name: GKE Agent Sandbox
+internal: false
+status: curated
+docs:
+- https://docs.cloud.google.com/kubernetes-engine/docs/concepts/machine-learning/agent-sandbox
+repo: https://github.com/kubernetes-sigs/agent-sandbox
+license: Apache-2.0
+primitive:
+- ext-gvisor
+layer:
+- os-process
+attack_surface:
+- gpu-ioctl
+- procfs-mount
+- syscall
+isolation:
+  mechanism: 'Orchestrator only: isolation comes from gVisor or microVMs on GKE, or Kata when self-managed.
+    With no runtime class set there is no kernel isolation'
+  network_and_secrets: Default-deny NetworkPolicy per SandboxTemplate, but not for a Sandbox created directly
+unique: Warm pools; pod snapshots (gVisor only); aimed at RL and evaluation loops
+identifiers:
+  github:
+  - kubernetes-sigs/agent-sandbox
+  keywords:
+  - gke agent sandbox
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

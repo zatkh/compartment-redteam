@@ -1,0 +1,36 @@
+id: openvmm-openhcl-2024
+type: work
+kind: system
+role: isolates
+title: OpenVMM / OpenHCL
+year: 2024
+venue: Microsoft
+status: curated
+summary: Modular Rust VMM; most development is on the OpenHCL paravisor
+unique: The paravisor runs at a higher VTL inside the guest's own boundary, so unmodified OSes can run as confidential
+  VMs; ships fuzz targets and an agent fuzzing skill
+interface_text: VMBus, emulated and paravirtual devices; KVM, MSHV and WHP back ends
+layer:
+- tee
+- hypervisor
+tee_form:
+- confidential-vm
+tee_impl:
+- generic
+interface:
+- vmbus
+code:
+  repos:
+  - microsoft/openvmm
+  license:
+  - MIT
+  project_status:
+  - active
+  text: microsoft/openvmm · MIT · active
+links:
+- https://github.com/microsoft/openvmm
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): MicroVMs, VMMs and fast start'
+updated: '2026-11-26'

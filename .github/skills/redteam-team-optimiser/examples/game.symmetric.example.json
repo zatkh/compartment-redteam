@@ -1,0 +1,13 @@
+{
+  "type": "symmetric",
+  "description": "Fictional agent-vs-agent meta-game: P(row agent's findings beat column agent's in a head-to-head review). X-large, Y-coder and Z-mini form a rock-paper-scissors cycle; X-large-v2 is a near clone of X-large; W-base loses to everyone",
+  "players": ["X-large", "Y-coder", "Z-mini", "X-large-v2", "W-base"],
+  "win_rate": [
+    [0.50, 0.70, 0.30, 0.52, 0.80],
+    [0.30, 0.50, 0.70, 0.32, 0.75],
+    [0.70, 0.30, 0.50, 0.71, 0.70],
+    [0.48, 0.68, 0.29, 0.50, 0.82],
+    [0.20, 0.25, 0.30, 0.18, 0.50]
+  ],
+  "plays": 40
+}

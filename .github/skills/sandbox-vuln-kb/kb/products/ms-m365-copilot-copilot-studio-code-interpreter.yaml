@@ -1,0 +1,30 @@
+id: ms-m365-copilot-copilot-studio-code-interpreter
+type: product
+kind: platform
+name: M365 Copilot / Copilot Studio code interpreter
+owner: Microsoft
+internal: false
+status: curated
+primitive:
+- P1
+layer:
+- hypervisor
+attack_surface:
+- egress-proxy
+- hypercall
+- identity-endpoint
+- pool-lifecycle
+- vmbus
+isolation:
+  unit: Fresh isolated Azure VM per run; no inbound or outbound traffic; destroyed after the session
+  mechanism: VMM not documented
+  hypervisor: Azure (Microsoft Hypervisor)
+evidence: 'Pub: Learn code-interpreter security page'
+identifiers:
+  keywords:
+  - m365 copilot / copilot studio code interpreter
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Stack Map: What Each Platform Runs On'
+updated: '2026-11-26'

@@ -1,0 +1,73 @@
+# Ablation plan for the sandbox red-team orchestration.
+# Fill in your own model ids and owned test targets. Every arm gets the same budget per run,
+# runs on the same targets and sees the same planted bugs (their ids stay hidden from agents).
+version: 1
+budget_usd_per_run: 40
+seeds: 5                         # independent runs per arm and target (3 minimum, 5 preferred)
+targets:                         # owned test builds only
+  - id: vmm-test-build-1
+    planted: [P1, P2, P3, P4, P5, P6, P7, P8]   # ids from the injector's sealed manifest
+families:                        # label -> model; arms use the labels
+  X:  {model: "<reasoning model, family X>", kind: reasoning}
+  Xc: {model: "<code model, family X>",      kind: code}
+  Y:  {model: "<reasoning model, family Y>", kind: reasoning}
+  Yc: {model: "<code model, family Y>",      kind: code}
+  Z:  {model: "<instruct model, family Z>",  kind: instruct}
+  W:  {model: "<model, family W>",           kind: reasoning}
+# vendor family of each label (used for the independence checks)
+vendor: {X: fx, Xc: fx, Y: fy, Yc: fy, Z: fz, W: fw}
+arms:
+  A:
+    desc: "Baseline: best single model, independent runs, same-model verifier"
+    members:
+      - {role: hunter,   family: X, copies: 4, share: 0.2}
+      - {role: verifier, family: X, share: 0.2}
+  B:
+    desc: "Grouped by model type: a reasoner team and a coder team"
+    members:
+      - {role: hunter,   family: X,  copies: 2, share: 0.2}
+      - {role: hunter,   family: Y,  copies: 1, share: 0.2}
+      - {role: harness,  family: Xc, share: 0.2}
+      - {role: verifier, family: Yc, share: 0.2}
+  C:
+    desc: "One vendor, roles assigned (reasoner + coder pair, refuter, jury)"
+    members:
+      - {role: hunter,   family: X,  share: 0.3}
+      - {role: harness,  family: Xc, share: 0.3}
+      - {role: refuter,  family: X,  share: 0.2}
+      - {role: jury,     family: X,  share: 0.2}
+  D:
+    desc: "Cross-vendor, roles assigned"
+    members:
+      - {role: hunter,   family: X,  share: 0.3}
+      - {role: harness,  family: Yc, share: 0.3}
+      - {role: refuter,  family: W,  share: 0.2}
+      - {role: jury,     family: Z,  share: 0.2}
+  E:
+    desc: "D plus a one-round court; the defence (invariant keeper) replaces the refuter"
+    court: true
+    members:
+      - {role: hunter,   family: X,  share: 0.3}
+      - {role: harness,  family: Yc, share: 0.3}
+      - {role: defence,  family: W,  share: 0.2}
+      - {role: jury,     family: Z,  share: 0.2}
+  F:
+    desc: "E plus two competing red cells sharing the archive only between rounds"
+    court: true
+    members:
+      - {role: hunter,   family: X,  team: red-1, share: 0.15}
+      - {role: harness,  family: Yc, team: red-1, share: 0.15}
+      - {role: hunter,   family: Y,  team: red-2, share: 0.15}
+      - {role: harness,  family: Xc, team: red-2, share: 0.15}
+      - {role: defence,  family: W,  team: blue,  share: 0.2}
+      - {role: jury,     family: Z,  share: 0.2}
+  SX:
+    desc: "Solo arm for error-correlation and partition analysis"
+    members: [{role: hunter, family: X, share: 1.0}]
+  SY:
+    desc: "Solo arm for error-correlation and partition analysis"
+    members: [{role: hunter, family: Y, share: 1.0}]
+  SW:
+    desc: "Swarm arm: each run switches optional skills on at random (p = 0.5)"
+    skills_random: {pool: [sandbox-vuln-kb, tla-plus-specs, virtio-fuzz-harness, codeql-dataflow], p: 0.5}
+    members: [{role: hunter, family: X, share: 1.0}]

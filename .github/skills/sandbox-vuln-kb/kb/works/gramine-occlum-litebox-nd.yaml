@@ -1,0 +1,31 @@
+id: gramine-occlum-litebox-nd
+type: work
+kind: system
+role: isolates
+title: Gramine / Occlum / LiteBox
+status: curated
+summary: Library OSes inside enclaves or CVMs
+unique: LiteBox spans SNP, OP-TEE and LVBS with one interface
+interface_text: Host syscall/OCALL results (Iago surface)
+layer:
+- tee
+- os-process
+tee_form:
+- enclave
+tee_impl:
+- intel-sgx
+interface:
+- enclave-export
+- syscall
+primitive:
+- ext-tee
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: See §6.5.2
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): CPU TEE stacks, paravisors and attestation'
+updated: '2026-11-26'

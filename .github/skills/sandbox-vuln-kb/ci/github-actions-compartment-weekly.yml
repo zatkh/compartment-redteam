@@ -1,0 +1,34 @@
+# .github/workflows/compartment-weekly.yml
+# Refreshes the compartment corpus from public sources, re-labels with the rules, regenerates exports and
+# opens a PR. LLM jury labelling runs separately where your model endpoint lives (set CKB_LLM_BASE_URL).
+name: compartment-weekly
+on:
+  schedule: [{cron: "0 6 * * 1"}]   # Mondays 06:00 UTC
+  workflow_dispatch: {}
+permissions: {contents: write, pull-requests: write}
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      KB: .github/skills/sandbox-vuln-kb
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pyyaml
+      - run: git clone --depth 1 https://github.com/CVEProject/cvelistV5 ~/data/cvelistV5
+      - uses: actions/cache@v4
+        with: {path: "${{ env.KB }}/compartment/cache", key: "ckb-cache-${{ github.run_id }}", restore-keys: "ckb-cache-"}
+      - run: python $KB/compartment/scripts/harvest.py all
+      - run: python $KB/compartment/scripts/build_corpus.py
+      - run: python $KB/compartment/scripts/export.py
+      - run: python $KB/compartment/scripts/pilot_report.py > /dev/null
+      - run: python $KB/compartment/tests_compartment.py && python $KB/scripts/validate.py
+      - run: |
+          git checkout -b kb/compartment-$(date +%Y%m%d)
+          git add $KB/compartment
+          git commit -m "compartment: weekly corpus refresh $(date +%F)" || exit 0
+          git push -u origin HEAD
+          gh pr create --title "compartment corpus $(date +%F)" --body-file $KB/compartment/reports/PILOT_REPORT.md
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}

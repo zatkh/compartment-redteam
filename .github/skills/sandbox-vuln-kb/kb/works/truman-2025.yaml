@@ -1,0 +1,34 @@
+id: truman-2025
+type: work
+kind: tool
+role: finds-bugs
+title: Truman
+year: 2025
+venue: NDSS, Tsinghua + EPFL
+status: curated
+summary: 'Builds device models from open-source guest drivers, so it works on binary hypervisors: 54 bugs,
+  6 CVEs (QEMU, VirtualBox, VMware, Parallels)'
+unique: Driver-to-model inference suits an LLM
+interface_text: virtio/PCI MMIO, PIO, DMA, including bus-hidden devices
+layer:
+- vmm
+interface:
+- virtio-device
+- mmio-pio-dma
+discovery_method:
+- coverage-fuzzing
+code:
+  repos:
+  - vul337/Truman
+  license:
+  - MIT
+  project_status: []
+  text: vul337/Truman · MIT
+links:
+- https://github.com/vul337/Truman
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: 'yes'

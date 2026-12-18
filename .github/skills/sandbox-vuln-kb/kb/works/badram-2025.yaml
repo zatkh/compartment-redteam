@@ -1,0 +1,34 @@
+id: badram-2025
+type: work
+kind: attack
+role: attacks
+title: BadRAM
+year: 2025
+venue: IEEE S&P, KU Leuven et al.
+status: curated
+summary: Spoofs DIMM SPD data to create address aliases and replay attestation measurements
+unique: Under $10 of hardware
+interface_text: DRAM configuration trusted at boot
+layer:
+- tee
+tee_form:
+- confidential-vm
+tee_impl:
+- amd-sev-snp
+interface:
+- attestation-quote
+- dram-bus
+primitive:
+- ext-tee
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: badram.eu
+links:
+- https://badram.eu/
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Confidential VMs, TEEs and VBS: attacks across the host → guest interface'
+updated: '2026-11-26'

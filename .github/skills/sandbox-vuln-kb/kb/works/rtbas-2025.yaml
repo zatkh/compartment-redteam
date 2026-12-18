@@ -1,0 +1,27 @@
+id: rtbas-2025
+type: work
+kind: system
+role: defends
+title: RTBAS
+year: 2025
+venue: CMU, [arXiv 2502.08966](https://arxiv.org/abs/2502.08966
+status: curated
+summary: Runs a tool call automatically only when integrity and confidentiality hold; otherwise asks the user
+unique: Dependency screeners using an LM judge or attention saliency
+interface_text: Probabilistic screeners; the saliency variant needs white-box access
+layer:
+- agent-harness
+primitive:
+- ext-harness
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: No public code found
+links:
+- https://arxiv.org/abs/2502.08966
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Isolating AI agents: academic architectures'
+updated: '2026-11-26'

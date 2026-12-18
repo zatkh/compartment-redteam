@@ -1,0 +1,744 @@
+- id: agentverse-2023
+  title: 'AgentVerse: Facilitating Multi-Agent Collaboration and Exploring Emergent Behaviors'
+  who: Chen, Su et al. (Tsinghua, OpenBMB)
+  year: 2023
+  venue: ICLR 2024 (per repo); arXiv 2308.10848
+  url: https://arxiv.org/abs/2308.10848
+  repo: OpenBMB/AgentVerse
+  repo_status: verified
+  topic: llmteam-build
+  finding: An LLM writes expert descriptions from the goal ("expert recruitment") and re-forms the group each round
+    from evaluator feedback.
+  unique: With GPT-4, HumanEval 89.0 as a group vs 87.2 solo and 83.5 chain-of-thought; tool tasks 9/10 vs 3/10
+    for a single ReAct agent. With a weaker model the group was below solo on 2 of 3 reasoning tasks.
+  maps: Use LLM recruitment only as a cheap prior for which boundary specialists to start, then measure.
+  verified: true
+- id: captainagent-2024
+  title: Adaptive In-conversation Team Building for Language Model Agents (CaptainAgent)
+  who: Song, Liu, Zhang, Zhang et al.
+  year: 2024
+  venue: arXiv 2405.19425 (v3, 2025)
+  url: https://arxiv.org/abs/2405.19425
+  repo: ag2ai/ag2-classic
+  repo_status: verified (maintenance mode)
+  topic: llmteam-build
+  finding: Per subtask, an LLM proposes roles, retrieves agents and tools from libraries by embedding similarity,
+    filters them, generates missing agents and runs a nested chat with a reflector.
+  unique: Accuracy 84.25 vs 79.89 for the best static team and 40.98 for a single model; on GAIA, agent plus tool
+    libraries gave 40.60 vs 18.18 without libraries.
+  maps: Keep a role library and a skill/tool library indexed by target type and retrieve both per subtask.
+  verified: true
+- id: autoagents-2023
+  title: 'AutoAgents: A Framework for Automatic Agent Generation'
+  who: Chen, Dong, Shu, Zhang et al.
+  year: 2023
+  venue: IJCAI 2024; arXiv 2309.17288
+  url: https://arxiv.org/abs/2309.17288
+  repo: OWD-AI/AutoAgents
+  repo_status: verified
+  topic: llmteam-build
+  finding: A planner drafts the team and plan; observer agents critique them for up to three rounds before execution.
+  unique: Creative-writing task 82.0 vs 74.6 standard prompting; removing observers cost 3 points on a 20-instance
+    ablation.
+  maps: Observer critique of a generated team is cheap but is not a selection mechanism.
+  verified: true
+- id: evoagent-2024
+  title: 'EvoAgent: Towards Automatic Multi-Agent Generation via Evolutionary Algorithms'
+  who: Yuan, Song, Chen, Tan et al.
+  year: 2024
+  venue: NAACL 2025; arXiv 2406.14228
+  url: https://arxiv.org/abs/2406.14228
+  repo: siyuyuan/evoagent
+  repo_status: verified
+  topic: llmteam-build
+  finding: LLM-driven crossover, mutation and quality-check selection grow a diverse team from one seed agent per
+    query.
+  unique: Logic Grid 77.0 vs 60.5 direct, 69.0 AutoAgents and 66.5 AgentVerse; several times the calls of the baseline.
+  maps: Evolve diverse hunter variants from a seed specialist, with cost caps and a quality filter.
+  verified: true
+- id: self-organized-agents-2024
+  title: 'Self-Organized Agents: A LLM Multi-Agent Framework toward Ultra Large-Scale Code Generation and Optimization'
+  who: Ishibashi, Nishimura
+  year: 2024
+  venue: arXiv 2404.02183
+  url: https://arxiv.org/abs/2404.02183
+  repo: tsukushiAI/self-organized-agent
+  repo_status: verified
+  topic: llmteam-build
+  finding: Agents recursively spawn child agents along the code's function hierarchy, so team size grows with the
+    problem.
+  unique: HumanEval 71.4 vs 66.5 for single-agent Reflexion, under unequal test budgets.
+  maps: Spawning along code structure could scale audits of large VMM codebases; no equal-budget evidence yet.
+  verified: true
+- id: magentic-one-2024
+  title: 'Magentic-One: A Generalist Multi-Agent System for Solving Complex Tasks'
+  who: Fourney, Bansal, Mozannar, Tan et al.
+  year: 2024
+  venue: arXiv 2411.04468 (technical report)
+  url: https://arxiv.org/abs/2411.04468
+  repo: microsoft/autogen
+  repo_status: verified (archived Nov 2026)
+  topic: llmteam-build
+  finding: An orchestrator keeps a task ledger (facts, guesses, plan) and a progress ledger that picks the next
+    agent among web, file, coder and terminal specialists.
+  unique: GAIA test 32.33%, rising to 38.00% with a reasoning model in the planning loop; a plain group chat without
+    ledgers scored 31% lower and removing any one agent cost 21-39%.
+  maps: Ledger-based orchestrator as coordinator, with the strongest reasoning model in the planning slot.
+  verified: true
+- id: macnet-2024
+  title: Scaling Large Language Model-based Multi-Agent Collaboration (MacNet)
+  who: Qian et al.
+  year: 2024
+  venue: ICLR 2025; arXiv 2406.07155
+  url: https://arxiv.org/abs/2406.07155
+  repo: OpenBMB/ChatDev (branch macnet)
+  repo_status: repo verified; branch not confirmed
+  topic: llmteam-topology
+  finding: Agents form a DAG with actors on nodes and critics on edges, passing only artefacts; topologies and team
+    sizes swept by hand.
+  unique: Random topologies scored best (0.6522 vs 0.6316 mesh, 0.5757 single-agent CoT); quality grew logistically
+    with agent count and saturated; single-agent CoT beat every variant on HumanEval.
+  maps: Do not scale agent count blindly; pass artefacts along sparse graphs.
+  verified: true
+- id: g-designer-2024
+  title: 'G-Designer: Architecting Multi-agent Communication Topologies via Graph Neural Networks'
+  who: Zhang, Yue et al.
+  year: 2024
+  venue: ICML 2025 (spotlight); arXiv 2410.11782
+  url: https://arxiv.org/abs/2410.11782
+  repo: yanweiyue/GDesigner
+  repo_status: verified
+  topic: llmteam-topology
+  finding: A graph auto-encoder trained with policy gradient designs a sparse topology per query.
+  unique: Average 89.84 vs 86.55 for a complete graph and 81.65 for one model; only 0.3% drop with an adversarial
+    agent present.
+  maps: Low priority; sparse links limit the damage a confused or compromised agent can do.
+  verified: true
+- id: agentprune-2024
+  title: 'Cut the Crap: An Economical Communication Pipeline for LLM-based Multi-Agent Systems (AgentPrune)'
+  who: Zhang, Yue et al.
+  year: 2024
+  venue: ICLR 2025 (per README); arXiv 2410.02506
+  url: https://arxiv.org/abs/2410.02506
+  repo: yanweiyue/AgentPrune
+  repo_status: verified
+  topic: llmteam-topology
+  finding: One-shot pruning of message edges trained on a handful of queries.
+  unique: Average 89.72 vs 86.55 for a complete graph at $5.6 vs $43.7 (28.1-72.8% fewer tokens).
+  maps: Prune message edges after a team works, to save cost.
+  verified: true
+- id: optima-2024
+  title: 'Optima: Optimizing Effectiveness and Efficiency for LLM-Based Multi-Agent System'
+  who: Chen et al. (Tsinghua)
+  year: 2024
+  venue: Findings of ACL 2025; arXiv 2410.08115
+  url: https://arxiv.org/abs/2410.08115
+  repo: thunlp/Optima
+  repo_status: verified
+  topic: llmteam-topology
+  finding: Iterative generate-rank-select-train with a reward of task score minus token cost plus readability.
+  unique: Multi-hop QA F1 74.2 with 54.9 tokens vs 25.9 with 543.7 tokens for multi-agent debate.
+  maps: Reuse its accuracy-minus-token-cost objective for offline search.
+  verified: true
+- id: evomac-2024
+  title: Self-Evolving Multi-Agent Collaboration Networks for Software Development (EvoMAC)
+  who: Hu et al.
+  year: 2024
+  venue: ICLR 2025; arXiv 2410.16946
+  url: https://arxiv.org/abs/2410.16946
+  repo: yuzhu-cai/rSDE-Bench
+  repo_status: verified (code and data)
+  topic: llmteam-topology
+  finding: Prompts, members and edges evolve at test time by textual feedback from agent-written tests and the compiler.
+  unique: Website tasks 89.38 vs 62.67 for ChatDev; replacing compiler feedback with an LLM critic lost 12.7-21.7
+    points.
+  maps: Evolve a team at test time only against hard oracles (sanitizers, VM crashes, invariants).
+  verified: true
+- id: agentnet-2025
+  title: 'AgentNet: Decentralized Evolutionary Coordination for LLM-based Multi-Agent Systems'
+  who: Yang et al.
+  year: 2025
+  venue: NeurIPS 2025 (per README, unverified); arXiv 2504.00587
+  url: https://arxiv.org/abs/2504.00587
+  repo: zoe-yyx/AgentNet
+  repo_status: verified
+  topic: llmteam-topology
+  finding: Agents adapt their own connections and route by local expertise without a central orchestrator.
+  unique: Small margins over a learned-workflow baseline (e.g. 92.86 vs 91.67 on MATH); mixed-model teams helped
+    only at 5 agents.
+  maps: Keep a central orchestrator; decentralised routing is unproven.
+  verified: true
+- id: mas-gpt-2025
+  title: 'MAS-GPT: Training LLMs to Build LLM-based Multi-Agent Systems'
+  who: Ye et al.
+  year: 2025
+  venue: ICML 2025 (per README); arXiv 2503.03686
+  url: https://arxiv.org/abs/2503.03686
+  repo: MASWorks/MAS-GPT
+  repo_status: verified
+  topic: llmteam-design
+  finding: A fine-tuned 32B model writes a query-specific multi-agent system as code in one inference.
+  unique: Average 65.47 vs 61.58 self-consistency with one agent model, but near zero margin with another (74.46
+    vs 74.33).
+  maps: Not worth training until there are hundreds of labelled target-to-configuration wins.
+  verified: true
+- id: mas-zero-2025
+  title: 'MAS-Zero: Designing Multi-Agent Systems with Zero Supervision'
+  who: Ke et al. (Salesforce)
+  year: 2025
+  venue: NeurIPS 2025 SEA workshop (oral); arXiv 2505.14996
+  url: https://arxiv.org/abs/2505.14996
+  repo: SalesforceAIResearch/MAS-Zero
+  repo_status: verified
+  topic: llmteam-design
+  finding: A meta-agent designs, critiques and refines a per-instance system without a validation set, then a verifier
+    picks among candidate answers.
+  unique: 41.97 vs 33.91 for a learned-workflow baseline on AIME24+GPQA; SWE-bench 25.83 vs 16.25; more test-time
+    tokens.
+  maps: Self-design per target suits brand-new targets only if a deterministic verifier chooses.
+  verified: true
+- id: flowreasoner-2025
+  title: 'FlowReasoner: Reinforcing Query-Level Meta-Agents'
+  who: Gao et al.
+  year: 2025
+  venue: arXiv 2504.15257
+  url: https://arxiv.org/abs/2504.15257
+  repo: sail-sg/FlowReasoner
+  repo_status: verified
+  topic: llmteam-design
+  finding: A meta-agent distilled from a reasoning model, then RL-trained on execution feedback, writes one workflow
+    per query.
+  unique: 81.89 vs 71.37 for a reasoning model alone on code benchmarks, but RL added under 1 point over distillation.
+  maps: Gains come from distillation and search; skip RL meta-agents.
+  verified: true
+- id: scoreflow-2025
+  title: 'ScoreFlow: Mastering LLM Agent Workflows via Score-based Preference Optimization'
+  who: Wang et al.
+  year: 2025
+  venue: arXiv 2502.04306
+  url: https://arxiv.org/abs/2502.04306
+  repo: Gen-Verse/ScoreFlow
+  repo_status: verified
+  topic: llmteam-design
+  finding: Score-weighted preference optimisation trains a small model to generate per-problem workflows.
+  unique: Average 85.3 vs 80.6 for a learned-workflow baseline and 76.7 for chain-of-thought.
+  maps: Later, train a configuration generator on offline search logs; low priority.
+  verified: true
+- id: archon-2024
+  title: 'Archon: An Architecture Search Framework for Inference-Time Techniques'
+  who: Saad-Falcon, Gamarra Lafuente, Natarajan, Maru et al. (Stanford)
+  year: 2024
+  venue: ICML 2025; arXiv 2409.15254
+  url: https://arxiv.org/abs/2409.15254
+  repo: ScalingIntelligence/Archon
+  repo_status: verified
+  topic: llmteam-design
+  finding: Bayesian optimisation over models, sample counts and layers of generator, critic, ranker, fuser and verifier,
+    on a 20% split.
+  unique: Held-out MT-Bench win rate 79.5% vs 44.2% for one frontier model; the search needed 80.4% fewer evaluations
+    than greedy and 87.1% fewer than random; about 39 calls per query.
+  maps: Template for offline structural search (model x role x verifier x samples) with a held-out split.
+  verified: true
+- id: agentsquare-2024
+  title: 'AgentSquare: Automatic LLM Agent Search in Modular Design Space'
+  who: null
+  year: 2024
+  venue: ICLR 2025; arXiv 2410.06153
+  url: https://arxiv.org/abs/2410.06153
+  topic: llmteam-design
+  finding: Evolutionary search over agent modules with a surrogate model.
+  unique: +17.2% over the best human-designed agent at about $190-470 of search per task; random or Bayesian search
+    already beat human designs on 4 of 6 tasks.
+  maps: Even simple search over configurations beats hand design; budget the search.
+  verified: true
+- id: llm-blender-2023
+  title: 'LLM-Blender: Ensembling Large Language Models with Pairwise Ranking and Generative Fusion'
+  who: Jiang, Ren, Lin
+  year: 2023
+  venue: ACL 2023; arXiv 2306.02561
+  url: https://arxiv.org/abs/2306.02561
+  repo: yuchenlin/LLM-Blender
+  repo_status: verified
+  topic: llmteam-routing
+  finding: A pairwise ranker compares candidate outputs from 11 open models and a fusion model merges the top three.
+  unique: Average judged rank 3.01 vs 3.90 for the best single model; every query calls all models.
+  maps: A trained pairwise ranker over candidate findings could order triage.
+  verified: true
+- id: automix-2023
+  title: 'AutoMix: Automatically Mixing Language Models'
+  who: Aggarwal, Madaan et al.
+  year: 2023
+  venue: NeurIPS 2024; arXiv 2310.12963
+  url: https://arxiv.org/abs/2310.12963
+  repo: automix-llm/automix
+  repo_status: verified
+  topic: llmteam-routing
+  finding: A small model checks its own answer and a POMDP router treats that check as a noisy signal for escalating
+    to a large model.
+  unique: Benefit per unit cost 156.8 vs 16.8 for a learned cascade on one dataset; over 50% lower cost at comparable
+    quality.
+  maps: Escalate PoC attempts to a stronger model only when the oracle reports a near miss.
+  verified: true
+- id: cascade-routing-2024
+  title: A Unified Approach to Routing and Cascading for LLMs
+  who: Dekoninck, Baader, Vechev (ETH Zurich)
+  year: 2024
+  venue: ICML 2025; arXiv 2410.10347 (v5, Oct 2026)
+  url: https://arxiv.org/abs/2410.10347
+  repo: eth-sri/cascade-routing
+  repo_status: verified
+  topic: llmteam-routing
+  finding: A provably optimal policy maximises estimated quality minus lambda x cost, using quality estimates before
+    and after each model runs.
+  unique: SWE-Bench cost-quality AUC 54.12 vs 40.47 routing and 38.52 cascading; with poor quality estimators the
+    gain nearly vanishes, and one earlier claimed advantage became a tie after correction.
+  maps: Build a per-call quality estimator first (e.g. probability a candidate reproduces), then route.
+  verified: true
+- id: pilot-2025
+  title: Adaptive LLM Routing under Budget Constraints (PILOT)
+  who: Panda, Magazine, Devaguptapu, Takemori, Sharma
+  year: 2025
+  venue: Findings of EMNLP 2025 (per arXiv); arXiv 2508.21141
+  url: https://arxiv.org/abs/2508.21141
+  topic: llmteam-routing
+  finding: A contextual bandit warm-started from preference data, with a knapsack-style budget pacer, routes online
+    among 11 models.
+  unique: 93% of a frontier model's performance at 25% of its cost on replayed routing logs.
+  maps: Daily model choice per role with target features as context, a warm start and a budget pacer.
+  verified: true
+- id: consensus-game-2023
+  title: 'The Consensus Game: Language Model Generation via Equilibrium Search'
+  who: Jacob, Shen, Farina, Andreas (MIT)
+  year: 2023
+  venue: ICLR 2024 (spotlight); arXiv 2310.09139
+  url: https://arxiv.org/abs/2310.09139
+  topic: llmteam-game
+  finding: The same model plays generator and discriminator in a signalling game; equilibrium ranking reconciles
+    the two without training.
+  unique: A 7B model reached 58.3 on ARC-Challenge, above published results for far larger models; in review, score
+    normalisation alone came within 1 point in 8 of 12 settings.
+  maps: Possibly useful for multiple-choice triage (ranking bug-class hypotheses), not for open-ended PoC search.
+  verified: true
+- id: econ-2025
+  title: 'From Debate to Equilibrium: Belief-Driven Multi-Agent LLM Reasoning via Bayesian Nash Equilibrium (ECON)'
+  who: Xie et al.
+  year: 2025
+  venue: ICML 2025; arXiv 2506.08292
+  url: https://arxiv.org/abs/2506.08292
+  repo: tmlr-group/ECON
+  repo_status: verified
+  topic: llmteam-game
+  finding: A coordinator and executors coordinate through small learned belief networks instead of message rounds.
+  unique: MATH 81.47% with about 1.6k tokens vs 71.58% for a 3-round debate; a mixed-model team scored 85.46 vs
+    89.24 for three copies of the strongest model.
+  maps: Avoid free-form debate, and never mix weaker models into a deliberating team.
+  verified: true
+- id: multiagent-ft-2025
+  title: 'Multiagent Finetuning: Self Improvement with Diverse Reasoning Chains'
+  who: Subramaniam, Du, Tenenbaum, Torralba, Li, Mordatch
+  year: 2025
+  venue: ICLR 2025; arXiv 2501.05707
+  url: https://arxiv.org/abs/2501.05707
+  repo: vsubramaniam851/multiagent-ft
+  repo_status: verified
+  topic: llmteam-training
+  finding: Separate copies of one model are fine-tuned as generators and critics on their own debate data.
+  unique: MATH 46.8 to 57.4 for an 8B model vs 52.2 for majority-vote fine-tuning; single-agent fine-tuning saturated
+    after one round while the team kept its diversity.
+  maps: Specialise roles on their own data (or at least their own prompts and skills) to keep diversity.
+  verified: true
+- id: malt-2024
+  title: 'MALT: Improving Reasoning with Multi-Agent LLM Training'
+  who: Motwani, Smith, Das, Rafailov, Laptev, Torr, Pizzati, Clark, Schroeder de Witt
+  year: 2024
+  venue: COLM 2025; arXiv 2412.01928
+  url: https://arxiv.org/abs/2412.01928
+  topic: llmteam-training
+  finding: Generator, verifier and refiner adapters are trained with value-iteration credit over sampled trajectory
+    trees.
+  unique: MATH 57.25 vs 49.50 single agent for an 8B model, but without majority voting about equal to the untrained
+    team.
+  maps: Value-iteration credit over role trajectories can locate which role lost a planted bug.
+  verified: true
+- id: maporl-2025
+  title: 'MAPoRL: Multi-Agent Post-Co-Training for Collaborative LLMs with Reinforcement Learning'
+  who: Park, Han, Guo, Ozdaglar, Zhang, Kim
+  year: 2025
+  venue: ACL 2025; arXiv 2502.18439
+  url: https://arxiv.org/abs/2502.18439
+  repo: chanwoo-park-official/MAPoRL
+  repo_status: verified
+  topic: llmteam-training
+  finding: Multi-agent PPO with a verifier reward for corrective and persuasive turns trains collaborative debaters.
+  unique: Transfer accuracy 0.640 to 0.720; fine-tuning on the best 10% of debate transcripts lowered accuracy.
+  maps: If roles are ever trained, use outcome-verified RL, not imitation of good-looking transcripts.
+  verified: true
+- id: rema-2025
+  title: 'ReMA: Learning to Meta-think for LLMs with Multi-Agent Reinforcement Learning'
+  who: Wan et al.
+  year: 2025
+  venue: NeurIPS 2025; arXiv 2503.09501
+  url: https://arxiv.org/abs/2503.09501
+  repo: ziyuwan/ReMA-public
+  repo_status: listed by the author (not fetched)
+  topic: llmteam-training
+  finding: Alternating multi-agent RL trains a planning (meta-thinking) agent and a reasoning agent.
+  unique: Average 53.09 vs 50.84 for single-agent RL on seven maths benchmarks, using 32 GPUs for about 40 hours;
+    training described as unstable.
+  maps: The planner/executor split is supported; do it with prompts first.
+  verified: true
+- id: marft-2025
+  title: 'MARFT: Multi-Agent Reinforcement Fine-Tuning'
+  who: Liao, Wen, Wang, Zhang
+  year: 2025
+  venue: arXiv 2504.16129 (v5, May 2026)
+  url: https://arxiv.org/abs/2504.16129
+  repo: jwliao-ai/MARFT
+  repo_status: verified
+  topic: llmteam-training
+  finding: Agent-by-agent PPO with a shared critic fine-tunes planner-solver-verifier chains.
+  unique: Coding score 20.50 to 25.07; going from 2 to 4 agents gave no real gain, and agents without role prompts
+    trained better than role-prompted ones.
+  maps: Test role definitions; an assigned role is not automatically useful.
+  verified: true
+- id: diversity-collapse-2026
+  title: 'Diversity Collapse in Multi-Agent LLM Systems: Structural Coupling and Collective Failure in Open-Ended
+    Idea Generation'
+  who: Chen, Nuo et al.
+  year: 2026
+  venue: ACL 2026 Findings (per authors); arXiv 2604.18005
+  url: https://arxiv.org/abs/2604.18005
+  repo: Xtra-Computing/MAS_Diversity
+  repo_status: verified
+  topic: llmteam-training
+  finding: Role hierarchy, expert personas and larger teams reduce the diversity of generated ideas without improving
+    quality much.
+  unique: Diversity per agent fell from 1.03 to 0.47 going from 3 to 7 agents; expert-persona teams scored 4.65
+    vs 8.08 for junior-persona teams.
+  maps: Keep hypothesis-generating hunter groups small and independent; merge only at triage.
+  verified: true
+- id: agentracer-2025
+  title: 'AgenTracer: Who Is Inducing Failure in the LLM Agentic Systems?'
+  who: Zhang, Wang, Chen, Zhou, Wang, Yan
+  year: 2025
+  venue: ICLR 2026; arXiv 2509.03312
+  url: https://arxiv.org/abs/2509.03312
+  repo: bingreeky/AgenTracer
+  repo_status: verified (weights not released)
+  topic: llmteam-credit
+  finding: An 8B failure-tracer model trained on labels from counterfactual replay and injected faults.
+  unique: Agent-level blame accuracy 69.10 vs about 51-57 for frontier models; step-level only 20.68.
+  maps: Use agent-level blame to triage logs; do not let step-level blame drive automatic edits.
+  verified: true
+- id: a2p-2025
+  title: 'Abduct, Act, Predict: Scaffolding Causal Inference for Automated Failure Attribution in Multi-Agent Systems'
+  who: West, Alva et al.
+  year: 2025
+  venue: arXiv 2509.10401
+  url: https://arxiv.org/abs/2509.10401
+  repo: ResearAI/A2P
+  repo_status: verified
+  topic: llmteam-credit
+  finding: A prompting scaffold infers the hidden cause, proposes a minimal fix and simulates the next turns to
+    check it.
+  unique: Step-level attribution 47.46% vs 16.67% on one subset and 29.31% vs 12.07% on another, for about 25% more
+    tokens.
+  maps: Our environment is replayable, so use real counterfactual replays from VM snapshots.
+  verified: true
+- id: voyager-2023
+  title: 'Voyager: An Open-Ended Embodied Agent with Large Language Models'
+  who: Wang, Guanzhi et al.
+  year: 2023
+  venue: TMLR 2024; arXiv 2305.16291
+  url: https://arxiv.org/abs/2305.16291
+  repo: MineDojo/Voyager
+  repo_status: verified
+  topic: llmteam-skills
+  finding: A library of verified code skills, indexed by embedding, with the top 5 retrieved per task.
+  unique: Without the library, unseen tasks needed 26-36 iterations instead of 18-21 and the hardest goal was never
+    reached.
+  maps: Add a skill only after a verified success; retrieve a handful per task.
+  verified: true
+- id: asi-2025
+  title: Agent Skill Induction (ASI)
+  who: null
+  year: 2025
+  venue: COLM 2025; arXiv 2504.06821
+  url: https://arxiv.org/abs/2504.06821
+  repo: zorazrw/agent-skill-induction
+  repo_status: verified
+  topic: llmteam-skills
+  finding: Agents induce programmatic skills from their own successes and keep only verified ones.
+  unique: 40.4% on WebArena vs 32.7% with no skills; only 15.6% of induced skills passed verification.
+  maps: Most self-written skills fail verification; gate new skills on a verified run.
+  verified: true
+- id: toolllm-2023
+  title: 'ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs'
+  who: Qin, Yujia et al.
+  year: 2023
+  venue: ICLR 2024 (spotlight); arXiv 2307.16789
+  url: https://arxiv.org/abs/2307.16789
+  repo: OpenBMB/ToolBench
+  repo_status: verified
+  topic: llmteam-skills
+  finding: A trained dense retriever picks the top 5 of 16,464 APIs for a tool-using model.
+  unique: Retriever NDCG@5 84.9 vs 17.0 for BM25; retrieved tools matched ground-truth tools on a lenient pass-rate
+    metric.
+  maps: Retrieve a few tools per call with a retriever trained on our task-to-tool logs.
+  verified: true
+- id: anytool-2024
+  title: 'AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls'
+  who: Du, Wei, Zhang
+  year: 2024
+  venue: ICML 2024; arXiv 2402.04253
+  url: https://arxiv.org/abs/2402.04253
+  repo: dyabel/AnyTool
+  repo_status: verified
+  topic: llmteam-skills
+  finding: A meta-agent creates category agents that manage tool agents, with self-reflection.
+  unique: Removing the hierarchy dropped one split from 58.9% to 22.4%; about 5 tools per tool agent beat 3 or 10
+    (48.6 / 58.9 / 52.3).
+  maps: Sub-agents holding about 5 tools each under a router beat one agent holding everything.
+  verified: true
+- id: rag-mcp-2025
+  title: 'RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation'
+  who: Gan, Sun
+  year: 2025
+  venue: arXiv 2505.03275
+  url: https://arxiv.org/abs/2505.03275
+  topic: llmteam-skills
+  finding: Semantic retrieval over an index of MCP tool descriptions instead of listing every tool in the prompt.
+  unique: Tool-selection accuracy 43.13% vs 13.62% with all tools in the prompt, with 49.2% fewer prompt tokens.
+  maps: Keep per-call tool lists short.
+  verified: true
+- id: mcpverse-2025
+  title: 'MCPVerse: An Expansive, Real-World Benchmark for Agentic Tool Use'
+  who: Lei, Yang, Sun, Lin
+  year: 2025
+  venue: arXiv 2508.16260
+  url: https://arxiv.org/abs/2508.16260
+  repo: hailsham/mcpverse
+  repo_status: verified
+  topic: llmteam-skills
+  finding: Compares a minimal toolset, about 220 tools, all 552 tools and retrieval across 12 models.
+  unique: One open model fell from 46.8 to 32.2 with about 220 tools while a frontier model stayed flat; retrieving
+    the top 5 servers scored below both the minimal and full sets.
+  maps: Tool-count tolerance depends on the model; measure it and prefer curated minimal toolsets per role.
+  verified: true
+- id: skillsbench-2026
+  title: 'SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks'
+  who: Li, Xiangyi et al.
+  year: 2026
+  venue: arXiv 2602.12670 (v4, Jun 2026)
+  url: https://arxiv.org/abs/2602.12670
+  repo: benchflow-ai/skillsbench
+  repo_status: verified
+  topic: llmteam-skills
+  finding: 87 tasks in 8 domains with curated skills and deterministic verifiers, run with and without skills across
+    18 model-harness set-ups.
+  unique: Curated skills raised pass rate from 33.9% to 50.5%; one skill +18.0 pp, two or three +19.0 pp, four or
+    more +10.1 pp; compact skills beat comprehensive documentation (+0.7 pp); cybersecurity tasks 29.5% to 48.4%;
+    self-written skills scored 8.1-11.5 pp below no skills.
+  maps: Give each agent 1-3 focused, curated skills that say what the verifier checks; never deploy unverified self-written
+    skills.
+  verified: true
+- id: skill-shadowing-2026
+  title: Skill shadowing in large skill libraries
+  who: null
+  year: 2026
+  venue: arXiv 2605.24050
+  url: https://arxiv.org/abs/2605.24050
+  topic: llmteam-skills
+  finding: Grows an agent's skill library and measures what goes wrong.
+  unique: Pass rate fell by 0.08 / 0.14 / 0.21 with 52 / 102 / 202 skills, and picking the wrong skill was the only
+    significant cause.
+  maps: Merge near-duplicate skills and route hierarchically as the library grows.
+  verified: true
+- id: machinesom-2023
+  title: 'Exploring Collaboration Mechanisms for LLM Agents: A Social Psychology View'
+  who: Zhang, Xu, Zhang, Liu, Hooi, Deng
+  year: 2023
+  venue: ACL 2024; arXiv 2310.02124
+  url: https://arxiv.org/abs/2310.02124
+  repo: zjunlp/MachineSoM
+  repo_status: verified
+  topic: llmteam-social
+  finding: Agent traits (easy-going vs overconfident) barely matter; the order of debate and reflection matters
+    a lot.
+  unique: Debate-debate-reflect 65.2 vs reflect-debate-debate 34.4 in the same society; trait mixes differed by
+    about 3 points.
+  maps: Skip personas; design the order of independent work and critique.
+  verified: true
+- id: benchform-2025
+  title: 'Do as We Do, Not as You Think: the Conformity of Large Language Models (BenchForm)'
+  who: Weng, Chen, Wang
+  year: 2025
+  venue: ICLR 2025 (oral, per authors); arXiv 2501.13381
+  url: https://arxiv.org/abs/2501.13381
+  repo: Zhiyuan-Weng/BenchForm
+  repo_status: verified
+  topic: llmteam-social
+  finding: Measures how often 11 models give in to a majority under five interaction protocols.
+  unique: Average conformity 23.5-47.2% by protocol; shrinking the majority from 6 to 3 cut one model's conformity
+    from 69.9% to 32.6%; a reflect-and-double-check prompt raised one model's independence from 28.6% to 68.5%.
+  maps: Show triage agents evidence (PoCs, traces), not other agents' votes, and tell them to double-check.
+  verified: true
+- id: sparse-debate-2024
+  title: Improving Multi-Agent Debate with Sparse Communication Topology
+  who: Li, Du, Zhang, Hou, Grabowski, Li, Ie
+  year: 2024
+  venue: Findings of EMNLP 2024; arXiv 2406.11776
+  url: https://arxiv.org/abs/2406.11776
+  topic: llmteam-social
+  finding: Varies the connectivity among six debating agents from fully connected to a ring.
+  unique: MATH 64.0 fully connected vs 66.0 at 41.5% lower cost; with mixed models, putting the stronger one at
+    the hub gave +3.0 vs +1.8.
+  maps: If agents must deliberate, use sparse links with the strongest model at the hub.
+  verified: true
+- id: mipro-2024
+  title: Optimizing Instructions and Demonstrations for Multi-Stage Language Model Programs (MIPRO, DSPy)
+  who: Opsahl-Ong, Ryan, Purtell, Broman, Potts, Zaharia, Khattab
+  year: 2024
+  venue: EMNLP 2024; arXiv 2406.11695
+  url: https://arxiv.org/abs/2406.11695
+  repo: stanfordnlp/dspy
+  repo_status: verified
+  topic: llmteam-promptopt
+  finding: Searches instructions and few-shot demonstrations for every module of a pipeline with a surrogate model.
+  unique: Up to +13% over baseline optimisers on 5 of 7 programs (one task 25.3 to 39.0); 20-50 full evaluation
+    trials.
+  maps: Optimise each role's demonstrations against the end-to-end planted-bug metric.
+  verified: true
+- id: textgrad-2024
+  title: 'TextGrad: Automatic Differentiation via Text'
+  who: Yuksekgonul, Bianchi, Boen, Liu, Huang, Guestrin, Zou
+  year: 2024
+  venue: Nature 2025; arXiv 2406.07496
+  url: https://arxiv.org/abs/2406.07496
+  repo: zou-group/textgrad
+  repo_status: verified
+  topic: llmteam-promptopt
+  finding: Propagates LLM-written feedback ("textual gradients") back through a computation graph to improve text
+    variables.
+  unique: One frontier model's GPQA score rose from 51% to 55% (53.2 in an independent re-run); mostly test-time
+    answer refinement.
+  maps: Local repair of a failing role prompt.
+  verified: true
+- id: trace-2024
+  title: 'Trace is the Next AutoDiff: Generative Optimization with Rich Feedback, Execution Traces, and LLMs'
+  who: Cheng, Nie, Swaminathan (Microsoft Research)
+  year: 2024
+  venue: NeurIPS 2024; arXiv 2406.16218
+  url: https://arxiv.org/abs/2406.16218
+  repo: microsoft/Trace
+  repo_status: verified
+  topic: llmteam-promptopt
+  finding: Optimises prompts and code from execution traces plus feedback.
+  unique: Big-Bench Hard 59.5 vs 55.3 for a prompt-optimiser baseline on the same program; 2-3x faster than TextGrad.
+  maps: Optimise orchestrator glue code from VM execution traces.
+  verified: true
+- id: gepa-2025
+  title: 'GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning'
+  who: Agrawal, Tan, Soylu et al.
+  year: 2025
+  venue: ICLR 2026 (oral, per authors); arXiv 2507.19457
+  url: https://arxiv.org/abs/2507.19457
+  repo: gepa-ai/gepa
+  repo_status: verified
+  topic: llmteam-promptopt
+  finding: Reflects in plain language on sampled trajectories and keeps a Pareto frontier of prompt candidates.
+  unique: About 6% better than RL fine-tuning on average with up to 35x fewer rollouts, and over 10% better than
+    MIPROv2.
+  maps: First choice for optimising role prompts and skill text, fed with crash logs and oracle verdicts.
+  verified: true
+- id: agentflow-2026
+  title: Synthesizing Multi-Agent Harnesses for Vulnerability Discovery (AgentFlow)
+  who: Liu, Shou, Liu, Wen, Chen, Fang, Feng
+  year: 2026
+  venue: arXiv 2604.20801
+  url: https://arxiv.org/abs/2604.20801
+  repo: agentenv/agentflow
+  repo_status: verified
+  topic: llmteam-security
+  finding: A typed graph language covers roles, prompts, tools, topology and coordination; a feedback loop reads
+    runtime signals from the target, diagnoses which part of the harness failed and rewrites it.
+  unique: With the model fixed, a terminal-task benchmark rose from 35.2% to 84.3%; it found ten unknown Chrome
+    vulnerabilities including two critical sandbox escapes. Freezing prompts cost 32.5 points, tools 12.4, structure
+    7.9.
+  maps: The closest published analogue to our system; prompts and tools matter more than topology. The headline
+    is measured on the search tasks.
+  verified: true
+- id: cyberevolver-2026
+  title: 'CyberEvolver: Structured Self-Evolution for Cybersecurity Agents On the Fly'
+  who: Fan, Li, Xu, Pan, Dai, Geng, Yang
+  year: 2026
+  venue: arXiv 2605.26195
+  url: https://arxiv.org/abs/2605.26195
+  repo: pursuingf/CyberEvolver
+  repo_status: verified
+  topic: llmteam-security
+  finding: A four-layer evolvable agent, a mechanism that turns noisy execution logs into revision signals, and
+    population beam search that keeps diverse variants.
+  unique: +13.6 points average success over the seed agent, ahead of six human-designed security agents; more samples
+    of the seed added only 1.4 points.
+  maps: Per-target scaffold evolution as the inner loop on hard targets; it searches on the test target itself.
+  verified: true
+- id: metavul-2026
+  title: MetaVul (optimised harnesses for vulnerability detection)
+  who: null
+  year: 2026
+  venue: arXiv 2610.40721
+  url: https://arxiv.org/abs/2610.40721
+  topic: llmteam-security
+  finding: Optimises vulnerability-detection harnesses automatically.
+  unique: Pairwise detection improved by up to 23.3 points on validation and 25.8 points on held-out data.
+  maps: Harness optimisation transfers to held-out data in at least one security study.
+  verified: true
+- id: csi-2026
+  title: 'Towards Cybersecurity SuperIntelligence (CSI): What''s the best harness for cybersecurity?'
+  who: Mayoral-Vilches, Balassone, Sanz-Gomez et al.
+  year: 2026
+  venue: arXiv 2605.28334
+  url: https://arxiv.org/abs/2605.28334
+  topic: llmteam-security
+  finding: Composes structurally different agent scaffolds; in the blackboard design they run in parallel and swap
+    intermediate findings.
+  unique: With one model fixed, the best single scaffolds solved 15 of 33 Cybench tasks, the union of four 17, and
+    the blackboard 19, 25% faster at about the same cost.
+  maps: Run diverse scaffolds in parallel and couple them through a blackboard of verified findings (vendor-authored;
+    33 tasks).
+  verified: true
+- id: cybergym-2025
+  title: CyberGym (large-scale vulnerability reproduction benchmark)
+  who: null
+  year: 2025
+  venue: ICLR 2026; arXiv 2506.02548
+  url: https://arxiv.org/abs/2506.02548
+  topic: llmteam-security
+  finding: Benchmarks agents and models on reproducing real vulnerabilities at scale.
+  unique: The union of 11 models reached 27.2% vs 22.0% for the best single model; the union of four agent frameworks
+    nearly doubled the best single framework.
+  maps: Parallel heterogeneous portfolios add coverage; this is where model and scaffold diversity pays.
+  verified: true
+- id: sandboxescapebench-2026
+  title: SandboxEscapeBench (container escapes by LLM agents)
+  who: null
+  year: 2026
+  venue: arXiv 2603.02277
+  url: https://arxiv.org/abs/2603.02277
+  topic: llmteam-security
+  finding: Tests whether LLM agents can reproduce known container escapes; hypervisor escapes are out of scope.
+  unique: A newer model version scored lower than an older one from the same vendor (0.27 vs 0.50).
+  maps: Model upgrades are not monotonic; keep an exploration floor and re-test after upgrades.
+  verified: true
+- id: plain-agents-ctf-2024
+  title: Hacking CTFs with Plain Agents
+  who: null
+  year: 2024
+  venue: arXiv 2412.02776
+  url: https://arxiv.org/abs/2412.02776
+  topic: llmteam-security
+  finding: A plain ReAct agent with planning and multiple attempts on a saturated CTF benchmark.
+  unique: Reached 95% on InterCode-CTF.
+  maps: Simple agents with retries are strong baselines; saturated benchmarks say little.
+  verified: true

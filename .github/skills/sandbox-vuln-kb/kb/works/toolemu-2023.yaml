@@ -1,0 +1,28 @@
+id: toolemu-2023
+type: work
+kind: benchmark
+role: evaluates
+title: ToolEmu
+year: 2023
+venue: ICLR 2024, [arXiv 2309.15817](https://arxiv.org/abs/2309.15817
+status: curated
+summary: An LM emulates tool execution and an LM grades safety (36 toolkits, 144 cases)
+unique: Tests risky tools without building infrastructure
+interface_text: No real containment; LM judges
+layer:
+- agent-harness
+code:
+  repos:
+  - ryoungj/ToolEmu
+  license:
+  - Apache-2.0
+  project_status: []
+  text: ryoungj/ToolEmu · Apache-2.0 · stale
+links:
+- https://arxiv.org/abs/2309.15817
+- https://github.com/ryoungj/ToolEmu
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Containment benchmarks and evaluation sandboxes'
+updated: '2026-11-26'

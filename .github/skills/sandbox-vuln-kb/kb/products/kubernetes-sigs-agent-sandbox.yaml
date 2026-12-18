@@ -1,0 +1,30 @@
+id: kubernetes-sigs-agent-sandbox
+type: product
+kind: substrate
+name: kubernetes-sigs/agent-sandbox
+owner: kubernetes-sigs
+internal: false
+status: curated
+repo: https://github.com/kubernetes-sigs/agent-sandbox
+license: Apache-2.0
+project_status: Active
+primitive:
+- ext-gvisor
+layer:
+- os-process
+attack_surface:
+- gpu-ioctl
+- procfs-mount
+- syscall
+isolation:
+  mechanism: Sandbox CRD + warm pools; delegates to Kata/gVisor
+role: AKS agent sandboxes
+identifiers:
+  github:
+  - kubernetes-sigs/agent-sandbox
+  keywords:
+  - agent-sandbox
+tags_source: auto
+sources:
+- 'seed review (Nov 2026): GitHub Repository Catalogue'
+updated: '2026-11-26'

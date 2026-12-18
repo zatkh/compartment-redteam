@@ -1,0 +1,32 @@
+id: wasmaker-2024
+type: work
+kind: tool
+role: finds-bugs
+title: WASMaker
+year: 2024
+venue: 2024 ❓
+status: curated
+summary: Rebuilds real binaries into complex test cases and diffs Wasmtime, Wasmer, WAMR and WasmEdge
+unique: Differential oracle needs no spec; Dockerised
+interface_text: Wasm module loading and execution
+layer:
+- language-runtime
+interface:
+- host-function
+discovery_method:
+- differential-fuzzing
+code:
+  repos:
+  - security-pride/WASMaker
+  license:
+  - none-found
+  project_status: []
+  text: security-pride/WASMaker · no licence
+links:
+- https://github.com/security-pride/WASMaker
+tags_source: curated
+unverified: true
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: 'yes'

@@ -1,0 +1,31 @@
+id: v8-sandbox-2024
+type: work
+kind: system
+role: isolates
+title: V8 Sandbox ("Ubercage")
+year: 2024
+venue: 2024–
+status: curated
+summary: 'Software in-process sandbox: heap pointers become offsets or table indices inside a ~1 TB region'
+unique: Threat model assumes arbitrary read/write inside the sandbox; bypasses qualify for Chrome VRP
+  rewards
+interface_text: External, trusted and CppHeap pointer tables
+layer:
+- browser
+- language-runtime
+interface:
+- v8-pointer-table
+code:
+  repos:
+  - v8/v8
+  license: []
+  project_status: []
+  text: v8.dev/blog/sandbox; architecture doc
+links:
+- https://v8.dev/blog/sandbox
+- https://github.com/v8/v8/blob/main/docs/sandbox/architecture.md
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Browser sandboxes'
+updated: '2026-11-26'

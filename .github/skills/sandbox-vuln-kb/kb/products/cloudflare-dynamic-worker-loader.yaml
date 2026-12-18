@@ -1,0 +1,30 @@
+id: cloudflare-dynamic-worker-loader
+type: product
+kind: industry-hosted
+name: Cloudflare Dynamic Worker Loader ("Code Mode")
+internal: false
+status: curated
+docs:
+- https://developers.cloudflare.com/dynamic-workers/getting-started/
+repo: https://github.com/cloudflare/workerd
+license: Apache-2.0
+layer:
+- language-runtime
+- protocol-edge
+attack_surface:
+- credential-broker
+isolation:
+  mechanism: V8 isolates (workerd alone is "not a hardened sandbox")
+  network_and_secrets: 'globalOutbound: null blocks outbound traffic; a gateway Worker adds credentials'
+unique: Millisecond start; the model writes code against typed bindings instead of calling tools one by
+  one
+identifiers:
+  github:
+  - cloudflare/workerd
+  keywords:
+  - cloudflare dynamic worker loader
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

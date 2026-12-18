@@ -1,0 +1,30 @@
+id: hugging-face-smolagents-executors
+type: product
+kind: industry-hosted
+name: Hugging Face smolagents executors
+internal: false
+status: curated
+docs:
+- https://huggingface.co/docs/smolagents/main/en/tutorials/secure_code_execution
+repo: https://github.com/huggingface/smolagents
+license: Apache-2.0
+layer:
+- language-runtime
+- os-process
+attack_surface:
+- interpreter-object
+isolation:
+  mechanism: Local AST interpreter (not a security boundary); remote back ends E2B, Modal, Blaxel or Docker;
+    Wasm via Pyodide + Deno
+  network_and_secrets: Snippet mode keeps API keys on the host
+unique: One flag switches back end
+identifiers:
+  github:
+  - huggingface/smolagents
+  keywords:
+  - hugging face smolagents executors
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

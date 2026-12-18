@@ -1,0 +1,30 @@
+id: ms-aci
+type: product
+kind: platform
+name: ACI (standard)
+owner: Microsoft
+internal: false
+status: curated
+primitive:
+- P1
+layer:
+- hypervisor
+attack_surface:
+- egress-proxy
+- hypercall
+- identity-endpoint
+- pool-lifecycle
+- vmbus
+isolation:
+  unit: Hyper-V-isolated container group
+  mechanism: Hyper-V utility VM via HCS (hcsshim)
+  hypervisor: Microsoft Hypervisor
+evidence: 'Pub: Learn and Azure Compute blog'
+identifiers:
+  keywords:
+  - aci (standard)
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Stack Map: What Each Platform Runs On'
+updated: '2026-11-26'

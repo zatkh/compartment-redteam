@@ -1,0 +1,31 @@
+type: vuln
+status: curated
+date: Jul 2025
+product_text: Cursor <1.3
+title: Auto-run denylist bypass
+summary: 'Cursor <1.3: Deny-list bypass; crosses Agent → host user.'
+products:
+- cursor
+boundary:
+- agent->host-user
+layer:
+- agent-harness
+- os-process
+interface:
+- command-allowlist
+violated_assumption:
+- completeness
+root_cause:
+- allowlist-bypass
+root_cause_text: Deny-list bypass
+boundary_text: Agent → host user
+references:
+- https://www.backslash.security/blog/cursor-ai-security-flaw-autorun-denylist
+exploit:
+  status: poc-public
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Public vulnerabilities in AI sandboxes and their substrates (2024 – Nov 2026)'
+updated: '2026-11-26'
+id: INC-2025-cursor-1-3-auto-run-denylist-bypass

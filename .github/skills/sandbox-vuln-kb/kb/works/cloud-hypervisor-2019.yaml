@@ -1,0 +1,35 @@
+id: cloud-hypervisor-2019
+type: work
+kind: system
+role: isolates
+title: Cloud Hypervisor
+year: 2019
+venue: 2019–
+status: curated
+summary: Rust VMM on KVM and the Microsoft Hypervisor (MSHV)
+unique: Built from rust-vmm crates shared with Firecracker and crosvm; snapshot/migration compatible across
+  two prior versions since v54; 18 in-tree cargo-fuzz targets
+interface_text: virtio-net/block/pmem/fs/vsock, VFIO passthrough, vhost-user back ends, REST API
+layer:
+- vmm
+- hypervisor
+interface:
+- virtio-device
+- vmm-api
+- vsock-guest-agent
+code:
+  repos:
+  - cloud-hypervisor/cloud-hypervisor
+  license:
+  - Apache-2.0
+  - BSD-3-Clause
+  project_status:
+  - active
+  text: cloud-hypervisor/cloud-hypervisor · Apache-2.0 / BSD-3-Clause ❓ · active
+links:
+- https://github.com/cloud-hypervisor/cloud-hypervisor
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): MicroVMs, VMMs and fast start'
+updated: '2026-11-26'

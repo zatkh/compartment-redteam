@@ -1,0 +1,255 @@
+{
+ "pack": "sandbox-expert-skills",
+ "version": "1.2",
+ "skills_root": "../..",
+ "model": "compartment model v0.2 (sandbox-vuln-kb/compartment/taxonomy/compartment_model.yaml)",
+ "route_by_category": {
+  "tee": "tee-security",
+  "vm": "vm-hypervisor-security",
+  "process": "process-container-sandbox-security",
+  "language": "language-runtime-sandbox-security",
+  "intra": "intra-process-compartment-security",
+  "domain:browser": "browser-sandbox-security",
+  "domain:ai-agent": "ai-agent-sandbox-security"
+ },
+ "skills": [
+  {
+   "name": "ai-agent-sandbox-security",
+   "path": "ai-agent-sandbox-security/SKILL.md",
+   "references": [],
+   "lines": 174,
+   "description": "Hunt trust-boundary bugs in AI-agent deployments: agent tool sandboxes, code-interpreter sandboxes, coding agents on developer machines and in hosted VMs, MCP clients and servers, egress and credential proxies, and the control planes that pool sandboxes. AI agent is a deployment DOMAIN (domain=ai-agent), not an isolation mechanism: every finding keeps the category of the mechanism it defeats (process by default, vm for microVM sandboxes, language for interpreter sandboxes). Covers prompt-injection-to-escape chains, tool poisoning, write-then-execute config trust, writable-root and allow-list errors, egress and exfiltration paths, and credential exposure, mapped to the compartment model and OWASP LLM Top 10. Use it when an LLM-driven planner can trigger actions inside or across a sandbox. Do NOT use it for model jailbreak or content-safety testing without a boundary crossing, and hand substrate escapes to process-container-sandbox-security, vm-hypervisor-security or language-runtime-sandbox-security.",
+   "kind": "domain"
+  },
+  {
+   "name": "boundary-fuzzing",
+   "path": "boundary-fuzzing/SKILL.md",
+   "references": [],
+   "lines": 220,
+   "description": "Choose, configure and triage fuzzers for compartment boundaries: kernel and driver syscalls including TEE drivers (syzkaller/syzlang), hypervisors, VMMs and CVM guest hardening (kAFL, Nyx), generic and custom harnesses (LibAFL, AFL++, OSS-Fuzz), JavaScript engines (Fuzzilli), the eBPF verifier (Buzzer), browser IPC (MojoLPM) and TrustZone trusted apps and TEE OSes (TEEzz, PARTEMU, SyzTrust). Covers structure-aware harnesses, oracles beyond crashes (cross-boundary invariants, differential), and triage into compartment classes. Use it after trust-boundary-interface-audit has produced a gate inventory. Do NOT use it to list the gates (use trust-boundary-interface-audit), to reason about whole state machines or protocols (use formal-modelling-for-boundaries), or to rate a crash (use severity-triage-cbss).",
+   "kind": "method"
+  },
+  {
+   "name": "browser-sandbox-security",
+   "path": "browser-sandbox-security/SKILL.md",
+   "references": [],
+   "lines": 147,
+   "description": "Hunt logical trust-boundary bugs in Chromium-family browsers (Chrome, Edge and other Chromium derivatives) using only public Chromium documentation: the OS-level renderer sandbox, Mojo IPC from a compromised renderer into the browser and other privileged processes, site isolation, and the V8 in-process heap sandbox. Use it when the attacker is web content or an already-compromised renderer and the target is the browser process, a more privileged utility/GPU process, another site, or memory outside the V8 sandbox. Do NOT use it for generic OS sandbox mechanics (process-container-sandbox-security), for JIT/verifier logic in JavaScript or Wasm engines considered alone (language-runtime-sandbox-security), or for in-process library sandboxing such as RLBox (intra-process-compartment-security).",
+   "kind": "domain"
+  },
+  {
+   "name": "control-plane-tenancy-isolation",
+   "path": "control-plane-tenancy-isolation/SKILL.md",
+   "references": [],
+   "lines": 118,
+   "kind": "lesson",
+   "description": "Hunt logic bugs in the control plane that creates, routes, executes in, reads from and deletes sandboxes: sandbox and session identifiers used as authorisation keys, caller-chosen or reusable ids, request routing, per-user separation inside one shared project or API key, pool and claim APIs, file and log APIs scoped by session, management endpoints reachable from inside a sandbox, and features switched on by default. These bugs bypass the isolation mechanism without breaking it, need no memory corruption and often reach every tenant. Use it for any hosted code-execution, notebook, agent or browser sandbox service. Do NOT use it for escapes through the mechanism itself (category skills) or for lifecycle state such as residue and clone uniqueness (sandbox-lifecycle-and-pool-security)."
+  },
+  {
+   "name": "disclosure-patch-review",
+   "path": "disclosure-patch-review/SKILL.md",
+   "references": [],
+   "lines": 177,
+   "description": "Coordinated disclosure of compartment-boundary vulnerabilities and review of the vendor's fix for completeness. Covers choosing the channel and timeline per vendor (CERT Guide to CVD, Xen security policy, Linux kernel security-bugs process, GitHub private vulnerability reporting, the MSRC report page, Intel PSIRT advisories in intel/security-center, Arm Product Security Center, Chromium VRP, TF-A advisories), writing a report maintainers can act on (including rules for AI-assisted findings), and checking a patch for incomplete-fix patterns before and after release. Use it once a finding is confirmed and scored, and again when the vendor shares or ships a fix. Do NOT use it to score (use severity-triage-cbss), to search for variants in other code (use variant-analysis) or for internal escalation paths (see the internal overlay).",
+   "kind": "method"
+  },
+  {
+   "name": "firmware-boot-attestation-chain",
+   "path": "firmware-boot-attestation-chain/SKILL.md",
+   "references": [],
+   "lines": 163,
+   "description": "Audit the chain that makes isolation trustworthy before and below it: secure and measured boot, platform firmware resiliency (NIST SP 800-193), DICE and Caliptra roots of trust for measurement, Microsoft Pluton (public Learn facts), TF-A secure-world firmware, UEFI DXE attack surface (LogoFAIL image parsers, ESP and NVRAM inputs, capsules), CPU-vendor loaders and validators that root TEEs (TDX ACMs/SEAM loaders/MCHECK, AMD-SP firmware), rollback/anti-downgrade, and how measurements flow into TEE attestation. Use it when a finding concerns who verifies or measures which stage, unmeasured inputs to early code, SVN/rollback, or the binding from boot state to attestation evidence. Do NOT use it for TEE gate/shared-memory bugs (use tee-security), microarchitectural/physical/fault attacks (use hardware-side-channel-fault), lab construction (use research-labs-emulation) or hypervisor runtime escapes (use vm-hypervisor-security).",
+   "kind": "domain"
+  },
+  {
+   "name": "formal-modelling-for-boundaries",
+   "path": "formal-modelling-for-boundaries/SKILL.md",
+   "references": [],
+   "lines": 189,
+   "description": "Decide when and how to model a compartment boundary formally, and run the model-to-test loop: TLA+ and P for state machines and concurrency, Tamarin and ProVerif for protocols and attestation, Kani and Verus for Rust implementations, seL4 as the reference point for what full verification buys, and Specular for agentic TLA+ bug finding. Gives per-category modelling targets, a step-by-step procedure for an LLM agent to write and check a spec without fooling itself, and the workflow that turns a counter-example into a concrete reproducer. Use it when a gate has a non-trivial state machine, concurrency with an untrusted party, or a protocol (attestation, sealing, migration). Do NOT use it to enumerate gates (use trust-boundary-interface-audit), to fuzz a parser (use boundary-fuzzing), or to score results (use severity-triage-cbss).",
+   "kind": "method"
+  },
+  {
+   "name": "hardware-side-channel-fault",
+   "path": "hardware-side-channel-fault/SKILL.md",
+   "references": [],
+   "lines": 201,
+   "description": "Hunt and triage substrate attacks on isolation boundaries: microarchitectural leaks (Meltdown, Foreshadow/L1TF, Downfall, \u00c6PIC Leak, Zenbleed), controlled channels and single-stepping, ciphertext side channels, physical memory aliasing and bus interposers (BadRAM, Battering RAM, TEE.fail), DRAM disturbance (Rowhammer), and voltage/clock fault injection (Plundervolt, CLKSCREW, One Glitch). Its core output is an in-model/out-of-model decision per TEE implementation (rule R5) so a finding gets the right TM before CBSS scoring. Use it when the mechanism is shared hardware, physical access or operating-point abuse. Do NOT use it for gate/shared-memory/logic bugs in a TEE (use tee-security), boot-chain or firmware root of trust (use firmware-boot-attestation-chain), building the hardware lab (use research-labs-emulation), or hypervisor logic escapes (use vm-hypervisor-security).",
+   "kind": "domain"
+  },
+  {
+   "name": "internal-to-public-generalization",
+   "path": "internal-to-public-generalization/SKILL.md",
+   "references": [],
+   "lines": 129,
+   "kind": "method",
+   "description": "Turn internal findings, design reviews and platform knowledge into public, reusable lessons (skills, playbooks, papers, talks) without disclosing anything confidential. Classifies each internal fact, raises it up an abstraction ladder from instance to mechanism to pattern, applies a two-system public-evidence rule, checks aggregation (mosaic) risk and disclosure timing, and runs three gates: verified links, a leak gate whose term list stays private, and secret scanning. Keeps a private ledger that maps each public lesson to its internal origin. Use it whenever internal material feeds a public repo or publication. Do NOT use it to decide whether a vulnerability may be disclosed (disclosure-patch-review and the vendor's coordinated disclosure process) or to sanitise data sets for privacy (a different problem with its own methods)."
+  },
+  {
+   "name": "intra-process-compartment-security",
+   "path": "intra-process-compartment-security/SKILL.md",
+   "references": [],
+   "lines": 168,
+   "description": "Hunt lateral (LAT) trust-boundary bugs between compartments that share one address space (category intra, archetype Intra): protection-key systems (Intel MPK/PKU and the Linux pkeys API), CHERI capabilities, software fault isolation (RLBox, LFI, Wasm-as-SFI), and compartments built inside an enclave or trusted application. Covers gate provenance, shared-buffer races, protection-state tampering (WRPKRU gadgets), kernel-as-deputy bypasses (syscalls, signals) and capability delegation and revocation. Frames findings with the owner's dispersed-compartments model. Use it when two components with different trust run in one process or one enclave. Do NOT use it for the enclave/TEE boundary itself (tee-security), for Wasm/eBPF/JS runtimes as standalone sandboxes (language-runtime-sandbox-security), or for process sandboxes (process-container-sandbox-security).",
+   "kind": "domain"
+  },
+  {
+   "name": "language-runtime-sandbox-security",
+   "path": "language-runtime-sandbox-security/SKILL.md",
+   "references": [],
+   "lines": 150,
+   "description": "Hunt sandbox escapes in language and runtime sandboxes where a compiler, JIT, verifier or interpreter enforces isolation inside one process (category language, archetype Contain, direction OUT): WebAssembly runtimes (Wasmtime and others), the Linux eBPF verifier, JavaScript engines and the V8 heap sandbox, and interpreter-level sandboxes (vm2-style JS sandboxes, Python code sandboxes). Focus on JIT/codegen and verifier logic bugs and on the host-call boundary (Wasm imports, WASI, host functions). Use it when the guarantee comes from code validation or code generation rather than from the OS or hardware. Do NOT use it for the Chromium renderer/IPC boundary (browser-sandbox-security), for in-process compartments built on MPK/CHERI/SFI frameworks such as RLBox (intra-process-compartment-security), or for AI-agent code interpreters as products (ai-agent-sandbox-security, which calls this skill for the runtime layer).",
+   "kind": "domain"
+  },
+  {
+   "name": "literature-monitoring",
+   "path": "literature-monitoring/SKILL.md",
+   "references": [],
+   "lines": 210,
+   "description": "Daily monitoring of papers and advisories relevant to compartment boundaries, and their ingestion into the sandbox vulnerability KB: paper sources (dblp, Semantic Scholar Graph API, OpenAlex, arXiv API), vendor and project advisory feeds (Xen XSA, TF-A advisories, Intel PSIRT JSON, AMD and Arm security pages, GitHub advisories), vulnerability databases and exploitation signals (NVD CVE API 2.0, OSV, CISA KEV, EPSS); de-duplication, relevance scoring against the compartment model, inbox triage with `kbq.py promote/reject`, corpus refresh with the compartment harvesters, and a weekly digest format. Use it to run or improve the daily loop and to write the weekly digest. Do NOT use it to analyse one advisory in depth (use variant-analysis or severity-triage-cbss) or to report a bug (use disclosure-patch-review).",
+   "kind": "method"
+  },
+  {
+   "name": "multi-backend-sandbox-policy",
+   "path": "multi-backend-sandbox-policy/SKILL.md",
+   "references": [],
+   "lines": 131,
+   "kind": "lesson",
+   "description": "Hunt gaps in products that express ONE sandbox policy but enforce it through SEVERAL backends: per-OS enforcers (Seatbelt on macOS, bubblewrap or Landlock on Linux, AppContainer on Windows, containers, microVMs), runtime handlers chosen per workload (gVisor or microVM, RuntimeClass), and best-effort enforcers that drop rules the platform cannot express. Finds semantic differences between backends, silent downgrades when a backend is missing, configuration precedence that untrusted code can influence, and policy derived from untrusted input. Use it for coding-agent and local-agent sandboxes, sandbox SDKs and platforms with selectable isolation. Do NOT use it to break one backend in depth (process-container-sandbox-security, vm-hypervisor-security) or for prompt-injection chains (ai-agent-sandbox-security)."
+  },
+  {
+   "name": "out-of-sandbox-mediators",
+   "path": "out-of-sandbox-mediators/SKILL.md",
+   "references": [],
+   "lines": 142,
+   "kind": "lesson",
+   "description": "Hunt bugs in the services that sit OUTSIDE a sandbox but act on its behalf: file-sharing servers, socket and vsock relays, user-mode network stacks, egress proxies and domain allow-lists, TLS-interception CAs, credential injectors and brokers, cloud metadata and platform endpoints, and in-guest agents that take host commands. The VM or kernel boundary often holds while one of these helpers fails, and the helper usually runs with host privileges and holds secrets. Use it for any microVM, container or agent sandbox whose design keeps network, credentials or files outside the sandbox. Do NOT use it for device emulation inside the VMM (vm-hypervisor-security), for the sandbox's own syscall or namespace policy (process-container-sandbox-security) or for prompt-injection chains that stop at the planner (ai-agent-sandbox-security)."
+  },
+  {
+   "name": "process-container-sandbox-security",
+   "path": "process-container-sandbox-security/SKILL.md",
+   "references": [],
+   "lines": 178,
+   "description": "Hunt logical and systematic escapes from OS-process and container sandboxes that share one kernel (category process, archetype Contain, direction OUT/DEP/LAT): Linux namespaces, cgroups, seccomp, Landlock, LSMs, container runtimes (runc and OCI hooks), gVisor's user-space kernel, Kubernetes pod security and control planes, and Windows AppContainer (public Microsoft Learn only). Focus on file-descriptor and path provenance, procfs/sysfs, symlink races, policy translation and privileged deputies. Use it when untrusted code runs as a process under a shared kernel. Do NOT use it for hardware-VM boundaries (vm-hypervisor-security), browser renderer sandboxes specifically (browser-sandbox-security), interpreter/Wasm/eBPF sandboxes (language-runtime-sandbox-security), or AI-agent harness logic (ai-agent-sandbox-security, which reuses this skill for the substrate).",
+   "kind": "domain"
+  },
+  {
+   "name": "research-labs-emulation",
+   "path": "research-labs-emulation/SKILL.md",
+   "references": [],
+   "lines": 172,
+   "description": "Stand up safe, reproducible research labs for isolation-boundary work and know exactly what each lab can and cannot reproduce: OP-TEE on QEMU (TrustZone secure world), Arm CCA on the FVP (realms, RMM, attestation tokens), Keystone (RISC-V enclaves), Firecracker (microVM VMM), canonical/tdx (Intel TDX host and TDs), AMDSEV and COCONUT-SVSM (SEV-SNP and paravisor), SGX-Step and the Intel SGX SDK (enclaves), and kAFL/Nyx for fuzzing TEE and VM targets. Use it before reproducing a TEE/VM finding, building a fuzzing harness host, or judging whether a lab result transfers to production. Do NOT use it to decide what to hunt (use tee-security or vm-hypervisor-security), for side-channel/fault methodology (use hardware-side-channel-fault), firmware chain analysis (use firmware-boot-attestation-chain) or fuzzing strategy itself (use boundary-fuzzing).",
+   "kind": "method"
+  },
+  {
+   "name": "sandbox-lifecycle-and-pool-security",
+   "path": "sandbox-lifecycle-and-pool-security/SKILL.md",
+   "references": [],
+   "lines": 128,
+   "kind": "lesson",
+   "description": "Hunt bugs that appear only across a sandbox's lifetime: cloning from templates, snapshot and restore, pause and resume, warm-pool check-out and check-in, reset between users, teardown and template updates. Checks uniqueness (entropy, keys, tokens, identifiers), residue between users or tenants (files, memory, GPU memory, credentials), memory shared between clones, policy and identity re-binding after restore, stale trust in long-lived sandboxes, rollback, snapshot-file integrity and pool claim races. Use it for any platform that advertises fast start, fork, pause/resume or pooling. Do NOT use it for a single boot's device or syscall surface (vm-hypervisor-security, process-container-sandbox-security) or for the API authorisation of sandbox ids (control-plane-tenancy-isolation)."
+  },
+  {
+   "name": "severity-triage-cbss",
+   "path": "severity-triage-cbss/SKILL.md",
+   "references": [
+    "severity-triage-cbss/references/worked-examples.md"
+   ],
+   "lines": 219,
+   "description": "Rate a confirmed compartment-boundary finding with the Compartment Breach Severity Score (CBSS v0.2): pick outcome level and fan-out, apply the CD/CX/AP reductions and the threat-model gate (TM=E -> Advisory), add CAT, ARC and, for TEEs, FORM and RCH; apply structural rules R1-R5. Then map the result to CVSS v4.0, SSVC and CWE for external reporting, use KEV and EPSS only for prioritising published CVEs, and cross-check with vendor guides such as the Chromium severity guidelines. Includes worked examples and the pitfalls that most often produce wrong tiers (out-of-model attacks under R5, vendor-not-excluded outcomes, double counting). Use it for every confirmed finding and every public advisory you ingest. Do NOT use it to decide whether something is a bug at all (use the evidence gate in redteam-evidence-gate), to label the class from scratch (use taxonomy-labelling-method or compartment-attack-surface), or to plan disclosure (use disclosure-patch-review).",
+   "kind": "method"
+  },
+  {
+   "name": "substrate-mapping-and-blast-radius",
+   "path": "substrate-mapping-and-blast-radius/SKILL.md",
+   "references": [],
+   "lines": 163,
+   "kind": "lesson",
+   "description": "Map what a sandboxed product actually runs on (unit of isolation, mechanism, VMM or runtime, hypervisor, hardware, and the services around it), grade the evidence for every layer, and rank layers by blast radius so the red-team agent spends its time on shared substrates first. Use it at the start of a campaign, when a new platform appears in the watch list, or when a finding needs its fan-out (CBSS `F`) and blast-radius (`BR`) fields. Do NOT use it to hunt inside one layer: hand off to the category skill (vm-hypervisor-security, process-container-sandbox-security, language-runtime-sandbox-security, tee-security). For lifecycle and pool questions use sandbox-lifecycle-and-pool-security; for proxies, relays and identity endpoints use out-of-sandbox-mediators."
+  },
+  {
+   "name": "taxonomy-labelling-method",
+   "path": "taxonomy-labelling-method/SKILL.md",
+   "references": [],
+   "lines": 210,
+   "description": "How the compartment taxonomy (categories, archetypes, classes, CBSS fields) is built, labelled and kept valid: grounding in Landwehr et al. (1994), the Nickerson et al. taxonomy-development method, the NIST Bugs Framework, the CWE-1000 hierarchy and CAPEC; measuring inter-rater agreement (Cohen's and Fleiss' kappa, Landis and Koch bands) and running a blind reviewer pass with the KB's agreement tooling; proposing a new class; and deprecating values with aliases, using the TEE merge (TEE is one category with form and implementation facets) as the worked example. Use it when labels disagree, when a finding fits no class, when preparing gold labels or paper statistics, or before changing the taxonomy. Do NOT use it to label a single routine finding (use compartment-attack-surface), to score severity (use severity-triage-cbss) or to hunt (use trust-boundary-interface-audit).",
+   "kind": "method"
+  },
+  {
+   "name": "tee-security",
+   "path": "tee-security/SKILL.md",
+   "references": [
+    "tee-security/references/attestation-sealing.md",
+    "tee-security/references/confidential-vm.md",
+    "tee-security/references/coprocessor-accelerator.md",
+    "tee-security/references/enclave.md",
+    "tee-security/references/implementations.md",
+    "tee-security/references/secure-world.md"
+   ],
+   "lines": 297,
+   "description": "Umbrella skill for hunting logical and systematic trust-boundary bugs in trusted execution environments (TEEs), treated as ONE category whose implementations differ in form (enclave, secure-world, confidential-vm, coprocessor, accelerator) and in security model (isolation root, reach, untrusted set, memory protection, attestation). Use it when the target is SGX/Keystone/VBS enclaves, TrustZone TEE OSes and trusted apps, VTL1 trustlets, TDX/SEV-SNP/CCA/IBM SE/pKVM/Nitro guests, paravisors/SVSM, Apple SEP or GPU confidential computing; when a finding must be labelled with CAT=tee, FORM and RCH; or when you must decide whether an attack is inside a TEE's published threat model (rule R5). Do NOT use it for pure microarchitectural/physical/fault work (use hardware-side-channel-fault), boot-chain and firmware root of trust (use firmware-boot-attestation-chain), lab setup (use research-labs-emulation), or ordinary hypervisor/VMM escapes where the guest is not a TEE (use vm-hypervisor-security).",
+   "kind": "domain"
+  },
+  {
+   "name": "trust-boundary-interface-audit",
+   "path": "trust-boundary-interface-audit/SKILL.md",
+   "references": [],
+   "lines": 261,
+   "description": "Systematic host-input enumeration for any compartment (process/container sandbox, VM/microVM/unikernel, TEE in any form, language runtime, in-process compartment, AI-agent sandbox). Lists every gate where data, control or authority crosses the boundary (calls, returns, shared memory, events/interrupts, files and handles, configuration, lifecycle), then asks the shape / provenance / order / reply / identity / authority / declassification questions from the compartment model for each gate, and records the result in a boundary inventory table. Use it first on any new target, before fuzzing or modelling, and whenever a design or interface changes. Do NOT use it to choose or tune a fuzzer (use boundary-fuzzing), to write a formal model (use formal-modelling-for-boundaries), to expand one confirmed bug into variants (use variant-analysis) or to score a finding (use severity-triage-cbss).",
+   "kind": "method"
+  },
+  {
+   "name": "untrusted-code-hosting-design-review",
+   "path": "untrusted-code-hosting-design-review/SKILL.md",
+   "references": [],
+   "lines": 105,
+   "kind": "lesson",
+   "description": "Review a design (before or after launch) for running untrusted code: code interpreters, agent tool sandboxes, notebooks, plug-ins, user functions, browser automation. Gives an isolation ladder, ten review questions with pass criteria (who is untrusted, kernel sharing, single-use vs pooled, egress default, ambient credentials, identity endpoints, VMM or runtime confinement, lifecycle, control plane, agency) and red flags that predict the bugs the other skills hunt. Use it when a team asks \"is this sandbox design good enough?\", when a new platform enters the watch list, or to turn a campaign's findings into design guidance. Do NOT use it to hunt bugs in an implementation (use the category and lesson skills it hands off to) or to score a confirmed bug (severity-triage-cbss)."
+  },
+  {
+   "name": "variant-analysis",
+   "path": "variant-analysis/SKILL.md",
+   "references": [],
+   "lines": 215,
+   "description": "Turn one confirmed boundary bug into a ranked set of variant hypotheses and checked results: other paths to the same root cause, the same class at other gates of the same component, the same class in other implementations of the same form (for example a GHCB bug class checked against TDX GHCI and Arm CCA RSI), other forms of the same category, and regressions. Uses the compartment model (class, family, form, reach), the sandbox-vuln-kb variant tooling (`kbq.py variants`, `ckb.py search/matrix`, MCP `kb_variants`), patch diffing, and syntactic/semantic code queries, and records every hypothesis as an embargoed hunt. Use it immediately after a finding is confirmed or a relevant advisory is published. Do NOT use it to find the first bug (use trust-boundary-interface-audit or boundary-fuzzing), to score (use severity-triage-cbss) or to judge whether a vendor fix is complete for the original bug (use disclosure-patch-review).",
+   "kind": "method"
+  },
+  {
+   "name": "vm-hypervisor-security",
+   "path": "vm-hypervisor-security/SKILL.md",
+   "references": [
+    "vm-hypervisor-security/references/kernelless-microvm-host-functions.md",
+    "vm-hypervisor-security/references/vm-notes.md"
+   ],
+   "lines": 207,
+   "description": "Hunt logical and systematic trust-boundary bugs where a guest VM, microVM or unikernel guest attacks the hypervisor, the VMM/device model, host-side helpers or peer guests (category vm, archetype Contain, direction OUT/LAT). Covers Xen, KVM, Hyper-V (public architecture only), QEMU, Firecracker, Cloud Hypervisor, virtio/vhost, emulated devices, IOMMU/DMA, nested virtualisation, live migration and snapshots, microVM jailers and unikernel guests. Use it when the target isolates untrusted code with hardware virtualisation. Do NOT use it when the guest is the protected party (confidential VMs, realms, pKVM protected VMs, Nitro Enclaves): that is a TEE form, use tee-security. For container runtimes that happen to run inside a VM use process-container-sandbox-security first; for firmware/boot chains use firmware-boot-attestation-chain; for microarchitectural leaks use hardware-side-channel-fault.",
+   "kind": "domain",
+   "reference_lines": 135
+  }
+ ],
+ "route_by_campaign_phase": {
+  "start of campaign / new platform": [
+   "substrate-mapping-and-blast-radius",
+   "untrusted-code-hosting-design-review"
+  ],
+  "host helpers, proxies, credentials, metadata": [
+   "out-of-sandbox-mediators"
+  ],
+  "snapshot, clone, warm pool, reset": [
+   "sandbox-lifecycle-and-pool-security"
+  ],
+  "session ids, routing, tenants": [
+   "control-plane-tenancy-isolation"
+  ],
+  "one policy, several enforcers": [
+   "multi-backend-sandbox-policy"
+  ],
+  "publishing internal results": [
+   "internal-to-public-generalization"
+  ]
+ },
+ "tools": [
+  "tools/url_gate.py",
+  "tools/leak_gate.py"
+ ]
+}

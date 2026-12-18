@@ -1,0 +1,29 @@
+id: hyperlight-dev-hyperlight-sandbox
+type: product
+kind: substrate
+name: hyperlight-dev/hyperlight-sandbox
+owner: hyperlight-dev
+internal: false
+status: curated
+repo: https://github.com/hyperlight-dev/hyperlight-sandbox
+license: Not verified
+project_status: Active; v0.7.0
+primitive:
+- P4
+layer:
+- vmm
+attack_surface:
+- host-function
+- snapshot-restore
+isolation:
+  mechanism: Wasm-component or HyperlightJS backend
+role: Agent Framework CodeAct
+identifiers:
+  github:
+  - hyperlight-dev/hyperlight-sandbox
+  keywords:
+  - hyperlight-sandbox
+tags_source: auto
+sources:
+- 'seed review (Nov 2026): GitHub Repository Catalogue'
+updated: '2026-11-26'

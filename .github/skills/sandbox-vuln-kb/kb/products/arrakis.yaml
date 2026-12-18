@@ -1,0 +1,25 @@
+id: arrakis
+type: product
+kind: industry-local
+name: Arrakis
+internal: false
+status: curated
+repo: https://github.com/abshkbh/arrakis
+license: AGPL-3.0
+layer:
+- vmm
+- hypervisor
+isolation:
+  mechanism: Cloud Hypervisor microVMs
+  network_and_secrets: ❓
+unique: Snapshot "backtracking" for multi-step agents
+identifiers:
+  github:
+  - abshkbh/arrakis
+  keywords:
+  - arrakis
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Local and developer-side sandboxes'
+updated: '2026-11-26'

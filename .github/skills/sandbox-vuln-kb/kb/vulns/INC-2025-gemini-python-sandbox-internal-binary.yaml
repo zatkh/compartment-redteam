@@ -1,0 +1,30 @@
+type: vuln
+status: curated
+date: Mar 2025
+product_text: Gemini Python sandbox
+title: Internal binary extracted
+summary: 'Gemini Python sandbox: Exfiltration via output channel; crosses Sandbox → internal code.'
+products:
+- gemini-python-sandbox
+boundary:
+- sandbox->network
+layer:
+- agent-harness
+interface:
+- output-channel
+violated_assumption:
+- completeness
+root_cause:
+- overbroad-policy
+root_cause_text: Exfiltration via output channel
+boundary_text: Sandbox → internal code
+references:
+- https://depi.security/blog/20250327-we-hacked-gemini-source-code/
+exploit:
+  status: poc-public
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): Public vulnerabilities in AI sandboxes and their substrates (2024 – Nov 2026)'
+updated: '2026-11-26'
+id: INC-2025-gemini-python-sandbox-internal-binary

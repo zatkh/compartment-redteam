@@ -1,0 +1,26 @@
+{
+  "folders": [
+    { "name": "sandbox-redteaming", "path": "." },
+    { "name": "OpenShell", "path": "../OpenShell" },
+    { "name": "firecracker", "path": "../firecracker" },
+    { "name": "cloud-hypervisor", "path": "../cloud-hypervisor" },
+    { "name": "libkrun", "path": "../libkrun" },
+    { "name": "microsandbox", "path": "../microsandbox" },
+    { "name": "hyperlight", "path": "../hyperlight" },
+    { "name": "hyperlight-wasm", "path": "../hyperlight-wasm" },
+    { "name": "hyperlight-js", "path": "../hyperlight-js" },
+    { "name": "hyperlight-sandbox", "path": "../hyperlight-sandbox" },
+    { "name": "wasmtime", "path": "../wasmtime" },
+    { "name": "gvisor", "path": "../gvisor" },
+    { "name": "litebox", "path": "../litebox" },
+    { "name": "kata-containers", "path": "../kata-containers" },
+    { "name": "nsjail", "path": "../nsjail" },
+    { "name": "bubblewrap", "path": "../bubblewrap" },
+    { "name": "sandbox-runtime", "path": "../sandbox-runtime" },
+    { "name": "toolhive", "path": "../toolhive" },
+    { "name": "agent-sandbox", "path": "../agent-sandbox" },
+    { "name": "OpenSandbox", "path": "../OpenSandbox" },
+    { "name": "E2B", "path": "../E2B" },
+    { "name": "e2b-runtime", "path": "../e2b-runtime" }
+  ]
+}

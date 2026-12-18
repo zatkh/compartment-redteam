@@ -1,0 +1,23 @@
+type: product
+status: curated
+internal: false
+tags_source: curated
+sources:
+- seed review (Nov 2026): curated identifiers
+updated: '2026-11-26'
+id: linux-kvm
+name: Linux KVM
+kind: substrate
+layer:
+- hypervisor
+attack_surface:
+- vmcs-vmcb-state
+- hypercall
+- msr
+identifiers:
+  keywords:
+  - kvm
+  osv:
+  - ecosystem: Linux
+    name: Kernel
+    check: true

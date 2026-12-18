@@ -1,0 +1,13 @@
+type: product
+status: curated
+internal: false
+tags_source: curated
+sources:
+- seed review (Nov 2026): curated identifiers
+updated: '2026-11-26'
+id: docker-model-runner
+name: Docker Model Runner
+kind: component
+identifiers:
+  keywords:
+  - docker model runner

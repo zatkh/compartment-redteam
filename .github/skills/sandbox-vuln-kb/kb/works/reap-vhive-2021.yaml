@@ -1,0 +1,30 @@
+id: reap-vhive-2021
+type: work
+kind: system
+role: isolates
+title: REAP / vHive
+year: 2021
+venue: ASPLOS, EPFL + Edinburgh
+status: curated
+summary: Records a function's working set from Firecracker snapshots and prefetches it
+unique: One framework across Firecracker, gVisor and containerd
+interface_text: Firecracker virtio; host page-fault handler
+layer:
+- vmm
+interface:
+- snapshot-restore
+- virtio-device
+code:
+  repos:
+  - vhive-serverless/vHive
+  license:
+  - MIT
+  project_status: []
+  text: vhive-serverless/vHive · MIT ❓
+links:
+- https://github.com/vhive-serverless/vHive
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): MicroVMs, VMMs and fast start'
+updated: '2026-11-26'

@@ -1,0 +1,28 @@
+id: bytedance-sandboxfusion
+type: product
+kind: industry-hosted
+name: ByteDance SandboxFusion
+internal: false
+status: curated
+docs:
+- https://bytedance.github.io/SandboxFusion/docs/docs/reference/execution-detail/common/
+repo: https://github.com/bytedance/SandboxFusion
+license: Apache-2.0
+layer:
+- os-process
+attack_surface:
+- privileged-local-service
+isolation:
+  mechanism: Docker container; optional "lite" mode needs a privileged container
+  network_and_secrets: Lite mode adds a network namespace
+unique: 20+ languages and RL/benchmark datasets
+identifiers:
+  github:
+  - bytedance/SandboxFusion
+  keywords:
+  - bytedance sandboxfusion
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

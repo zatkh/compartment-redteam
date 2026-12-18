@@ -1,0 +1,26 @@
+id: gke-autopilot-escape-2022
+type: work
+kind: attack
+role: attacks
+title: GKE Autopilot escape
+year: 2022
+venue: Unit 42
+status: curated
+summary: Pod escape → cluster admin → invisible persistence
+unique: Gap between policy intent and what the admission path accepts
+interface_text: Admission policy
+layer:
+- os-process
+- control-plane
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: Unit 42
+links:
+- https://unit42.paloaltonetworks.com/gke-autopilot-vulnerabilities/
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): VM, container and browser escapes'
+updated: '2026-11-26'

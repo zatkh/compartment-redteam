@@ -1,0 +1,28 @@
+type: product
+status: curated
+internal: false
+tags_source: curated
+sources:
+- seed review (Nov 2026): curated identifiers
+updated: '2026-11-26'
+id: runc
+name: runc
+kind: substrate
+primitive:
+- ext-runc
+repo: https://github.com/opencontainers/runc
+identifiers:
+  osv:
+  - ecosystem: Go
+    name: github.com/opencontainers/runc
+  github:
+  - opencontainers/runc
+  keywords:
+  - runc
+layer:
+- os-process
+attack_surface:
+- container-hooks
+- privileged-local-service
+- procfs-mount
+- syscall

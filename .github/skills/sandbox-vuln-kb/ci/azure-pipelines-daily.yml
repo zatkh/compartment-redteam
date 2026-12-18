@@ -1,0 +1,18 @@
+# Azure Pipelines sample. Store NVD_API_KEY / S2_API_KEY / GITHUB_TOKEN as secret variables.
+# For a private build, check out your private overlay, set SVKB_PRIVATE_DIR and add --include-internal.
+schedules:
+  - cron: "30 5 * * *"
+    displayName: daily sandbox KB
+    branches: {include: [main]}
+    always: true
+trigger: none
+pool: {vmImage: ubuntu-latest}
+variables: {KB: .github/skills/sandbox-vuln-kb}
+steps:
+  - task: UsePythonVersion@0
+    inputs: {versionSpec: "3.12"}
+  - script: pip install pyyaml && git clone --depth 1 https://github.com/CVEProject/cvelistV5 $HOME/data/cvelistV5
+  - script: python $(KB)/scripts/run_daily.py
+    env: {NVD_API_KEY: $(NVD_API_KEY), GITHUB_TOKEN: $(GITHUB_TOKEN), S2_API_KEY: $(S2_API_KEY)}
+  - publish: $(KB)/build/DAILY_BRIEF.md
+    artifact: daily-brief

@@ -1,0 +1,27 @@
+id: kvm-nested-svm-init-escape-2026
+type: work
+kind: attack
+role: attacks
+title: KVM nested-SVM INIT escape
+year: 2026
+venue: Nov 2026
+status: curated
+summary: Stale MMU context after INIT in L2; a cloud escape is claimed (CVE-2026-99312)
+unique: 'Unconfirmed: single secondary source; check before relying on it'
+interface_text: Nested virtualisation
+layer:
+- hypervisor
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: Third-party blog
+links:
+- https://nolimitcloud.eu/blogs/security/cve-2026-99312-kvm-nested-svm-escape
+related_cves:
+- CVE-2026-99312
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): VM, container and browser escapes'
+updated: '2026-11-26'

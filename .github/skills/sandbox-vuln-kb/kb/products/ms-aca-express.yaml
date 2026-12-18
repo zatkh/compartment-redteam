@@ -1,0 +1,30 @@
+id: ms-aca-express
+type: product
+kind: platform
+name: ACA Express
+owner: Microsoft
+internal: false
+status: curated
+primitive: []
+layer:
+- vmm
+attack_surface:
+- credential-broker
+- egress-proxy
+- identity-endpoint
+- snapshot-restore
+- virtio-device
+- vmm-api
+isolation:
+  unit: Scale-to-zero app, restores memory and disk on wake
+  mechanism: Runs on Azure Container Apps Sandboxes (public statement); VMM not publicly named
+  hypervisor: Not publicly documented
+evidence: 'Pub: "Express runs on Azure Container Apps Sandboxes"'
+identifiers:
+  keywords:
+  - aca express
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Stack Map: What Each Platform Runs On'
+updated: '2026-11-26'

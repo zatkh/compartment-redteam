@@ -1,0 +1,41 @@
+id: hyperlight-dev-hyperlight
+type: product
+kind: substrate
+name: hyperlight-dev/hyperlight
+owner: hyperlight-dev
+internal: false
+status: curated
+repo: https://github.com/hyperlight-dev/hyperlight
+license: Apache-2.0
+project_status: Active; v0.19.0; CNCF Sandbox
+primitive:
+- P4
+- P5
+layer:
+- vmm
+- os-process
+attack_surface:
+- command-allowlist
+- config-file
+- egress-proxy
+- host-function
+- procfs-mount
+- snapshot-restore
+- syscall
+- writable-root
+isolation:
+  mechanism: Micro-VM, no guest kernel; KVM/MSHV/WHP
+role: Front Door edge actions, Agent Framework, MXC
+identifiers:
+  github:
+  - hyperlight-dev/hyperlight
+  keywords:
+  - hyperlight
+  osv:
+  - ecosystem: crates.io
+    name: hyperlight-host
+    check: true
+tags_source: auto
+sources:
+- 'seed review (Nov 2026): GitHub Repository Catalogue'
+updated: '2026-11-26'

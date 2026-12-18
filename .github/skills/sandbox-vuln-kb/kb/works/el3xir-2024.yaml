@@ -1,0 +1,33 @@
+id: el3xir-2024
+type: work
+kind: tool
+role: finds-bugs
+title: EL3XIR
+year: 2024
+venue: USENIX Security, HexHive
+status: curated
+summary: Rehosts and fuzzes commercial secure-monitor firmware
+unique: Template for closed TEE firmware
+interface_text: SMC calls into EL3 secure monitors
+layer:
+- tee
+tee_form:
+- secure-world
+tee_impl:
+- arm-trustzone-a
+discovery_method:
+- coverage-fuzzing
+code:
+  repos:
+  - HexHive/EL3XIR
+  license: []
+  project_status: []
+  text: HexHive/EL3XIR · licence ❓
+links:
+- https://github.com/HexHive/EL3XIR
+tags_source: curated
+unverified: true
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: 'no'

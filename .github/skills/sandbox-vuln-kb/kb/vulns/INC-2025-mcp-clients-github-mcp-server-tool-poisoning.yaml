@@ -1,0 +1,34 @@
+type: vuln
+status: curated
+date: Apr–May 2025
+product_text: MCP clients; GitHub MCP server
+title: Tool poisoning; "toxic agent flow"
+summary: 'MCP clients; GitHub MCP server: Prompt injection → tool abuse; crosses MCP server or public
+  issue → local secrets, private repos.'
+products:
+- mcp-clients-github-mcp-server
+boundary:
+- server->client
+layer:
+- agent-harness
+- protocol-edge
+interface:
+- prompt-context
+- tool-metadata
+- mcp-protocol
+violated_assumption:
+- provenance
+root_cause:
+- prompt-injection
+root_cause_text: Prompt injection → tool abuse
+boundary_text: MCP server or public issue → local secrets, private repos
+references:
+- https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks
+exploit:
+  status: poc-public
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Public vulnerabilities in AI sandboxes and their substrates (2024 – Nov 2026)'
+updated: '2026-11-26'
+id: INC-2025-mcp-clients-github-mcp-server-tool-poisoning

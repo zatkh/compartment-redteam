@@ -1,0 +1,17 @@
+checkouts/
+bin/
+reports/
+.sandbox/
+runs/
+node_modules/
+*.log
+.env*
+__pycache__/
+# private overlay material must never enter this repo
+*.internal.md
+leak_terms.txt
+sandbox-vuln-kb-private/
+*-INTERNAL/
+*-INTERNAL.zip
+temp/
+temp/

@@ -1,0 +1,36 @@
+id: ms-aks-pod-sandboxing
+type: product
+kind: platform
+name: AKS Pod Sandboxing
+owner: Microsoft
+internal: false
+status: curated
+primitive:
+- P2
+- P1
+layer:
+- vmm
+- hypervisor
+attack_surface:
+- hypercall
+- identity-endpoint
+- virtio-device
+- virtio-fs
+- vsock-guest-agent
+isolation:
+  unit: Kata pod VM with its own guest kernel; runtime classes kata-vm-isolation (GA) and kata-vm-isolation-v2
+    (preview)
+  mechanism: containerd-shim-kata-v2 starts the Cloud Hypervisor VMM, which boots the pod VM with the
+    Kata agent inside
+  hypervisor: Microsoft Hyper-V hypervisor on the Azure Linux container host; node VMs must be Gen2 sizes
+    with nested virtualization
+evidence: 'Pub: Microsoft Learn "Pod sandboxing overview": "The Kata shim starts the Cloud Hypervisor
+  virtual machine monitor"'
+identifiers:
+  keywords:
+  - aks pod sandboxing
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Stack Map: What Each Platform Runs On'
+updated: '2026-11-26'

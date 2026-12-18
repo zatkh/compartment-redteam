@@ -1,0 +1,35 @@
+id: tdxdown-2024
+type: work
+kind: attack
+role: attacks
+title: TDXdown
+year: 2024
+venue: CCS, Lübeck
+status: curated
+summary: Single-steps TDs; "StumbleStepping" counts instructions
+unique: Turns a TDX countermeasure into a side channel
+interface_text: Timer interrupts at TD entry
+layer:
+- tee
+tee_form:
+- confidential-vm
+tee_impl:
+- intel-tdx
+interface:
+- interrupt-injection
+primitive:
+- ext-tee
+code:
+  repos:
+  - UzL-ITS/tdxdown
+  license:
+  - GPL-3.0
+  project_status: []
+  text: UzL-ITS/tdxdown · GPL-3.0
+links:
+- https://github.com/UzL-ITS/tdxdown
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Confidential VMs, TEEs and VBS: attacks across the host → guest interface'
+updated: '2026-11-26'

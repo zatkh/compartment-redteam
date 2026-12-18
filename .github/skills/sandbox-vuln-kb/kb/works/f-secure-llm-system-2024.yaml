@@ -1,0 +1,31 @@
+id: f-secure-llm-system-2024
+type: work
+kind: system
+role: defends
+title: f-secure LLM system
+year: 2024
+venue: '[arXiv 2409.19091](https://arxiv.org/abs/2409.19091'
+status: curated
+summary: Separates trusted planning from untrusted execution with information-flow control (IFC)
+unique: Early IFC framing for agents
+interface_text: Enforcement in the harness
+layer:
+- agent-harness
+primitive:
+- ext-harness
+code:
+  repos:
+  - fzwark/Secure_LLM_System
+  license:
+  - Apache-2.0
+  project_status:
+  - dormant
+  text: fzwark/Secure_LLM_System · Apache-2.0 · dormant
+links:
+- https://arxiv.org/abs/2409.19091
+- https://github.com/fzwark/Secure_LLM_System
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Isolating AI agents: academic architectures'
+updated: '2026-11-26'

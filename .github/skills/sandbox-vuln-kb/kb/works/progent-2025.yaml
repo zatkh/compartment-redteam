@@ -1,0 +1,29 @@
+id: progent-2025
+type: work
+kind: system
+role: defends
+title: Progent
+year: 2025
+venue: UC Berkeley
+status: curated
+summary: DSL for least-privilege policies over tool calls, enforced deterministically
+unique: Programmable privilege control, independent of the model
+interface_text: Policies written by hand or by an LLM
+layer:
+- agent-harness
+primitive:
+- ext-harness
+code:
+  repos:
+  - sunblaze-ucb/progent
+  license:
+  - MIT
+  project_status: []
+  text: sunblaze-ucb/progent · MIT
+links:
+- https://github.com/sunblaze-ucb/progent
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Isolating AI agents: academic architectures'
+updated: '2026-11-26'

@@ -1,0 +1,34 @@
+id: edera-protect-2024
+type: work
+kind: system
+role: isolates
+title: Edera Protect
+year: 2024
+venue: 2024–
+status: curated
+summary: One lightweight Xen VM ("zone") with its own kernel per container
+unique: Xen paravirtualisation needs no hardware virtualisation extensions; GPU, NIC and storage drivers
+  run in separate driver zones
+interface_text: Xen PV hypercalls, event channels, inter-domain messaging
+layer:
+- hypervisor
+- os-process
+interface:
+- hypercall
+code:
+  repos:
+  - edera-dev/styrolite
+  - edera-dev/krata
+  license:
+  - Apache-2.0
+  project_status: []
+  text: edera-dev/styrolite · Apache-2.0; edera-dev/krata (Rust Xen control plane) · licence ❓; core product
+    needs a licence key ❓
+links:
+- https://github.com/edera-dev/styrolite
+- https://github.com/edera-dev/krata
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): MicroVMs, VMMs and fast start'
+updated: '2026-11-26'

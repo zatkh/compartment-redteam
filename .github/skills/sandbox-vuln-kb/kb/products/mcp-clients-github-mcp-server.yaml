@@ -1,0 +1,15 @@
+id: mcp-clients-github-mcp-server
+type: product
+kind: component
+name: MCP clients; GitHub MCP server
+status: stub
+internal: false
+layer:
+- agent-harness
+identifiers:
+  keywords:
+  - mcp clients; github mcp server
+tags_source: auto
+sources:
+- stub from INC-2025-mcp-clients-github-mcp-server-tool-poisoning
+updated: '2026-11-26'

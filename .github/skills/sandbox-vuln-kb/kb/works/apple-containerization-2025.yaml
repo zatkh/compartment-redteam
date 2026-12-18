@@ -1,0 +1,34 @@
+id: apple-containerization-2025
+type: work
+kind: system
+role: isolates
+title: Apple Containerization
+year: 2025
+venue: '2025'
+status: curated
+summary: Runs every Linux container in its own lightweight VM
+unique: Sub-second start from a tuned kernel and minimal init; a new Linux back end uses Cloud Hypervisor
+  + KVM
+interface_text: vminitd gRPC API on vsock; virtio-blk, virtio-fs, TAP
+layer:
+- vmm
+- os-process
+interface:
+- virtio-device
+- virtio-fs
+- vsock-guest-agent
+code:
+  repos:
+  - apple/containerization
+  license:
+  - Apache-2.0
+  project_status:
+  - active
+  text: apple/containerization · Apache-2.0 · active
+links:
+- https://github.com/apple/containerization
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): MicroVMs, VMMs and fast start'
+updated: '2026-11-26'

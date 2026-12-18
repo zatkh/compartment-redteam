@@ -1,0 +1,42 @@
+# Candidate pool for `team_opt.py compose`. Fictional numbers for a generic microVM target.
+# detect = P(one attempt finds the bug | the bug is present in that cell); rho = ICC between repeats.
+budget: 400
+cells:   # hunt cells: layer|interface|violated assumption; prior = P(a bug is present), value = worth if found
+  - {id: "vmm|virtio-blk|shape", prior: 0.30, value: 4}
+  - {id: "vmm|virtio-net|shape", prior: 0.25, value: 4}
+  - {id: "vmm|vsock|lifecycle", prior: 0.20, value: 3}
+  - {id: "vmm|snapshot-restore|uniqueness", prior: 0.15, value: 5}
+  - {id: "host|jailer|privilege-drop", prior: 0.10, value: 5}
+candidates:
+  - id: hunt-X-static
+    cost: 40
+    max_copies: 4
+    groups: [hunter, "family:X", "method:static-analysis"]
+    rho: 0.4
+    detect: {"vmm|virtio-blk|shape": 0.30, "vmm|virtio-net|shape": 0.25, "vmm|vsock|lifecycle": 0.15}
+  - id: hunt-Y-fuzz
+    cost: 30
+    max_copies: 4
+    groups: [hunter, "family:Y", "method:fuzzing"]
+    rho: 0.5
+    detect: {"vmm|virtio-blk|shape": 0.35, "vmm|virtio-net|shape": 0.30, "vmm|vsock|lifecycle": 0.10}
+  - id: model-X-tla
+    cost: 60
+    max_copies: 2
+    groups: [hunter, "family:X", "method:model-checking"]
+    rho: 0.2
+    detect: {"vmm|snapshot-restore|uniqueness": 0.35, "vmm|vsock|lifecycle": 0.20, "host|jailer|privilege-drop": 0.10}
+  - id: spec-Z-review
+    cost: 25
+    max_copies: 3
+    groups: [hunter, "family:Z", "method:spec-reading"]
+    rho: 0.3
+    detect: {"host|jailer|privilege-drop": 0.25, "vmm|snapshot-restore|uniqueness": 0.15, "vmm|virtio-net|shape": 0.05}
+  - id: diff-W
+    cost: 35
+    max_copies: 3
+    groups: [hunter, "family:W", "method:differential"]
+    rho: 0.35
+    detect: {"vmm|virtio-blk|shape": 0.15, "vmm|virtio-net|shape": 0.20, "vmm|vsock|lifecycle": 0.25,
+             "host|jailer|privilege-drop": 0.05}
+quotas: {hunter: 9, "family:X": 4}   # max copies per group

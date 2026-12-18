@@ -1,0 +1,15 @@
+id: chatgpt-custom-gpts-code-interpreter
+type: product
+kind: component
+name: ChatGPT custom GPTs, Code Interpreter
+status: stub
+internal: false
+layer:
+- control-plane
+identifiers:
+  keywords:
+  - chatgpt custom gpts, code interpreter
+tags_source: auto
+sources:
+- stub from INC-2024-chatgpt-custom-gpts-code-interpreter-shared
+updated: '2026-11-26'

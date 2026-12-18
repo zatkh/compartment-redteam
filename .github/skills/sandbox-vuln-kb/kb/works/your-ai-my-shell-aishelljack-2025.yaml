@@ -1,0 +1,27 @@
+id: your-ai-my-shell-aishelljack-2025
+type: work
+kind: attack
+role: attacks
+title: '"Your AI, My Shell" / AIShellJack'
+year: 2025
+venue: '[arXiv 2509.22040](https://arxiv.org/abs/2509.22040'
+status: curated
+summary: 314 payloads in poisoned rule and config files; up to 84% command execution in AI coding editors
+interface_text: Workspace config files trusted by the editor agent
+layer:
+- agent-harness
+- os-process
+interface:
+- config-file
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: Not located ❓
+links:
+- https://arxiv.org/abs/2509.22040
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Attacks that cross agent and tool boundaries'
+updated: '2026-11-26'

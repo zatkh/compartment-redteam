@@ -1,0 +1,36 @@
+id: ms-aci-ai-agent-sandboxes
+type: product
+kind: platform
+name: ACI serverless sandboxes for AI agents
+owner: Microsoft
+internal: false
+status: curated
+primitive:
+- P1
+layer:
+- hypervisor
+- vmm
+attack_surface:
+- egress-proxy
+- hypercall
+- identity-endpoint
+- pool-lifecycle
+- snapshot-restore
+- vsock-guest-agent
+isolation:
+  unit: Hyper-V micro-VM per sandbox, no shared kernel; full-state snapshots (memory, filesystem, runtime);
+    pause/resume; optional networkless enclave micro-VMs reachable only from the parent over vsock
+  mechanism: VMM not publicly named. A sandbox gateway (gRPC) runs commands and file operations; the parent
+    guest talks to a host-side PeerSandboxService gRPC endpoint over vsock to start enclaves; egress is
+    denied by default when attached to an Agent Grid; Entra tokens only with an assigned agent identity
+  hypervisor: Microsoft Hypervisor (Hyper-V)
+evidence: 'Pub: Microsoft Learn "Serverless sandboxes in Azure Container Instances (preview)" and the
+  enclave tutorial'
+identifiers:
+  keywords:
+  - aci ai / agent sandboxes
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Stack Map: What Each Platform Runs On'
+updated: '2026-11-26'

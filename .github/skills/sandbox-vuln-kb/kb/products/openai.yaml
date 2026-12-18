@@ -1,0 +1,31 @@
+id: openai
+type: product
+kind: industry-hosted
+name: OpenAI
+internal: false
+status: curated
+docs:
+- https://developers.openai.com/api/reference/resources/containers.md
+repo: https://github.com/openai/codex
+layer:
+- os-process
+- agent-harness
+attack_surface:
+- command-allowlist
+- egress-proxy
+isolation:
+  mechanism: '"OpenAI-managed containers" (vendor); runtime ❓'
+  network_and_secrets: 'Codex: internet off in the agent phase unless domains/methods are allowed through
+    a proxy; secrets reach only the setup script. Containers: network off or allow-list with per-domain
+    secrets'
+unique: Setup phase separated from agent phase
+identifiers:
+  github:
+  - openai/codex
+  keywords:
+  - openai
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

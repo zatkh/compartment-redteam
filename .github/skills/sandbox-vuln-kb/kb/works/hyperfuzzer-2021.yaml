@@ -1,0 +1,28 @@
+id: hyperfuzzer-2021
+type: work
+kind: tool
+role: finds-bugs
+title: HyperFuzzer
+year: 2021
+venue: CCS, Microsoft Research
+status: curated
+summary: Whole VM state as input; "nimble" symbolic execution from Intel PT traces; 11 Hyper-V bugs
+unique: Tool not released publicly; reaches logic bugs device fuzzers miss
+interface_text: Hyper-V virtual-CPU (VM-exit) emulation
+layer:
+- hypervisor
+interface:
+- vmcs-vmcb-state
+discovery_method:
+- coverage-fuzzing
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: No public code
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: 'no'

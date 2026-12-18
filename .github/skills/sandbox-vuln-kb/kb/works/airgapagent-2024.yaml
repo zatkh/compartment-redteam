@@ -1,0 +1,27 @@
+id: airgapagent-2024
+type: work
+kind: system
+role: defends
+title: AirGapAgent
+year: 2024
+venue: CCS, Google, [arXiv 2405.05175](https://arxiv.org/abs/2405.05175
+status: curated
+summary: Gives the agent only the user data the task needs (contextual integrity)
+unique: Context-hijack protection rose from 45% to 97% in one setting
+interface_text: The data minimiser is itself an LLM; protects confidentiality only
+layer:
+- agent-harness
+primitive:
+- ext-harness
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: No public code found ❓
+links:
+- https://arxiv.org/abs/2405.05175
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Isolating AI agents: academic architectures'
+updated: '2026-11-26'

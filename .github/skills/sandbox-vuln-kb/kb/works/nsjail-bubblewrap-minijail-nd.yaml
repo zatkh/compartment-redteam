@@ -1,0 +1,33 @@
+id: nsjail-bubblewrap-minijail-nd
+type: work
+kind: system
+role: isolates
+title: nsjail, bubblewrap, Minijail
+status: curated
+summary: Namespace + cgroup + seccomp launchers
+unique: Building blocks for most local agent sandboxes
+interface_text: Syscall table; mount and network namespaces
+layer:
+- os-process
+interface:
+- syscall
+- device-cgroup
+- procfs-mount
+primitive:
+- ext-gvisor
+code:
+  repos:
+  - google/nsjail
+  - containers/bubblewrap
+  license:
+  - Apache-2.0
+  project_status: []
+  text: google/nsjail · Apache-2.0; containers/bubblewrap · LGPL; Minijail ❓
+links:
+- https://github.com/google/nsjail
+- https://github.com/containers/bubblewrap
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): User-space kernels and syscall-surface reduction'
+updated: '2026-11-26'

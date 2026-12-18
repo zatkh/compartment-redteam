@@ -1,0 +1,35 @@
+id: modal-sandboxes
+type: product
+kind: industry-hosted
+name: Modal Sandboxes
+internal: false
+status: curated
+docs:
+- https://modal.com/docs/guide/sandbox-networking
+repo: https://github.com/modal-labs/modal-client
+license: Apache-2.0
+primitive:
+- ext-gvisor
+layer:
+- os-process
+attack_surface:
+- command-allowlist
+- egress-proxy
+- gpu-ioctl
+- procfs-mount
+- syscall
+isolation:
+  mechanism: gVisor or microVMs (vendor)
+  network_and_secrets: Open by default; block-all, CIDR or SNI-matched domain allow-list (beta); DNS stays
+    open; header-injected secrets (experimental)
+unique: Memory snapshots kept 7 days; GPUs
+identifiers:
+  github:
+  - modal-labs/modal-client
+  keywords:
+  - modal sandboxes
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

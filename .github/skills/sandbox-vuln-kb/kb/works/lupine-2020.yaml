@@ -1,0 +1,32 @@
+id: lupine-2020
+type: work
+kind: system
+role: isolates
+title: Lupine
+year: 2020
+venue: EuroSys, IBM + UIUC
+status: curated
+summary: Specialises Linux through kernel configuration and removes syscall overhead
+unique: Unikernel-like size and speed while keeping full Linux compatibility
+interface_text: KVM/Firecracker virtio; user/kernel boundary erased inside the guest
+layer:
+- vmm
+- hypervisor
+interface:
+- syscall
+- virtio-device
+code:
+  repos:
+  - hckuo2/Lupine-Linux
+  license:
+  - none-found
+  project_status:
+  - dormant
+  text: hckuo2/Lupine-Linux · no licence file ❓ · dormant
+links:
+- https://github.com/hckuo2/Lupine-Linux
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Unikernels and library OSes'
+updated: '2026-11-26'

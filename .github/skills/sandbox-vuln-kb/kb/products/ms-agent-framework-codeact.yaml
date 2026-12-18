@@ -1,0 +1,30 @@
+id: ms-agent-framework-codeact
+type: product
+kind: platform
+name: Agent Framework CodeAct
+owner: Microsoft
+internal: false
+status: curated
+primitive:
+- P4
+- P6
+layer:
+- vmm
+- language-runtime
+attack_surface:
+- host-function
+- interpreter-object
+- snapshot-restore
+isolation:
+  unit: '"a fresh, locally isolated Hyperlight micro-VM per call"; snapshot/restore per run'
+  mechanism: hyperlight-sandbox → hyperlight-wasm (Wasmtime inside Hyperlight)
+  hypervisor: KVM / WHP / MSHV
+evidence: 'Pub: devblogs and Learn'
+identifiers:
+  keywords:
+  - agent framework codeact
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Stack Map: What Each Platform Runs On'
+updated: '2026-11-26'

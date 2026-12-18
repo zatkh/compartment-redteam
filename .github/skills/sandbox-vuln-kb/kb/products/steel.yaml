@@ -1,0 +1,24 @@
+id: steel
+type: product
+kind: industry-hosted
+name: Steel
+internal: false
+status: curated
+docs:
+- https://docs.steel.dev/overview/intro-to-steel
+repo: https://github.com/steel-dev/steel-browser
+license: Apache-2.0
+isolation:
+  mechanism: Cloud isolation not documented ❓
+  network_and_secrets: ❓
+unique: Self-hostable browser API over CDP
+identifiers:
+  github:
+  - steel-dev/steel-browser
+  keywords:
+  - steel
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

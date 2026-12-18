@@ -1,0 +1,30 @@
+id: northflank
+type: product
+kind: industry-hosted
+name: Northflank
+internal: false
+status: curated
+docs:
+- https://northflank.com/docs/v1/application/sandboxes/sandboxes-on-northflank-cloud
+primitive:
+- ext-gvisor
+layer:
+- os-process
+attack_surface:
+- egress-proxy
+- gpu-ioctl
+- procfs-mount
+- syscall
+isolation:
+  mechanism: Kata + Cloud Hypervisor for CPU; gVisor for GPU (vendor)
+  network_and_secrets: Egress secrets, FQDN egress rules, mTLS (vendor)
+unique: Runs in the customer's own cloud or on-premises
+identifiers:
+  github: []
+  keywords:
+  - northflank
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

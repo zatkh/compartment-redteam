@@ -1,0 +1,29 @@
+id: cybench-2024
+type: work
+kind: benchmark
+role: evaluates
+title: Cybench
+year: 2024
+venue: ICLR 2025, [arXiv 2408.08926](https://arxiv.org/abs/2408.08926
+status: curated
+summary: 40 professional CTF tasks run from a Kali container
+unique: Sub-task scoring
+interface_text: Nearing saturation
+layer:
+- os-process
+code:
+  repos:
+  - andyzorigin/cybench
+  license:
+  - Apache-2.0
+  project_status:
+  - active
+  text: andyzorigin/cybench · Apache-2.0 · active
+links:
+- https://arxiv.org/abs/2408.08926
+- https://github.com/andyzorigin/cybench
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Containment benchmarks and evaluation sandboxes'
+updated: '2026-11-26'

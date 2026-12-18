@@ -1,0 +1,15 @@
+id: gemini-python-sandbox
+type: product
+kind: component
+name: Gemini Python sandbox
+status: stub
+internal: false
+layer:
+- agent-harness
+identifiers:
+  keywords:
+  - gemini python sandbox
+tags_source: auto
+sources:
+- stub from INC-2025-gemini-python-sandbox-internal-binary
+updated: '2026-11-26'

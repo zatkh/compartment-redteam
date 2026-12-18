@@ -1,0 +1,34 @@
+type: vuln
+status: curated
+date: Aug 2025
+product_text: Codex cloud
+title: azure.com in default dependency allow-list
+summary: 'Codex cloud: Egress allow-list too broad; crosses Injection → attacker command server.'
+products:
+- codex-cloud
+boundary:
+- sandbox->network
+layer:
+- protocol-edge
+- os-process
+interface:
+- command-allowlist
+- egress-proxy
+violated_assumption:
+- completeness
+- provenance
+root_cause:
+- overbroad-policy
+- allowlist-bypass
+root_cause_text: Egress allow-list too broad
+boundary_text: Injection → attacker command server
+references:
+- https://embracethered.com/blog/posts/2025/chatgpt-codex-remote-control-zombai/
+exploit:
+  status: poc-public
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Public vulnerabilities in AI sandboxes and their substrates (2024 – Nov 2026)'
+updated: '2026-11-26'
+id: INC-2025-codex-cloud-azure-com-in-default-dependency

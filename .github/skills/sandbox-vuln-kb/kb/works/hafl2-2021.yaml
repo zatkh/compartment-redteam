@@ -1,0 +1,33 @@
+id: hafl2-2021
+type: work
+kind: tool
+role: finds-bugs
+title: hAFL2
+year: 2021
+venue: Black Hat USA, SafeBreach
+status: curated
+summary: kAFL-based fuzzer for Hyper-V's root partition via nested virtualisation
+unique: Partial coverage, because vmswitch parses after completion
+interface_text: VMBus (RNDIS to Hyper-V vmswitch)
+layer:
+- hypervisor
+interface:
+- vmbus
+discovery_method:
+- coverage-fuzzing
+code:
+  repos:
+  - SafeBreach-Labs/hAFL2
+  license:
+  - BSD-3-Clause
+  project_status:
+  - dormant
+  text: SafeBreach-Labs/hAFL2 · BSD-3-Clause · dormant
+links:
+- https://github.com/SafeBreach-Labs/hAFL2
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: partial

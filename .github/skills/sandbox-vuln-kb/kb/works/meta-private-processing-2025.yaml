@@ -1,0 +1,34 @@
+id: meta-private-processing-2025
+type: work
+kind: system
+role: isolates
+title: Meta Private Processing
+year: 2025
+venue: 2025–
+status: curated
+summary: WhatsApp AI features; announced for AI glasses in 2026
+unique: SEV-SNP + H100 CC, RA-TLS, OHTTP through a third-party relay, anonymous credentials, third-party append-only
+  log (engineering blog)
+interface_text: Measurement-vs-log check on the client; stateful storage is new for glasses
+layer:
+- tee
+tee_form:
+- confidential-vm
+tee_impl:
+- generic
+interface:
+- attestation-quote
+primitive:
+- ext-tee
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: Verifier code promised; not verified ❓
+links:
+- https://engineering.fb.com/2025/04/29/security/whatsapp-private-processing-ai-tools/
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): GPU TEEs and confidential AI inference systems'
+updated: '2026-11-26'

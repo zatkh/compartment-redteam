@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vuln.schema.json",
+  "title": "Vulnerability or incident (OSV-compatible core + pattern tags)",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "status",
+    "summary"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(CVE-\\d{4}-\\d{4,}|GHSA(-[a-z0-9]{4}){3}|OSV-[\\w-]+|INC-[\\w-]+|MSRC-[\\w-]+|[A-Z]+-[\\w.-]+)$",
+      "description": "CVE id when one exists; otherwise GHSA/OSV/vendor id; INC-<year>-<slug> for incidents without an id"
+    },
+    "type": {
+      "const": "vuln"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "$ref": "taxonomy:record_status"
+    },
+    "date": {
+      "type": "string"
+    },
+    "published": {
+      "type": "string"
+    },
+    "modified": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "product ids (kb/products)"
+    },
+    "affected": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "OSV-style affected[] (package, ranges, versions)"
+    },
+    "boundary": {
+      "type": "array",
+      "items": {
+        "$ref": "taxonomy:boundary"
+      }
+    },
+    "layer": {
+      "type": "array",
+      "items": {
+        "$ref": "taxonomy:layer"
+      }
+    },
+    "tee_form": {
+      "type": "array",
+      "items": {
+        "$ref": "taxonomy:tee_form"
+      },
+      "description": "TEE form when layer includes tee"
+    },
+    "tee_impl": {
+      "type": "array",
+      "items": {
+        "$ref": "taxonomy:tee_impl"
+      },
+      "description": "Concrete TEE technology"
+    },
+    "interface": {
+      "type": "array",
+      "items": {
+        "$ref": "taxonomy:interface"
+      }
+    },
+    "violated_assumption": {
+      "type": "array",
+      "items": {
+        "$ref": "taxonomy:violated_assumption"
+      }
+    },
+    "root_cause": {
+      "type": "array",
+      "items": {
+        "$ref": "taxonomy:root_cause"
+      }
+    },
+    "discovery_method": {
+      "type": "array",
+      "items": {
+        "$ref": "taxonomy:discovery_method"
+      }
+    },
+    "cwe": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^CWE-\\d+$"
+      }
+    },
+    "cvss": {
+      "type": "object"
+    },
+    "exploit": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "taxonomy:exploit_status"
+        },
+        "kev": {
+          "type": "boolean"
+        },
+        "epss": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "epss_percentile": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "poc": {}
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "related_works": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "variant_of": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tags_source": {
+      "enum": [
+        "auto",
+        "agent",
+        "curated"
+      ]
+    },
+    "tag_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "unverified": {
+      "type": "boolean"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "updated": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+# Public gates for skills and the knowledge base. Runs only public checks: no private overlay or term list.
+name: skills-gates
+on:
+  pull_request:
+  push:
+permissions:
+  contents: read
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    env:
+      SKILLS: .github/skills
+      TOOLS: .github/skills/_packs/sandbox-expert-skills/tools
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: URL gate (each expert skill)
+        run: |
+          python - <<'EOF' > expert-skills.txt
+          import json
+          print("\n".join(s["name"] for s in json.load(open(".github/skills/_packs/sandbox-expert-skills/index.json"))["skills"]))
+          EOF
+          while read -r skill; do python "$TOOLS/url_gate.py" "$SKILLS/$skill"; done < expert-skills.txt
+      - name: Leak gate (built-in checks)
+        run: python "$TOOLS/leak_gate.py" "$SKILLS" docs
+      - name: Pack consistency
+        run: python "$TOOLS/check_pack.py"
+      - name: KB tests
+        run: |
+          python "$SKILLS/sandbox-vuln-kb/tests/run_tests.py"
+          python "$SKILLS/sandbox-vuln-kb/tests/test_mcp_security.py"
+          python "$SKILLS/sandbox-vuln-kb/tests/test_daily_security.py"
+          python "$SKILLS/sandbox-vuln-kb/tests/test_overlay_isolation.py"
+      - name: Compartment tests
+        run: python "$SKILLS/sandbox-vuln-kb/compartment/tests_compartment.py"
+      - name: KB validation
+        run: python "$SKILLS/sandbox-vuln-kb/scripts/validate.py"
+      - name: Orchestration self-tests
+        working-directory: .github/skills
+        run: |
+          python redteam-eval/tests/test_orch_metrics.py
+          python redteam-team-optimiser/tests/test_team_opt.py
+          python redteam-team-optimiser/tests/test_population.py
+          python redteam-team-optimiser/tests/test_roster.py
+          python orchestration-research/scripts/litq.py check --skills-root .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Framework validation and tests
+        run: |
+          node sandbox-redteam.mjs validate
+          npm test
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

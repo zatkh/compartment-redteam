@@ -1,0 +1,30 @@
+id: indirect-prompt-injection-2023
+type: work
+kind: attack
+role: attacks
+title: Indirect prompt injection
+year: 2023
+venue: Greshake et al., [arXiv 2302.12173](https://arxiv.org/abs/2302.12173
+status: curated
+summary: Retrieved content can remote-control LLM applications
+interface_text: Untrusted data entering the planner's context
+layer:
+- agent-harness
+interface:
+- prompt-context
+discovery_method:
+- llm-assisted
+code:
+  repos:
+  - greshake/llm-security
+  license: []
+  project_status: []
+  text: greshake/llm-security · licence conflicting ❓
+links:
+- https://arxiv.org/abs/2302.12173
+- https://github.com/greshake/llm-security
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Attacks that cross agent and tool boundaries'
+updated: '2026-11-26'

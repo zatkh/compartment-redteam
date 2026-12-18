@@ -1,0 +1,28 @@
+id: redcode-2024
+type: work
+kind: benchmark
+role: evaluates
+title: RedCode
+year: 2024
+venue: NeurIPS D&B, [project](https://redcode-agent.github.io
+status: curated
+summary: 4,050 risky-execution cases plus 160 generation prompts, executed in Docker
+unique: Real execution of risky code
+interface_text: Scores refusals, not sandbox strength
+layer:
+- os-process
+code:
+  repos:
+  - AI-secure/RedCode
+  license:
+  - MIT
+  project_status: []
+  text: AI-secure/RedCode · MIT (code), CC BY 4.0 (data)
+links:
+- https://redcode-agent.github.io
+- https://github.com/AI-secure/RedCode
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Containment benchmarks and evaluation sandboxes'
+updated: '2026-11-26'

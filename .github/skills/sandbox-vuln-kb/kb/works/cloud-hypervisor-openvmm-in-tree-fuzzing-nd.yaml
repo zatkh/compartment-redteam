@@ -1,0 +1,34 @@
+id: cloud-hypervisor-openvmm-in-tree-fuzzing-nd
+type: work
+kind: tool
+role: finds-bugs
+title: Cloud Hypervisor / OpenVMM in-tree fuzzing
+status: curated
+summary: libFuzzer + arbitrary structured inputs; OpenVMM adds a plug-and-play FuzzChipset harness
+unique: OpenVMM ships an agent fuzzing SKILL.md
+interface_text: virtio queues, PIO, disk formats, HTTP API, MSHV emulator; OpenHCL devices and guest-memory
+  APIs
+layer:
+- vmm
+interface:
+- virtio-device
+- mmio-pio-dma
+discovery_method:
+- coverage-fuzzing
+code:
+  repos:
+  - cloud-hypervisor/cloud-hypervisor
+  - microsoft/openvmm
+  license: []
+  project_status: []
+  text: fuzz/ in cloud-hypervisor (18 targets); OpenVMM fuzzing guide
+links:
+- https://github.com/cloud-hypervisor/cloud-hypervisor
+- https://github.com/microsoft/openvmm/blob/main/Guide/src/dev_guide/tests/fuzzing/writing.md
+- https://github.com/microsoft/openvmm/blob/main/.github/skills/fuzzing/SKILL.md
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: 'yes'

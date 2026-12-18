@@ -1,0 +1,7 @@
+{"dataType": "CVE_RECORD", "dataVersion": "5.1",
+ "cveMetadata": {"cveId": "CVE-2099-0003", "state": "PUBLISHED", "datePublished": "2099-03-01T00:00:00Z", "dateUpdated": "2099-03-02T00:00:00Z"},
+ "containers": {"cna": {"title": "TEST FIXTURE: Hyperlight host function trusts guest-supplied length",
+   "descriptions": [{"lang": "en", "value": "A guest can pass an out-of-bounds length to a host function, causing a read past a shared buffer."}],
+   "affected": [{"vendor": "hyperlight-dev", "product": "hyperlight", "versions": [{"version": "0", "lessThan": "9.9.9", "status": "affected"}]}],
+   "problemTypes": [{"descriptions": [{"cweId": "CWE-125", "lang": "en", "description": "Out-of-bounds Read"}]}],
+   "references": [{"url": "https://example.invalid/cve5"}]}}}

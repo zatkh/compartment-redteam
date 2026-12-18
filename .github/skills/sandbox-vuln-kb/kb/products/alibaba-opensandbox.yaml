@@ -1,0 +1,36 @@
+id: alibaba-opensandbox
+type: product
+kind: industry-hosted
+name: Alibaba OpenSandbox
+internal: false
+status: curated
+docs:
+- https://open-sandbox.ai/guides/secure-container
+repo: https://github.com/opensandbox-group/OpenSandbox
+license: Apache-2.0
+primitive:
+- ext-gvisor
+- ext-runc
+layer:
+- os-process
+attack_surface:
+- container-hooks
+- egress-proxy
+- gpu-ioctl
+- privileged-local-service
+- procfs-mount
+- syscall
+isolation:
+  mechanism: runc by default; gVisor or Kata optional
+  network_and_secrets: Ingress gateway plus per-sandbox egress rules
+unique: Docker and Kubernetes back ends
+identifiers:
+  github:
+  - opensandbox-group/OpenSandbox
+  keywords:
+  - alibaba opensandbox
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

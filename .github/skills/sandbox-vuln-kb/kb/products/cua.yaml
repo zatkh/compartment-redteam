@@ -1,0 +1,33 @@
+id: cua
+type: product
+kind: industry-hosted
+name: Cua
+internal: false
+status: curated
+docs:
+- https://github.com/trycua/cua
+repo: https://github.com/trycua/cua
+license: MIT
+primitive:
+- ext-gvisor
+layer:
+- os-process
+attack_surface:
+- credential-broker
+- gpu-ioctl
+- procfs-mount
+- syscall
+isolation:
+  mechanism: macOS VMs on Apple Virtualization.framework (Lume); cua sb uses gVisor
+  network_and_secrets: Key vault releases credentials per approval
+unique: macOS, Linux and Windows desktops for computer-use agents, plus RL benchmarks
+identifiers:
+  github:
+  - trycua/cua
+  keywords:
+  - cua
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

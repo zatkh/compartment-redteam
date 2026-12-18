@@ -1,0 +1,28 @@
+type: vuln
+status: curated
+date: Nov 2024
+product_text: ChatGPT code interpreter
+title: 0DIN container exploration
+summary: 'ChatGPT code interpreter: By-design exposure (no escape); crosses User → container internals.'
+products:
+- chatgpt-code-interpreter
+boundary:
+- sandbox->network
+layer:
+- os-process
+violated_assumption:
+- completeness
+root_cause:
+- overbroad-policy
+root_cause_text: By-design exposure (no escape)
+boundary_text: User → container internals
+references:
+- https://0din.ai/blog/prompt-injecting-your-way-to-shell-openai-s-containerized-chatgpt-environment
+exploit:
+  status: poc-public
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): Public vulnerabilities in AI sandboxes and their substrates (2024 – Nov 2026)'
+updated: '2026-11-26'
+id: INC-2024-chatgpt-code-interpreter-0din-container

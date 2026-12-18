@@ -1,0 +1,33 @@
+id: ms-github-copilot-cli-local-sandbox
+type: product
+kind: platform
+name: GitHub Copilot CLI local sandbox
+owner: Microsoft
+internal: false
+status: curated
+primitive:
+- P5
+layer:
+- os-process
+attack_surface:
+- command-allowlist
+- config-file
+- egress-proxy
+- procfs-mount
+- syscall
+- writable-root
+isolation:
+  unit: Process containment of agent commands
+  mechanism: 'MXC: Windows ProcessContainer (BaseContainer/AppContainer + WFP egress); Linux bwrap ≥ 0.5.0
+    + slirp4netns; macOS Seatbelt'
+  hypervisor: None (same kernel)
+evidence: 'Pub: GitHub docs'
+identifiers:
+  keywords:
+  - github copilot cli local sandbox
+  - copilot cli
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Stack Map: What Each Platform Runs On'
+updated: '2026-11-26'

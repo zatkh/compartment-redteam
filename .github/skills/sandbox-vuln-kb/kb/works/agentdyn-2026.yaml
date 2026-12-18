@@ -1,0 +1,28 @@
+id: agentdyn-2026
+type: work
+kind: benchmark
+role: evaluates
+title: AgentDyn
+year: 2026
+venue: 2026 ❓
+status: curated
+summary: AgentDojo fork with shopping, GitHub and daily-life suites
+unique: Tests whether defences survive dynamic environments
+interface_text: Details unverified
+layer:
+- agent-harness
+interface:
+- prompt-context
+code:
+  repos:
+  - SaFo-Lab/AgentDyn
+  license: []
+  project_status: []
+  text: SaFo-Lab/AgentDyn · licence ❓
+links:
+- https://github.com/SaFo-Lab/AgentDyn
+tags_source: curated
+unverified: true
+sources:
+- 'seed review (Nov 2026): Containment benchmarks and evaluation sandboxes'
+updated: '2026-11-26'

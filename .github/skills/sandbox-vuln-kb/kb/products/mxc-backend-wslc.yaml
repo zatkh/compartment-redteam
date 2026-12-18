@@ -1,0 +1,31 @@
+id: mxc-backend-wslc
+type: product
+kind: backend
+name: MXC backend wslc
+owner: Microsoft
+internal: false
+status: curated
+parent: microsoft-mxc
+primitive:
+- P5
+attack_surface:
+- syscall
+- config-file
+- writable-root
+- command-allowlist
+- egress-proxy
+- procfs-mount
+isolation:
+  platform: Windows
+  mechanism: 'WSLC SDK (wslcsdk.dll): Linux containers in the WSL2 utility VM'
+  boundary_class: VM (shared WSL2 VM)
+identifiers:
+  keywords:
+  - mxc wslc
+tags_source: auto
+layer:
+- os-process
+unverified: false
+sources:
+- 'seed review (Nov 2026): Windows on-device: MXC and its consumers'
+updated: '2026-11-26'

@@ -1,0 +1,20 @@
+type: product
+status: curated
+internal: false
+tags_source: curated
+sources:
+- seed review (Nov 2026): curated identifiers
+updated: '2026-11-26'
+id: isolated-vm
+name: isolated-vm
+kind: component
+layer:
+- language-runtime
+identifiers:
+  osv:
+  - ecosystem: npm
+    name: isolated-vm
+  github:
+  - laverdet/isolated-vm
+  keywords:
+  - isolated-vm

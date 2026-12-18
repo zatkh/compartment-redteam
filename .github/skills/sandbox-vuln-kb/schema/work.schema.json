@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "work.schema.json",
+  "title": "Paper, system, tool, benchmark, attack write-up or guidance",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "kind",
+    "title",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "type": {
+      "const": "work"
+    },
+    "kind": {
+      "$ref": "taxonomy:work_kind"
+    },
+    "role": {
+      "$ref": "taxonomy:work_role"
+    },
+    "title": {
+      "type": "string"
+    },
+    "year": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "venue": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "doi": {
+      "type": "string"
+    },
+    "arxiv": {
+      "type": "string"
+    },
+    "s2_id": {
+      "type": "string"
+    },
+    "openalex": {
+      "type": "string"
+    },
+    "internal": {
+      "type": "boolean"
+    },
+    "status": {
+      "$ref": "taxonomy:record_status"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "unique": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "interface_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "layer": {
+      "type": "array",
+      "items": {
+        "$ref": "taxonomy:layer"
+      }
+    },
+    "tee_form": {
+      "type": "array",
+      "items": {
+        "$ref": "taxonomy:tee_form"
+      },
+      "description": "TEE form when layer includes tee"
+    },
+    "tee_impl": {
+      "type": "array",
+      "items": {
+        "$ref": "taxonomy:tee_impl"
+      },
+      "description": "Concrete TEE technology"
+    },
+    "interface": {
+      "type": "array",
+      "items": {
+        "$ref": "taxonomy:interface"
+      }
+    },
+    "primitive": {
+      "type": "array",
+      "items": {
+        "$ref": "taxonomy:primitive"
+      }
+    },
+    "discovery_method": {
+      "type": "array",
+      "items": {
+        "$ref": "taxonomy:discovery_method"
+      }
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "code": {
+      "type": "object",
+      "properties": {
+        "repos": {
+          "type": "array"
+        },
+        "license": {
+          "type": "array"
+        },
+        "project_status": {
+          "type": "array"
+        }
+      }
+    },
+    "agent_pluggable": {
+      "enum": [
+        "yes",
+        "partial",
+        "no"
+      ]
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "related_cves": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tags_source": {
+      "enum": [
+        "auto",
+        "agent",
+        "curated"
+      ]
+    },
+    "unverified": {
+      "type": "boolean"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "updated": {
+      "type": "string"
+    }
+  }
+}

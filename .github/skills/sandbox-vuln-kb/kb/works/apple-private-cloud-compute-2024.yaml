@@ -1,0 +1,33 @@
+id: apple-private-cloud-compute-2024
+type: work
+kind: system
+role: isolates
+title: Apple Private Cloud Compute
+year: 2024
+venue: 2024–
+status: curated
+summary: Apple Intelligence inference on Apple-silicon nodes, also on Google Cloud as of 2026
+unique: Stateless compute, no privileged runtime access, non-targetability, a public transparency log and a virtual
+  research environment (guide)
+interface_text: The client releases data only if attested measurements appear in the log
+layer:
+- tee
+interface:
+- attestation-quote
+primitive:
+- ext-tee
+code:
+  repos:
+  - apple/security-pcc
+  license: []
+  project_status:
+  - active
+  text: apple/security-pcc · Apple limited-use licence (not open source) · active
+links:
+- https://github.com/apple/security-pcc
+- https://security.apple.com/documentation/private-cloud-compute
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): GPU TEEs and confidential AI inference systems'
+updated: '2026-11-26'

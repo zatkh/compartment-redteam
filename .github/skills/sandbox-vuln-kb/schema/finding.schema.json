@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "finding.schema.json",
+  "title": "Red-team finding or hunt hypothesis (INTERNAL ONLY - keep in a restricted repo)",
+  "type": "object",
+  "required": ["id", "type", "state", "target", "hypothesis"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^(HUNT|FIND)-\\d{8}-[a-z0-9-]+$"},
+    "type": {"const": "finding"},
+    "state": {"enum": ["hypothesis", "investigating", "confirmed", "reported", "fixed", "rejected"]},
+    "target": {"type": "string", "description": "product id"},
+    "hypothesis": {"type": "string"},
+    "inspired_by": {"type": "array", "items": {"type": "string"}, "description": "vuln/work ids"},
+    "layer": {"type": "array"}, "interface": {"type": "array"}, "violated_assumption": {"type": "array"},
+    "method": {"type": "string"}, "tools": {"type": "array"},
+    "evidence": {"type": "string"},
+    "disclosure_ref": {"type": "string", "description": "vendor case / advisory reference once reported"},
+    "embargoed": {"type": "boolean", "default": true},
+    "created": {"type": "string"}, "updated": {"type": "string"}
+  }
+}

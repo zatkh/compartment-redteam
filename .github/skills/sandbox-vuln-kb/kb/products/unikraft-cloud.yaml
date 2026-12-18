@@ -1,0 +1,28 @@
+id: unikraft-cloud
+type: product
+kind: industry-hosted
+name: Unikraft Cloud
+internal: false
+status: curated
+docs:
+- https://unikraft.com/docs/use-cases/sandboxes
+repo: https://github.com/unikraft/unikraft
+layer:
+- language-runtime
+- vmm
+attack_surface:
+- egress-proxy
+isolation:
+  mechanism: Hardware-isolated microVM (vendor); ⚠ unikernel vs Linux guest unclear
+  network_and_secrets: A separate "shield" microVM filters egress and injects secrets
+unique: Checkpoint and branch in under 10 ms (vendor)
+identifiers:
+  github:
+  - unikraft/unikraft
+  keywords:
+  - unikraft cloud
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

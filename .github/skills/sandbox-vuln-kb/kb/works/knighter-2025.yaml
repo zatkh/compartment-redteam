@@ -1,0 +1,33 @@
+id: knighter-2025
+type: work
+kind: tool
+role: finds-bugs
+title: KNighter
+year: 2025
+venue: SOSP, UIUC
+status: curated
+summary: LLM synthesises static-analysis checkers
+unique: Could mint checkers such as "guest-controlled length used unchecked"
+interface_text: Linux kernel (static analysis)
+layer:
+- os-process
+interface:
+- syscall
+discovery_method:
+- static-analysis
+- llm-assisted
+code:
+  repos:
+  - ise-uiuc/KNighter
+  license:
+  - Apache-2.0
+  project_status: []
+  text: ise-uiuc/KNighter · Apache-2.0
+links:
+- https://github.com/ise-uiuc/KNighter
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: 'yes'

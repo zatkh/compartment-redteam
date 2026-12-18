@@ -1,0 +1,26 @@
+id: blaxel
+type: product
+kind: industry-hosted
+name: Blaxel
+internal: false
+status: curated
+docs:
+- https://docs.blaxel.ai/Sandboxes/Overview
+layer:
+- protocol-edge
+- vmm
+attack_surface:
+- egress-proxy
+isolation:
+  mechanism: microVM per sandbox (vendor)
+  network_and_secrets: Egress proxy injects secrets; firewall by domain, method and path
+unique: Auto memory snapshot when idle; resume in under 25 ms (vendor)
+identifiers:
+  github: []
+  keywords:
+  - blaxel
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

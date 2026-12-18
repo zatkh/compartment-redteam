@@ -1,0 +1,28 @@
+type: product
+status: curated
+internal: false
+tags_source: curated
+sources:
+- seed review (Nov 2026): curated identifiers
+updated: '2026-11-26'
+id: nvidia-container-toolkit
+name: NVIDIA Container Toolkit
+kind: component
+primitive:
+- ext-runc
+repo: https://github.com/NVIDIA/nvidia-container-toolkit
+identifiers:
+  osv:
+  - ecosystem: Go
+    name: github.com/NVIDIA/nvidia-container-toolkit
+  github:
+  - NVIDIA/nvidia-container-toolkit
+  keywords:
+  - nvidia container toolkit
+layer:
+- os-process
+attack_surface:
+- container-hooks
+- privileged-local-service
+- procfs-mount
+- syscall

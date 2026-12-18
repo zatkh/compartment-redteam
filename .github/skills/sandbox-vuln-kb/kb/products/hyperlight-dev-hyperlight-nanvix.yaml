@@ -1,0 +1,29 @@
+id: hyperlight-dev-hyperlight-nanvix
+type: product
+kind: substrate
+name: hyperlight-dev/hyperlight-nanvix
+owner: hyperlight-dev
+internal: false
+status: curated
+repo: https://github.com/hyperlight-dev/hyperlight-nanvix
+license: Not verified
+project_status: Archived 21 May 2026
+primitive:
+- P4
+layer:
+- vmm
+attack_surface:
+- host-function
+- snapshot-restore
+isolation:
+  mechanism: Nanvix microkernel as Hyperlight guest
+role: Superseded
+identifiers:
+  github:
+  - hyperlight-dev/hyperlight-nanvix
+  keywords:
+  - hyperlight-nanvix
+tags_source: auto
+sources:
+- 'seed review (Nov 2026): GitHub Repository Catalogue'
+updated: '2026-11-26'

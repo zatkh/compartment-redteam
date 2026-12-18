@@ -1,0 +1,35 @@
+id: syzkaller-healer-kernelgpt-nd
+type: work
+kind: tool
+role: finds-bugs
+title: syzkaller, Healer, KernelGPT
+status: curated
+summary: 'Healer learns call relations; KernelGPT (ASPLOS 2025) has an LLM write and repair syzlang specs:
+  24 bugs, 11 CVEs'
+unique: KernelGPT is a ready spec-writer loop
+interface_text: Syscalls and ioctls (Linux, gVisor)
+layer:
+- os-process
+interface:
+- syscall
+discovery_method:
+- syzkaller
+- llm-assisted
+code:
+  repos:
+  - SunHao-0/healer
+  - ise-uiuc/KernelGPT
+  license:
+  - Apache-2.0
+  project_status:
+  - archived
+  text: google/syzkaller; SunHao-0/healer · Apache-2.0 · archived; ise-uiuc/KernelGPT · Apache-2.0
+links:
+- https://github.com/SunHao-0/healer
+- https://github.com/ise-uiuc/KernelGPT
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: 'yes'

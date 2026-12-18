@@ -1,0 +1,33 @@
+id: dstack-2024
+type: work
+kind: system
+role: isolates
+title: dstack
+year: 2024
+venue: Phala
+status: curated
+summary: Docker Compose apps in TDX CVMs with NVIDIA CC
+unique: Key management in a TEE governed by on-chain policy; reproducible OS
+interface_text: Host VMM parses compose files; permissionless nodes
+layer:
+- tee
+- os-process
+tee_form:
+- confidential-vm
+tee_impl:
+- intel-tdx
+primitive:
+- ext-tee
+code:
+  repos:
+  - Dstack-TEE/dstack
+  license: []
+  project_status: []
+  text: Dstack-TEE/dstack · licence ❓
+links:
+- https://github.com/Dstack-TEE/dstack
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): GPU TEEs and confidential AI inference systems'
+updated: '2026-11-26'

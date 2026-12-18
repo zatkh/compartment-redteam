@@ -1,0 +1,865 @@
+{"id": "archetype:C", "type": "archetype", "name": "Contain"}
+{"id": "archetype:S", "type": "archetype", "name": "Shield"}
+{"id": "archetype:I", "type": "archetype", "name": "Intra"}
+{"id": "category:process", "type": "category", "name": "OS process and container sandboxes"}
+{"id": "category:vm", "type": "category", "name": "Virtual machines, microVMs and unikernel guests"}
+{"id": "category:tee", "type": "category", "name": "Trusted execution environments (all forms)"}
+{"id": "category:language", "type": "category", "name": "Language and runtime sandboxes"}
+{"id": "category:intra", "type": "category", "name": "In-address-space compartments"}
+{"id": "tee_form:enclave", "type": "tee_form", "name": "enclave", "desc": "a protected region inside an untrusted host process or address space (process granularity)"}
+{"id": "tee_form:secure-world", "type": "tee_form", "name": "secure-world", "desc": "a separate execution world or partition that hosts a TEE OS and trusted apps"}
+{"id": "tee_form:confidential-vm", "type": "tee_form", "name": "confidential-vm", "desc": "a whole VM or realm protected from the hypervisor/host"}
+{"id": "tee_form:coprocessor", "type": "tee_form", "name": "coprocessor", "desc": "a separate security processor reached through a mailbox"}
+{"id": "tee_form:accelerator", "type": "tee_form", "name": "accelerator", "desc": "a device (GPU, NIC, FPGA) whose execution and memory are part of a TEE"}
+{"id": "tee_impl:intel-sgx", "type": "tee_impl", "name": "intel-sgx", "root": "cpu", "reach": "host-process", "attestation": "remote"}
+{"id": "tee_impl:riscv-keystone", "type": "tee_impl", "name": "riscv-keystone", "root": "firmware-monitor", "reach": "host-process", "attestation": "remote"}
+{"id": "tee_impl:windows-vbs-enclave", "type": "tee_impl", "name": "windows-vbs-enclave", "root": "hypervisor", "reach": "host-process", "attestation": "remote"}
+{"id": "tee_impl:arm-trustzone-a", "type": "tee_impl", "name": "arm-trustzone-a", "root": "firmware-monitor", "reach": "normal-world", "attestation": "none-architectural"}
+{"id": "tee_impl:windows-vtl1-trustlets", "type": "tee_impl", "name": "windows-vtl1-trustlets", "root": "hypervisor", "reach": "normal-world", "attestation": "remote"}
+{"id": "tee_impl:intel-tdx", "type": "tee_impl", "name": "intel-tdx", "root": "cpu-module", "reach": "shared-only", "attestation": "remote"}
+{"id": "tee_impl:amd-sev-snp", "type": "tee_impl", "name": "amd-sev-snp", "root": "security-processor", "reach": "shared-only", "attestation": "remote"}
+{"id": "tee_impl:arm-cca", "type": "tee_impl", "name": "arm-cca", "root": "firmware-monitor", "reach": "shared-only", "attestation": "remote"}
+{"id": "tee_impl:ibm-secure-execution", "type": "tee_impl", "name": "ibm-secure-execution", "root": "firmware-monitor", "reach": "shared-only", "attestation": "remote"}
+{"id": "tee_impl:android-pkvm", "type": "tee_impl", "name": "android-pkvm", "root": "hypervisor", "reach": "shared-only", "attestation": "remote"}
+{"id": "tee_impl:aws-nitro-enclaves", "type": "tee_impl", "name": "aws-nitro-enclaves", "root": "hypervisor", "reach": "shared-only", "attestation": "remote"}
+{"id": "tee_impl:apple-sep", "type": "tee_impl", "name": "apple-sep", "root": "security-processor", "reach": "mailbox-only", "attestation": "none-architectural"}
+{"id": "tee_impl:nvidia-gpu-cc", "type": "tee_impl", "name": "nvidia-gpu-cc", "root": "security-processor", "reach": "shared-only", "attestation": "remote"}
+{"id": "family:vm-xen-hypervisor", "type": "family", "name": "vm-xen-hypervisor"}
+{"id": "family:vm-xen-device-model", "type": "family", "name": "vm-xen-device-model"}
+{"id": "family:vm-xen-pv-backend", "type": "family", "name": "vm-xen-pv-backend"}
+{"id": "family:vm-xen-toolstack", "type": "family", "name": "vm-xen-toolstack"}
+{"id": "family:vm-hypervisor", "type": "family", "name": "vm-hypervisor"}
+{"id": "family:vm-microvm-vmm", "type": "family", "name": "vm-microvm-vmm"}
+{"id": "family:vm-container", "type": "family", "name": "vm-container"}
+{"id": "family:process-container-runtime", "type": "family", "name": "process-container-runtime"}
+{"id": "family:process-namespace-sandbox", "type": "family", "name": "process-namespace-sandbox"}
+{"id": "family:process-browser-renderer", "type": "family", "name": "process-browser-renderer"}
+{"id": "family:process-orchestrator", "type": "family", "name": "process-orchestrator"}
+{"id": "family:process-ai-agent-sandbox", "type": "family", "name": "process-ai-agent-sandbox"}
+{"id": "family:language-wasm-runtime", "type": "family", "name": "language-wasm-runtime"}
+{"id": "family:language-sandbox", "type": "family", "name": "language-sandbox"}
+{"id": "family:tee-enclave", "type": "family", "name": "tee-enclave"}
+{"id": "family:tee-enclave-sdk", "type": "family", "name": "tee-enclave-sdk"}
+{"id": "family:tee-vbs-enclave", "type": "family", "name": "tee-vbs-enclave"}
+{"id": "family:tee-secure-world", "type": "family", "name": "tee-secure-world"}
+{"id": "family:tee-cvm", "type": "family", "name": "tee-cvm"}
+{"id": "family:tee-cvm-paravisor", "type": "family", "name": "tee-cvm-paravisor"}
+{"id": "family:tee-attestation", "type": "family", "name": "tee-attestation"}
+{"id": "family:intra-isolation", "type": "family", "name": "intra-isolation"}
+{"id": "violation:V1", "type": "violation"}
+{"id": "violation:V2", "type": "violation"}
+{"id": "violation:V3", "type": "violation"}
+{"id": "violation:V4", "type": "violation"}
+{"id": "violation:V5", "type": "violation"}
+{"id": "channel:G", "type": "channel"}
+{"id": "channel:O", "type": "channel"}
+{"id": "channel:E", "type": "channel"}
+{"id": "channel:S", "type": "channel"}
+{"id": "channel:L", "type": "channel"}
+{"id": "channel:M", "type": "channel"}
+{"id": "channel:-", "type": "channel"}
+{"id": "class:G1", "type": "class", "name": "Shape and bounds (pointer range, length, integer overflow, ABI register/flag state)"}
+{"id": "class:G2", "type": "class", "name": "Reference provenance (pointer into receiver memory; handle, fd or path not owned by sender)"}
+{"id": "class:G3", "type": "class", "name": "Order and state machine (inter-message dependencies, re-entrancy, out-of-order calls)"}
+{"id": "class:G4", "type": "class", "name": "Reply and return semantics (Iago)"}
+{"id": "class:G5", "type": "class", "name": "Caller identity and gate authorisation"}
+{"id": "class:O1", "type": "class", "name": "Double fetch / time-of-check-to-time-of-use"}
+{"id": "class:O2", "type": "class", "name": "Ownership and layout control of shared objects (remap, resize, re-permission)"}
+{"id": "class:O3", "type": "class", "name": "Residue and padding leakage"}
+{"id": "class:O4", "type": "class", "name": "Uncontrolled channel (object outside every compartment)"}
+{"id": "class:E1", "type": "class", "name": "Scheduling and concurrency control"}
+{"id": "class:E2", "type": "class", "name": "Event injection (interrupts, exceptions, signals)"}
+{"id": "class:E3", "type": "class", "name": "Translation and paging control"}
+{"id": "class:E4", "type": "class", "name": "Environment-supplied values (CPUID, MSRs, ACPI tables, time, entropy, service results)"}
+{"id": "class:A1", "type": "class", "name": "Confused deputy"}
+{"id": "class:A2", "type": "class", "name": "Over-privileged compartment (amplifier)"}
+{"id": "class:A3", "type": "class", "name": "Delegation, inheritance and revocation errors"}
+{"id": "class:A4", "type": "class", "name": "Lateral, cross-client movement through a shared service"}
+{"id": "class:P1", "type": "class", "name": "Incomplete mediation, monitor bypass"}
+{"id": "class:P2", "type": "class", "name": "Policy-state tampering"}
+{"id": "class:P3", "type": "class", "name": "Composition mismatch (each side assumes the other validates)"}
+{"id": "class:P4", "type": "class", "name": "Mechanism misconfiguration"}
+{"id": "class:P5", "type": "class", "name": "Enforcement-TCB compromise"}
+{"id": "class:I1", "type": "class", "name": "Reachable bug inside the compartment's own code (chain entry)"}
+{"id": "class:I2", "type": "class", "name": "Missing in-compartment hardening (amplifier)"}
+{"id": "class:I3", "type": "class", "name": "Single-address-space collapse (app = kernel, library = app)"}
+{"id": "class:L1", "type": "class", "name": "Measurement or attestation gap (measured ≠ running; evidence, appraisal and authorisation conflated)"}
+{"id": "class:L2", "type": "class", "name": "Snapshot, clone and fork uniqueness"}
+{"id": "class:L3", "type": "class", "name": "Sealing, rollback and persistence"}
+{"id": "class:L4", "type": "class", "name": "Teardown residue and stale authority"}
+{"id": "class:S1", "type": "class", "name": "Microarchitectural leakage"}
+{"id": "class:S2", "type": "class", "name": "Metadata and covert channels created by enforcement (error codes, EOF, drop timing)"}
+{"id": "class:S3", "type": "class", "name": "Resource exhaustion"}
+{"id": "class:S4", "type": "class", "name": "Substrate fault injection (voltage or clock glitching, DRAM disturbance, tampering with memory contents on the bus)"}
+{"id": "record:XSA-551", "type": "record", "name": "x86/pv: NULL cpu_policy pointer dereference during emulation", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-551.html"}
+{"id": "record:XSA-550", "type": "record", "name": "x86: Compat XENMEM_increase_reservation can hit BUG ()", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-550.html"}
+{"id": "record:XSA-549", "type": "record", "name": "x86: HVM guest emulated MMIO access may crash Xen", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-549.html"}
+{"id": "record:XSA-548", "type": "record", "name": "x86: shared info page reference underflow on soft reset", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-548.html"}
+{"id": "record:XSA-547", "type": "record", "name": "Linux: guest can trigger DoS via xen-netback", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-547.html"}
+{"id": "record:XSA-546", "type": "record", "name": "Linux: possible memory corruption via multicast filter addresses", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-546.html"}
+{"id": "record:XSA-545", "type": "record", "name": "Linux: pciback allows reads of unassigned PCI config space", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-545.html"}
+{"id": "record:XSA-544", "type": "record", "name": "Linux: frontends and backends can trigger UAF in each other", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-544.html"}
+{"id": "record:XSA-543", "type": "record", "name": "x86: insufficient grant unmapping checks for HVM domains", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-543.html"}
+{"id": "record:XSA-542", "type": "record", "name": "x86: VCVTPS2PH used by a guest to crash Xen", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-542.html"}
+{"id": "record:XSA-535", "type": "record", "name": "x86: Incorrect ordering of page-freeing and p2m flush", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-535.html"}
+{"id": "record:XSA-532", "type": "record", "name": "Linux xen-netback: guest can trigger double unmap of memory", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-532.html"}
+{"id": "record:XSA-531", "type": "record", "name": "Linux xen-netback: guest can trigger use-after-free for network statistics reads", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-531.html"}
+{"id": "record:XSA-530", "type": "record", "name": "XAPI: Multiple RBAC issues (update)", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-530.html"}
+{"id": "record:XSA-529", "type": "record", "name": "XAPI: data-dependent compare function used for Pool Secret", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-529.html"}
+{"id": "record:XSA-528", "type": "record", "name": "Linux xen-blkback: guest can trigger use-after-free for reading statistic data", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-528.html"}
+{"id": "record:XSA-527", "type": "record", "name": "Linux xen-netback: guest can trigger use-after-free for reading multicast data", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-527.html"}
+{"id": "record:XSA-526", "type": "record", "name": "Linux xen-netback: guest can trigger use-after-free for", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-526.html"}
+{"id": "record:XSA-525", "type": "record", "name": "x86: Transient Scheduler Attacks (update)", "tier": "Unscored (needs review)", "url": "https://xenbits.xen.org/xsa/advisory-525.html"}
+{"id": "record:XSA-524", "type": "record", "name": "AMD IOMMU Out-of-Bounds Device Table Read", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-524.html"}
+{"id": "record:XSA-523", "type": "record", "name": "arbitrary read/write via grant copy", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-523.html"}
+{"id": "record:XSA-522", "type": "record", "name": "Linux xen-netfront: backend can crash guest via malformed RX packets", "tier": "Informational", "url": "https://xenbits.xen.org/xsa/advisory-522.html"}
+{"id": "record:XSA-521", "type": "record", "name": "tapdisk: Out-of-bounds access in tap_ctl_connect_xenblkif ()", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-521.html"}
+{"id": "record:XSA-520", "type": "record", "name": "gnttab: cache-flush handling may cause page reference leak", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-520.html"}
+{"id": "record:XSA-519", "type": "record", "name": "Arm: multiple issues with GNTTABOP_cache_flush", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-519.html"}
+{"id": "record:XSA-518", "type": "record", "name": "VMX: VMentry failure with branch tracing and blocked states", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-518.html"}
+{"id": "record:XSA-517", "type": "record", "name": "grant-table: double version change race", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-517.html"}
+{"id": "record:XSA-516", "type": "record", "name": "x86: XPTI may break on huge-memory systems", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-516.html"}
+{"id": "record:XSA-515", "type": "record", "name": "x86/AMD: ineffectual Zenbleed workaround", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-515.html"}
+{"id": "record:XSA-514", "type": "record", "name": "Xenstore: Guests can crash xenstored during Live Update", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-514.html"}
+{"id": "record:XSA-513", "type": "record", "name": "Out-of-bounds accesses in Tapdisk", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-513.html"}
+{"id": "record:XSA-512", "type": "record", "name": "oxenstored: Unbounded accumulation of watches", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-512.html"}
+{"id": "record:XSA-511", "type": "record", "name": "Unconditionally do TLB flushing ahead of page scrubbing", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-511.html"}
+{"id": "record:XSA-510", "type": "record", "name": "x86: improper handling of HVM emulation return codes", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-510.html"}
+{"id": "record:XSA-509", "type": "record", "name": "x86: DMs may cause mem leak by IRQ binding", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-509.html"}
+{"id": "record:XSA-508", "type": "record", "name": "pygrub is only supported in de-privileged mode", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-508.html"}
+{"id": "record:XSA-507", "type": "record", "name": "PoD: Don't try to reclaim special pages", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-507.html"}
+{"id": "record:XSA-506", "type": "record", "name": "correct buffer checks for DM_OP hypercalls", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-506.html"}
+{"id": "record:XSA-505", "type": "record", "name": "evtchn: Race between FIFO expand and reset", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-505.html"}
+{"id": "record:XSA-504", "type": "record", "name": "Viridian STIMER division by zero", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-504.html"}
+{"id": "record:XSA-503", "type": "record", "name": "x86: Out-of-bounds read in vRTC emulation", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-503.html"}
+{"id": "record:XSA-502", "type": "record", "name": "vNUMA domain cleanup may race other operations", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-502.html"}
+{"id": "record:XSA-501", "type": "record", "name": "grant-table: version change racing with other operations", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-501.html"}
+{"id": "record:XSA-500", "type": "record", "name": "grant-table: type confusion in grant-copy", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-500.html"}
+{"id": "record:XSA-499", "type": "record", "name": "sysctl and platform-op locks open to abuse", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-499.html"}
+{"id": "record:XSA-498", "type": "record", "name": "XAPI: Missing TLS verification in some SDKs", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-498.html"}
+{"id": "record:XSA-497", "type": "record", "name": "buffer overruns in libfsimage iso9660 handling", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-497.html"}
+{"id": "record:XSA-496", "type": "record", "name": "vIRQ event channel binding may break Xenstore", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-496.html"}
+{"id": "record:XSA-495", "type": "record", "name": "x86 shadow paging is deprecated", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-495.html"}
+{"id": "record:XSA-494", "type": "record", "name": "x86: mismatched mapcache metadata", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-494.html"}
+{"id": "record:XSA-493", "type": "record", "name": "Arm: Completion of memory accesses not guaranteed by completion of a TLBI", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-493.html"}
+{"id": "record:XSA-492", "type": "record", "name": "domctl lock open to abuse", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-492.html"}
+{"id": "record:XSA-491", "type": "record", "name": "x86 HVM I/O port list traversal", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-491.html"}
+{"id": "record:XSA-490", "type": "record", "name": "x86: CPU Opcode Cache corruption", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-490.html"}
+{"id": "record:XSA-489", "type": "record", "name": "Multiple RBAC issues in XAPI", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-489.html"}
+{"id": "record:XSA-488", "type": "record", "name": "x86: Floating Point Divider State Sampling", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-488.html"}
+{"id": "record:XSA-487", "type": "record", "name": "Linux kernel double free in Xen privcmd driver", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-487.html"}
+{"id": "record:XSA-486", "type": "record", "name": "grant table v2 race in status page mapping", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-486.html"}
+{"id": "record:XSA-485", "type": "record", "name": "Linux kernel out of bounds read via Xen-related sysfs file", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-485.html"}
+{"id": "record:XSA-484", "type": "record", "name": "Xenstored DoS via XS_RESET_WATCHES command", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-484.html"}
+{"id": "record:XSA-483", "type": "record", "name": "oxenstored keeps quota related use counts across domain destruction", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-483.html"}
+{"id": "record:XSA-482", "type": "record", "name": "Linux privcmd driver can circumvent kernel lockdown", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-482.html"}
+{"id": "record:XSA-481", "type": "record", "name": "Xenstored DoS by unprivileged domain", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-481.html"}
+{"id": "record:XSA-480", "type": "record", "name": "Use after free of paging structures in EPT", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-480.html"}
+{"id": "record:XSA-479", "type": "record", "name": "x86: incomplete IBPB for vCPU isolation", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-479.html"}
+{"id": "record:XSA-478", "type": "record", "name": "varstored: TOCTOU issues with mapped guest memory", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-478.html"}
+{"id": "record:XSA-477", "type": "record", "name": "x86: buffer overrun with shadow paging + tracing", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-477.html"}
+{"id": "record:XSA-476", "type": "record", "name": "Incorrect removal of permissions on PCI device unplug", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-476.html"}
+{"id": "record:XSA-475", "type": "record", "name": "x86: Incorrect input sanitisation in Viridian hypercalls", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-475.html"}
+{"id": "record:XSA-474", "type": "record", "name": "XAPI UTF-8 string handling", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-474.html"}
+{"id": "record:XSA-473", "type": "record", "name": "Arm issues with page refcounting", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-473.html"}
+{"id": "record:XSA-472", "type": "record", "name": "Mutiple vulnerabilities in the Viridian interface", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-472.html"}
+{"id": "record:XSA-471", "type": "record", "name": "x86: Transitive Scheduler Attacks", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-471.html"}
+{"id": "record:XSA-470", "type": "record", "name": "x86: Incorrect stubs exception handling for flags recovery", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-470.html"}
+{"id": "record:XSA-469", "type": "record", "name": "x86: Indirect Target Selection", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-469.html"}
+{"id": "record:XSA-468", "type": "record", "name": "WinPVDrivers: Excessive permissions on user-exposed devices", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-468.html"}
+{"id": "record:XSA-467", "type": "record", "name": "deadlock potential with VT-d and legacy PCI device pass-through", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-467.html"}
+{"id": "record:XSA-466", "type": "record", "name": "Xen hypercall page unsafe against speculative attacks", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-466.html"}
+{"id": "record:XSA-465", "type": "record", "name": "Backend can crash Linux netfront", "tier": "Informational", "url": "https://xenbits.xen.org/xsa/advisory-465.html"}
+{"id": "record:XSA-464", "type": "record", "name": "libxl leaks data to PVH guests via ACPI tables", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-464.html"}
+{"id": "record:XSA-463", "type": "record", "name": "Deadlock in x86 HVM standard VGA handling", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-463.html"}
+{"id": "record:XSA-462", "type": "record", "name": "x86: Deadlock in vlapic_error ()", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-462.html"}
+{"id": "record:XSA-461", "type": "record", "name": "PCI device pass-through with shared resources", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-461.html"}
+{"id": "record:XSA-460", "type": "record", "name": "error handling in x86 IOMMU identity mapping", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-460.html"}
+{"id": "record:XSA-459", "type": "record", "name": "Xapi: Metadata injection attack against backup/restore functionality", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-459.html"}
+{"id": "record:XSA-458", "type": "record", "name": "double unlock in x86 guest IRQ handling", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-458.html"}
+{"id": "record:XSA-457", "type": "record", "name": "Linux/xen-netfront: Memory leak due to missing cleanup function", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-457.html"}
+{"id": "record:XSA-456", "type": "record", "name": "x86: Native Branch History Injection", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-456.html"}
+{"id": "record:XSA-455", "type": "record", "name": "x86: Incorrect logic for BTC/SRSO mitigations", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-455.html"}
+{"id": "record:XSA-454", "type": "record", "name": "x86 HVM hypercalls may trigger Xen bug check", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-454.html"}
+{"id": "record:XSA-453", "type": "record", "name": "GhostRace: Speculative Race Conditions", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-453.html"}
+{"id": "record:XSA-452", "type": "record", "name": "x86: Register File Data Sampling", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-452.html"}
+{"id": "record:XSA-451", "type": "record", "name": "x86: shadow stack vs exceptions from emulation stubs", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-451.html"}
+{"id": "record:XSA-450", "type": "record", "name": "VT-d: Failure to quarantine devices in !HVM builds", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-450.html"}
+{"id": "record:XSA-449", "type": "record", "name": "pci: phantom functions assigned to incorrect contexts", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-449.html"}
+{"id": "record:XSA-448", "type": "record", "name": "Linux: netback processing of zero-length transmit fragment", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-448.html"}
+{"id": "record:XSA-447", "type": "record", "name": "arm32: The cache may not be properly cleaned/invalidated (take two)", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-447.html"}
+{"id": "record:XSA-446", "type": "record", "name": "x86: BTC/SRSO fixes not fully effective", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-446.html"}
+{"id": "record:XSA-445", "type": "record", "name": "x86/AMD: mismatch in IOMMU quarantine page table levels", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-445.html"}
+{"id": "record:XSA-444", "type": "record", "name": "x86/AMD: Debug Mask handling", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-444.html"}
+{"id": "record:XSA-443", "type": "record", "name": "Multiple vulnerabilities in libfsimage disk handling", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-443.html"}
+{"id": "record:XSA-442", "type": "record", "name": "x86/AMD: missing IOMMU TLB flushing", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-442.html"}
+{"id": "record:XSA-441", "type": "record", "name": "Possible deadlock in Linux kernel event handling", "tier": "Informational", "url": "https://xenbits.xen.org/xsa/advisory-441.html"}
+{"id": "record:XSA-440", "type": "record", "name": "xenstored: A transaction conflict can crash C Xenstored", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-440.html"}
+{"id": "record:XSA-439", "type": "record", "name": "x86/AMD: Divide speculative information leak", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-439.html"}
+{"id": "record:XSA-438", "type": "record", "name": "top-level shadow reference dropped too early for 64-bit PV guests", "tier": "Unscored (needs review)", "url": "https://xenbits.xen.org/xsa/advisory-438.html"}
+{"id": "record:XSA-437", "type": "record", "name": "arm32: The cache may not be properly cleaned/invalidated", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-437.html"}
+{"id": "record:XSA-436", "type": "record", "name": "arm: Guests can trigger a deadlock on Cortex-A77", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-436.html"}
+{"id": "record:XSA-435", "type": "record", "name": "x86/Intel: Gather Data Sampling", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-435.html"}
+{"id": "record:XSA-434", "type": "record", "name": "x86/AMD: Speculative Return Stack Overflow", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-434.html"}
+{"id": "record:XSA-433", "type": "record", "name": "x86/AMD: Zenbleed", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-433.html"}
+{"id": "record:XSA-432", "type": "record", "name": "Linux: buffer overrun in netback due to unusual packet", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-432.html"}
+{"id": "record:XSA-431", "type": "record", "name": "Mishandling of guest SSBD selection on AMD hardware", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-431.html"}
+{"id": "record:XSA-430", "type": "record", "name": "x86 shadow paging arbitrary pointer dereference", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-430.html"}
+{"id": "record:XSA-429", "type": "record", "name": "x86: speculative vulnerability in 32bit SYSCALL path", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-429.html"}
+{"id": "record:XSA-428", "type": "record", "name": "x86/HVM pinned cache attributes mis-handling", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-428.html"}
+{"id": "record:XSA-427", "type": "record", "name": "x86 shadow plus log-dirty mode use-after-free", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-427.html"}
+{"id": "record:XSA-426", "type": "record", "name": "x86: Cross-Thread Return Address Predictions", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-426.html"}
+{"id": "record:XSA-425", "type": "record", "name": "Guests can cause Xenstore crash via soft reset", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-425.html"}
+{"id": "record:XSA-424", "type": "record", "name": "Guests can trigger deadlock in Linux netback driver", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-424.html"}
+{"id": "record:XSA-423", "type": "record", "name": "Guests can trigger NIC interface reset/abort/crash via netback", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-423.html"}
+{"id": "record:XSA-422", "type": "record", "name": "x86: Multiple speculative security issues", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-422.html"}
+{"id": "record:XSA-421", "type": "record", "name": "Xenstore: Guests can create arbitrary number of nodes via transactions", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-421.html"}
+{"id": "record:XSA-420", "type": "record", "name": "Oxenstored 32->31 bit integer truncation issues", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-420.html"}
+{"id": "record:XSA-419", "type": "record", "name": "Xenstore: Cooperating guests can create arbitrary numbers of nodes", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-419.html"}
+{"id": "record:XSA-418", "type": "record", "name": "Xenstore: Guests can crash xenstored via exhausting the stack", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-418.html"}
+{"id": "record:XSA-417", "type": "record", "name": "Xenstore: Guests can get access to Xenstore nodes of deleted domains", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-417.html"}
+{"id": "record:XSA-416", "type": "record", "name": "Xenstore: Guests can cause Xenstore to not free temporary memory", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-416.html"}
+{"id": "record:XSA-415", "type": "record", "name": "Xenstore: Guests can create orphaned Xenstore nodes", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-415.html"}
+{"id": "record:XSA-414", "type": "record", "name": "Xenstore: Guests can crash xenstored", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-414.html"}
+{"id": "record:XSA-413", "type": "record", "name": "XAPI open file limit DoS", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-413.html"}
+{"id": "record:XSA-412", "type": "record", "name": "x86: unintended memory sharing between guests", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-412.html"}
+{"id": "record:XSA-411", "type": "record", "name": "lock order inversion in transitive grant copy handling", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-411.html"}
+{"id": "record:XSA-410", "type": "record", "name": "P2M pool freeing may take excessively long", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-410.html"}
+{"id": "record:XSA-409", "type": "record", "name": "Arm: unbounded memory consumption for 2nd-level page tables", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-409.html"}
+{"id": "record:XSA-408", "type": "record", "name": "insufficient TLB flush for x86 PV guests in shadow mode", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-408.html"}
+{"id": "record:XSA-407", "type": "record", "name": "Retbleed - arbitrary speculative code execution with return instructions", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-407.html"}
+{"id": "record:XSA-406", "type": "record", "name": "Arm guests can cause Dom0 DoS via PV devices", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-406.html"}
+{"id": "record:XSA-405", "type": "record", "name": "network backend may cause Linux netfront to use freed SKBs", "tier": "Informational", "url": "https://xenbits.xen.org/xsa/advisory-405.html"}
+{"id": "record:XSA-404", "type": "record", "name": "x86: MMIO Stale Data vulnerabilities", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-404.html"}
+{"id": "record:XSA-403", "type": "record", "name": "Linux disk/nic frontends data leaks", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-403.html"}
+{"id": "record:XSA-402", "type": "record", "name": "x86 pv: Insufficient care with non-coherent mappings", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-402.html"}
+{"id": "record:XSA-401", "type": "record", "name": "x86 pv: Race condition in typeref acquisition", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-401.html"}
+{"id": "record:XSA-400", "type": "record", "name": "IOMMU: RMRR (VT-d) and unity map (AMD-Vi) handling issues", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-400.html"}
+{"id": "record:XSA-399", "type": "record", "name": "race in VT-d domain ID cleanup", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-399.html"}
+{"id": "record:XSA-398", "type": "record", "name": "Multiple speculative security issues", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-398.html"}
+{"id": "record:XSA-397", "type": "record", "name": "Racy interactions between dirty vram tracking and paging log dirty hypercalls", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-397.html"}
+{"id": "record:XSA-396", "type": "record", "name": "Linux PV device frontends vulnerable to attacks by backends", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-396.html"}
+{"id": "record:XSA-395", "type": "record", "name": "Insufficient cleanup of passed-through device IRQs", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-395.html"}
+{"id": "record:XSA-394", "type": "record", "name": "A PV guest could DoS Xen while unmapping a grant", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-394.html"}
+{"id": "record:XSA-393", "type": "record", "name": "arm: guest_physmap_remove_page not removing the p2m mappings", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-393.html"}
+{"id": "record:XSA-392", "type": "record", "name": "Guest can force Linux netback driver to hog large amounts of kernel memory", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-392.html"}
+{"id": "record:XSA-391", "type": "record", "name": "Rogue backends can cause DoS of guests via high frequency events", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-391.html"}
+{"id": "record:XSA-390", "type": "record", "name": "certain VT-d IOMMUs may not work in shared page table mode", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-390.html"}
+{"id": "record:XSA-389", "type": "record", "name": "issues with partially successful P2M updates on x86", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-389.html"}
+{"id": "record:XSA-388", "type": "record", "name": "PoD operations on misaligned GFNs", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-388.html"}
+{"id": "record:XSA-387", "type": "record", "name": "grant table v2 status pages may remain accessible after de-allocation (take two)", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-387.html"}
+{"id": "record:XSA-386", "type": "record", "name": "PCI devices with RMRRs not deassigned correctly", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-386.html"}
+{"id": "record:XSA-385", "type": "record", "name": "guests may exceed their designated memory limit", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-385.html"}
+{"id": "record:XSA-384", "type": "record", "name": "Another race in XENMAPSPACE_grant_table handling", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-384.html"}
+{"id": "record:XSA-383", "type": "record", "name": "xen/arm: No memory limit for dom0less domUs", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-383.html"}
+{"id": "record:XSA-382", "type": "record", "name": "inadequate grant-v2 status frames array bounds check", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-382.html"}
+{"id": "record:XSA-380", "type": "record", "name": "long running loops in grant table handling", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-380.html"}
+{"id": "record:XSA-379", "type": "record", "name": "grant table v2 status pages may remain accessible after de-allocation", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-379.html"}
+{"id": "record:XSA-378", "type": "record", "name": "IOMMU page mapping issues on x86", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-378.html"}
+{"id": "record:XSA-377", "type": "record", "name": "x86: TSX Async Abort protections not restored after S3", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-377.html"}
+{"id": "record:XSA-376", "type": "record", "name": "frontends vulnerable to backends", "tier": "Unscored (needs review)", "url": "https://xenbits.xen.org/xsa/advisory-376.html"}
+{"id": "record:XSA-375", "type": "record", "name": "Speculative Code Store Bypass", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-375.html"}
+{"id": "record:XSA-374", "type": "record", "name": "Guest triggered use-after-free in Linux xen-netback", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-374.html"}
+{"id": "record:XSA-373", "type": "record", "name": "inappropriate x86 IOMMU timeout detection / handling", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-373.html"}
+{"id": "record:XSA-372", "type": "record", "name": "xen/arm: Boot modules are not scrubbed", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-372.html"}
+{"id": "record:XSA-371", "type": "record", "name": "Linux: blkback driver may leak persistent grants", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-371.html"}
+{"id": "record:XSA-370", "type": "record", "name": "x86: Speculative vulnerabilities with bare (non-shim) 32-bit PV guests", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-370.html"}
+{"id": "record:XSA-369", "type": "record", "name": "Linux: special config may crash when trying to map foreign pages", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-369.html"}
+{"id": "record:XSA-368", "type": "record", "name": "HVM soft-reset crashes toolstack", "tier": "Informational", "url": "https://xenbits.xen.org/xsa/advisory-368.html"}
+{"id": "record:XSA-367", "type": "record", "name": "Linux: netback fails to honor grant mapping errors", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-367.html"}
+{"id": "record:XSA-366", "type": "record", "name": "missed flush in XSA-321 backport", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-366.html"}
+{"id": "record:XSA-365", "type": "record", "name": "Linux: error handling issues in blkback's grant mapping", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-365.html"}
+{"id": "record:XSA-364", "type": "record", "name": "arm: The cache may not be cleaned for newly allocated scrubbed pages", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-364.html"}
+{"id": "record:XSA-363", "type": "record", "name": "Linux: display frontend \"be-alloc\" mode is unsupported", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-363.html"}
+{"id": "record:XSA-362", "type": "record", "name": "Linux: backends treating grant mapping errors as bugs", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-362.html"}
+{"id": "record:XSA-361", "type": "record", "name": "Linux: grant mapping error handling issues", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-361.html"}
+{"id": "record:XSA-360", "type": "record", "name": "IRQ vector leak on x86", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-360.html"}
+{"id": "record:XSA-359", "type": "record", "name": "FIFO event channels control structure ordering", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-359.html"}
+{"id": "record:XSA-358", "type": "record", "name": "FIFO event channels control block related ordering", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-358.html"}
+{"id": "record:XSA-356", "type": "record", "name": "infinite loop when cleaning up IRQ vectors", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-356.html"}
+{"id": "record:XSA-355", "type": "record", "name": "stack corruption from XSA-346 change", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-355.html"}
+{"id": "record:XSA-354", "type": "record", "name": "XAPI: guest-triggered excessive memory usage", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-354.html"}
+{"id": "record:XSA-353", "type": "record", "name": "oxenstored: permissions not checked on root node", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-353.html"}
+{"id": "record:XSA-352", "type": "record", "name": "oxenstored: node ownership can be changed by unprivileged clients", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-352.html"}
+{"id": "record:XSA-351", "type": "record", "name": "Information leak via power sidechannel", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-351.html"}
+{"id": "record:XSA-350", "type": "record", "name": "Use after free triggered by block frontend in Linux blkback", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-350.html"}
+{"id": "record:XSA-349", "type": "record", "name": "Frontends can trigger OOM in Backends by update a watched path", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-349.html"}
+{"id": "record:XSA-348", "type": "record", "name": "undue recursion in x86 HVM context switch code", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-348.html"}
+{"id": "record:XSA-347", "type": "record", "name": "unsafe AMD IOMMU page table updates", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-347.html"}
+{"id": "record:XSA-346", "type": "record", "name": "undue deferral of IOMMU TLB flushes", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-346.html"}
+{"id": "record:XSA-345", "type": "record", "name": "x86: Race condition in Xen mapping code", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-345.html"}
+{"id": "record:XSA-344", "type": "record", "name": "lack of preemption in evtchn_reset () / evtchn_destroy ()", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-344.html"}
+{"id": "record:XSA-343", "type": "record", "name": "races with evtchn_reset ()", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-343.html"}
+{"id": "record:XSA-342", "type": "record", "name": "out of bounds event channels available to 32-bit x86 domains", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-342.html"}
+{"id": "record:XSA-340", "type": "record", "name": "Missing memory barriers when accessing/allocating an event channel", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-340.html"}
+{"id": "record:XSA-339", "type": "record", "name": "x86 pv guest kernel DoS via SYSENTER", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-339.html"}
+{"id": "record:XSA-338", "type": "record", "name": "once valid event channels may not turn invalid", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-338.html"}
+{"id": "record:XSA-337", "type": "record", "name": "PCI passthrough code reading back hardware registers", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-337.html"}
+{"id": "record:XSA-336", "type": "record", "name": "race when migrating timers between x86 HVM vCPU-s", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-336.html"}
+{"id": "record:XSA-335", "type": "record", "name": "QEMU: usb: out-of-bounds r/w access issue", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-335.html"}
+{"id": "record:XSA-334", "type": "record", "name": "Missing unlock in XENMEM_acquire_resource error path", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-334.html"}
+{"id": "record:XSA-333", "type": "record", "name": "x86 pv: Crash when handling guest access to MSR_MISC_ENABLE", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-333.html"}
+{"id": "record:XSA-332", "type": "record", "name": "Rogue guests can cause DoS of Dom0 via high frequency events", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-332.html"}
+{"id": "record:XSA-331", "type": "record", "name": "Race condition in Linux event handler may crash dom0", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-331.html"}
+{"id": "record:XSA-330", "type": "record", "name": "oxenstored memory leak in reset_watches", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-330.html"}
+{"id": "record:XSA-329", "type": "record", "name": "Linux ioperm bitmap context switching issues", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-329.html"}
+{"id": "record:XSA-328", "type": "record", "name": "non-atomic modification of live EPT PTE", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-328.html"}
+{"id": "record:XSA-327", "type": "record", "name": "Missing alignment check in VCPUOP_register_vcpu_info", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-327.html"}
+{"id": "record:XSA-326", "type": "record", "name": "Xenstore: guests can let run xenstored out of memory", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-326.html"}
+{"id": "record:XSA-325", "type": "record", "name": "Xenstore: guests can disturb domain cleanup", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-325.html"}
+{"id": "record:XSA-324", "type": "record", "name": "Xenstore: guests can crash xenstored via watchs", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-324.html"}
+{"id": "record:XSA-323", "type": "record", "name": "Xenstore: wrong path length check", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-323.html"}
+{"id": "record:XSA-322", "type": "record", "name": "Xenstore: new domains inheriting existing node permissions", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-322.html"}
+{"id": "record:XSA-321", "type": "record", "name": "insufficient cache write-back under VT-d", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-321.html"}
+{"id": "record:XSA-320", "type": "record", "name": "Special Register Buffer speculative side channel", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-320.html"}
+{"id": "record:XSA-319", "type": "record", "name": "inverted code paths in x86 dirty VRAM tracking", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-319.html"}
+{"id": "record:XSA-318", "type": "record", "name": "Bad continuation handling in GNTTABOP_copy", "tier": "Informational", "url": "https://xenbits.xen.org/xsa/advisory-318.html"}
+{"id": "record:XSA-317", "type": "record", "name": "Incorrect error handling in event channel port allocation", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-317.html"}
+{"id": "record:XSA-316", "type": "record", "name": "Bad error path in GNTTABOP_map_grant", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-316.html"}
+{"id": "record:XSA-315", "type": "record", "name": "Load Value Injection (LVI) speculative side channel", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-315.html"}
+{"id": "record:XSA-314", "type": "record", "name": "Missing memory barriers in read-write unlock paths", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-314.html"}
+{"id": "record:XSA-313", "type": "record", "name": "multiple xenoprof issues", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-313.html"}
+{"id": "record:XSA-312", "type": "record", "name": "arm: a CPU may speculate past the ERET instruction", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-312.html"}
+{"id": "record:XSA-311", "type": "record", "name": "Bugs in dynamic height handling for AMD IOMMU pagetables", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-311.html"}
+{"id": "record:XSA-310", "type": "record", "name": "Further issues with restartable PV type change operations", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-310.html"}
+{"id": "record:XSA-309", "type": "record", "name": "Linear pagetable use / entry miscounts", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-309.html"}
+{"id": "record:XSA-308", "type": "record", "name": "VMX: VMentry failure with debug exceptions and blocked states", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-308.html"}
+{"id": "record:XSA-307", "type": "record", "name": "find_next_bit () issues", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-307.html"}
+{"id": "record:XSA-306", "type": "record", "name": "Device quarantine for alternate pci assignment methods", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-306.html"}
+{"id": "record:XSA-305", "type": "record", "name": "TSX Asynchronous Abort speculative side channel", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-305.html"}
+{"id": "record:XSA-304", "type": "record", "name": "x86: Machine Check Error on Page Size Change DoS", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-304.html"}
+{"id": "record:XSA-303", "type": "record", "name": "ARM: Interrupts are unconditionally unmasked in exception handlers", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-303.html"}
+{"id": "record:XSA-302", "type": "record", "name": "passed through PCI devices may corrupt host memory after deassignment", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-302.html"}
+{"id": "record:XSA-301", "type": "record", "name": "add-to-physmap can be abused to DoS Arm hosts", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-301.html"}
+{"id": "record:XSA-300", "type": "record", "name": "Linux: No grant table and foreign mapping limits", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-300.html"}
+{"id": "record:XSA-299", "type": "record", "name": "Issues with restartable PV type change operations", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-299.html"}
+{"id": "record:XSA-298", "type": "record", "name": "missing descriptor table limit checking in x86 PV emulation", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-298.html"}
+{"id": "record:XSA-297", "type": "record", "name": "Microarchitectural Data Sampling speculative side channel", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-297.html"}
+{"id": "record:XSA-296", "type": "record", "name": "VCPUOP_initialise DoS", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-296.html"}
+{"id": "record:XSA-295", "type": "record", "name": "Unlimited Arm Atomics Operations", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-295.html"}
+{"id": "record:XSA-294", "type": "record", "name": "x86 shadow: Insufficient TLB flushing when using PCID", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-294.html"}
+{"id": "record:XSA-293", "type": "record", "name": "x86: PV kernel context switch corruption", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-293.html"}
+{"id": "record:XSA-292", "type": "record", "name": "x86: insufficient TLB flushing when using PCID", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-292.html"}
+{"id": "record:XSA-291", "type": "record", "name": "x86/PV: page type reference counting issue with failed IOMMU update", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-291.html"}
+{"id": "record:XSA-290", "type": "record", "name": "missing preemption in x86 PV page table unvalidation", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-290.html"}
+{"id": "record:XSA-289", "type": "record", "name": "Cache-load gadgets exploitable with L1TF", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-289.html"}
+{"id": "record:XSA-288", "type": "record", "name": "x86: Inconsistent PV IOMMU discipline", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-288.html"}
+{"id": "record:XSA-287", "type": "record", "name": "x86: steal_page violates page_struct access discipline", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-287.html"}
+{"id": "record:XSA-286", "type": "record", "name": "x86 PV guest INVLPG-like flushes may leave stale TLB entries", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-286.html"}
+{"id": "record:XSA-285", "type": "record", "name": "race with pass-through device hotplug", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-285.html"}
+{"id": "record:XSA-284", "type": "record", "name": "grant table transfer issues on large hosts", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-284.html"}
+{"id": "record:XSA-283", "type": "record", "name": "- Withdrawn Xen Security Advisory number", "tier": "Unscored (needs review)", "url": "https://xenbits.xen.org/xsa/advisory-283.html"}
+{"id": "record:XSA-282", "type": "record", "name": "guest use of HLE constructs may lock up host", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-282.html"}
+{"id": "record:XSA-280", "type": "record", "name": "Fix for XSA-240 conflicts with shadow paging", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-280.html"}
+{"id": "record:XSA-279", "type": "record", "name": "x86: DoS from attempting to use INVPCID with a non-canonical addresses", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-279.html"}
+{"id": "record:XSA-278", "type": "record", "name": "x86: Nested VT-x usable even when disabled", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-278.html"}
+{"id": "record:XSA-277", "type": "record", "name": "x86: incorrect error handling for guest p2m page removals", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-277.html"}
+{"id": "record:XSA-276", "type": "record", "name": "resource accounting issues in x86 IOREQ server handling", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-276.html"}
+{"id": "record:XSA-275", "type": "record", "name": "insufficient TLB flushing / improper large page mappings with AMD IOMMUs", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-275.html"}
+{"id": "record:XSA-274", "type": "record", "name": "Linux: Uninitialized state in x86 PV failsafe callback path", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-274.html"}
+{"id": "record:XSA-273", "type": "record", "name": "L1 Terminal Fault speculative side channel", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-273.html"}
+{"id": "record:XSA-272", "type": "record", "name": "oxenstored does not apply quota-maxentity", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-272.html"}
+{"id": "record:XSA-271", "type": "record", "name": "XAPI HTTP directory traversal", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-271.html"}
+{"id": "record:XSA-270", "type": "record", "name": "Linux netback driver OOB access in hash handling", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-270.html"}
+{"id": "record:XSA-269", "type": "record", "name": "x86: Incorrect MSR_DEBUGCTL handling lets guests enable BTS", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-269.html"}
+{"id": "record:XSA-268", "type": "record", "name": "Use of v2 grant tables may cause crash on ARM", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-268.html"}
+{"id": "record:XSA-267", "type": "record", "name": "Speculative register leakage from lazy FPU context switching", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-267.html"}
+{"id": "record:XSA-266", "type": "record", "name": "libxl fails to honour readonly flag on HVM emulated SCSI disks", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-266.html"}
+{"id": "record:XSA-265", "type": "record", "name": "x86: #DB exception safety check can be triggered by a guest", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-265.html"}
+{"id": "record:XSA-264", "type": "record", "name": "preemption checks bypassed in x86 PV MM handling", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-264.html"}
+{"id": "record:XSA-263", "type": "record", "name": "Speculative Store Bypass", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-263.html"}
+{"id": "record:XSA-262", "type": "record", "name": "qemu may drive Xen into unbounded loop", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-262.html"}
+{"id": "record:XSA-261", "type": "record", "name": "x86 vHPET interrupt injection errors", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-261.html"}
+{"id": "record:XSA-260", "type": "record", "name": "x86: mishandling of debug exceptions", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-260.html"}
+{"id": "record:XSA-259", "type": "record", "name": "x86: PV guest may crash Xen with XPTI", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-259.html"}
+{"id": "record:XSA-258", "type": "record", "name": "Information leak via crafted user-supplied CDROM", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-258.html"}
+{"id": "record:XSA-256", "type": "record", "name": "x86 PVH guest without LAPIC may DoS the host", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-256.html"}
+{"id": "record:XSA-255", "type": "record", "name": "grant table v2 -> v1 transition may crash Xen", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-255.html"}
+{"id": "record:XSA-254", "type": "record", "name": "Information leak via side effects of speculative execution", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-254.html"}
+{"id": "record:XSA-253", "type": "record", "name": "x86: memory leak with MSR emulation", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-253.html"}
+{"id": "record:XSA-252", "type": "record", "name": "DoS via non-preemptable L3/L4 pagetable freeing", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-252.html"}
+{"id": "record:XSA-251", "type": "record", "name": "improper bug check in x86 log-dirty handling", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-251.html"}
+{"id": "record:XSA-250", "type": "record", "name": "improper x86 shadow mode refcount error handling", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-250.html"}
+{"id": "record:XSA-249", "type": "record", "name": "broken x86 shadow mode refcount overflow check", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-249.html"}
+{"id": "record:XSA-248", "type": "record", "name": "x86 PV guests may gain access to internally used pages", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-248.html"}
+{"id": "record:XSA-247", "type": "record", "name": "Missing p2m error checking in PoD code", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-247.html"}
+{"id": "record:XSA-246", "type": "record", "name": "x86: infinite loop due to missing PoD error checking", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-246.html"}
+{"id": "record:XSA-245", "type": "record", "name": "ARM: Some memory not scrubbed at boot", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-245.html"}
+{"id": "record:XSA-244", "type": "record", "name": "x86: Incorrect handling of IST settings during CPU hotplug", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-244.html"}
+{"id": "record:XSA-243", "type": "record", "name": "x86: Incorrect handling of self-linear shadow mappings with translated guests", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-243.html"}
+{"id": "record:XSA-242", "type": "record", "name": "page type reference leak on x86", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-242.html"}
+{"id": "record:XSA-241", "type": "record", "name": "Stale TLB entry due to page type release race", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-241.html"}
+{"id": "record:XSA-240", "type": "record", "name": "Unlimited recursion in linear pagetable de-typing", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-240.html"}
+{"id": "record:XSA-239", "type": "record", "name": "hypervisor stack leak in x86 I/O intercept code", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-239.html"}
+{"id": "record:XSA-238", "type": "record", "name": "DMOP map/unmap missing argument checks", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-238.html"}
+{"id": "record:XSA-237", "type": "record", "name": "multiple MSI mapping issues on x86", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-237.html"}
+{"id": "record:XSA-236", "type": "record", "name": "pin count / page reference race in grant table code", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-236.html"}
+{"id": "record:XSA-235", "type": "record", "name": "add-to-physmap error paths fail to release lock on ARM", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-235.html"}
+{"id": "record:XSA-234", "type": "record", "name": "insufficient grant unmapping checks for x86 PV guests", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-234.html"}
+{"id": "record:XSA-233", "type": "record", "name": "cxenstored: Race in domain cleanup", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-233.html"}
+{"id": "record:XSA-232", "type": "record", "name": "Missing check for grant table", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-232.html"}
+{"id": "record:XSA-231", "type": "record", "name": "Missing NUMA node parameter verification", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-231.html"}
+{"id": "record:XSA-230", "type": "record", "name": "grant_table: possibly premature clearing of GTF_writing / GTF_reading", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-230.html"}
+{"id": "record:XSA-229", "type": "record", "name": "linux: Fix Xen block IO merge-ability calculation", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-229.html"}
+{"id": "record:XSA-228", "type": "record", "name": "grant_table: Race conditions with maptrack free list handling", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-228.html"}
+{"id": "record:XSA-227", "type": "record", "name": "x86: PV privilege escalation via map_grant_ref", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-227.html"}
+{"id": "record:XSA-226", "type": "record", "name": "multiple problems with transitive grants", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-226.html"}
+{"id": "record:XSA-225", "type": "record", "name": "arm: vgic: Out-of-bound access when sending SGIs", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-225.html"}
+{"id": "record:XSA-224", "type": "record", "name": "grant table operations mishandle reference counts", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-224.html"}
+{"id": "record:XSA-223", "type": "record", "name": "ARM guest disabling interrupt may crash Xen", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-223.html"}
+{"id": "record:XSA-222", "type": "record", "name": "stale P2M mappings due to insufficient error checking", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-222.html"}
+{"id": "record:XSA-221", "type": "record", "name": "NULL pointer deref in event channel poll", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-221.html"}
+{"id": "record:XSA-220", "type": "record", "name": "x86: PKRU and BND* leakage between vCPU-s", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-220.html"}
+{"id": "record:XSA-219", "type": "record", "name": "x86: insufficient reference counts during shadow emulation", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-219.html"}
+{"id": "record:XSA-218", "type": "record", "name": "Races in the grant table unmap code", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-218.html"}
+{"id": "record:XSA-217", "type": "record", "name": "page transfer may allow PV guest to elevate privilege", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-217.html"}
+{"id": "record:XSA-216", "type": "record", "name": "blkif responses leak backend stack data", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-216.html"}
+{"id": "record:XSA-215", "type": "record", "name": "possible memory corruption via failsafe callback", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-215.html"}
+{"id": "record:XSA-214", "type": "record", "name": "grant transfer allows PV guest to elevate privileges", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-214.html"}
+{"id": "record:XSA-213", "type": "record", "name": "x86: 64bit PV guest breakout via pagetable use-after-mode-change", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-213.html"}
+{"id": "record:XSA-212", "type": "record", "name": "x86: broken check in memory_exchange () permits PV guest breakout", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-212.html"}
+{"id": "record:XSA-211", "type": "record", "name": "Cirrus VGA Heap overflow via display refresh", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-211.html"}
+{"id": "record:XSA-210", "type": "record", "name": "arm: memory corruption when freeing p2m pages", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-210.html"}
+{"id": "record:XSA-209", "type": "record", "name": "cirrus_bitblt_cputovideo does not check if memory region is safe", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-209.html"}
+{"id": "record:XSA-208", "type": "record", "name": "oob access in cirrus bitblt copy", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-208.html"}
+{"id": "record:XSA-207", "type": "record", "name": "memory leak when destroying guest without PT devices", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-207.html"}
+{"id": "record:XSA-206", "type": "record", "name": "xenstore denial of service via repeated update", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-206.html"}
+{"id": "record:XSA-204", "type": "record", "name": "x86: Mishandling of SYSCALL singlestep during emulation", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-204.html"}
+{"id": "record:XSA-203", "type": "record", "name": "x86: missing NULL pointer check in VMFUNC emulation", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-203.html"}
+{"id": "record:XSA-202", "type": "record", "name": "x86 PV guests may be able to mask interrupts", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-202.html"}
+{"id": "record:XSA-201", "type": "record", "name": "ARM guests may induce host asynchronous abort", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-201.html"}
+{"id": "record:XSA-200", "type": "record", "name": "x86 CMPXCHG8B emulation fails to ignore operand size override", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-200.html"}
+{"id": "record:XSA-199", "type": "record", "name": "qemu ioport array overflow", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-199.html"}
+{"id": "record:XSA-198", "type": "record", "name": "delimiter injection vulnerabilities in pygrub", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-198.html"}
+{"id": "record:XSA-197", "type": "record", "name": "qemu incautious about shared ring processing", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-197.html"}
+{"id": "record:XSA-196", "type": "record", "name": "x86 software interrupt injection mis-handled", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-196.html"}
+{"id": "record:XSA-195", "type": "record", "name": "x86 64-bit bit test instruction emulation broken", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-195.html"}
+{"id": "record:XSA-194", "type": "record", "name": "guest 32-bit ELF symbol table load leaking host data", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-194.html"}
+{"id": "record:XSA-193", "type": "record", "name": "x86 segment base write emulation lacking canonical address checks", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-193.html"}
+{"id": "record:XSA-192", "type": "record", "name": "x86 task switch to VM86 mode mis-handled", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-192.html"}
+{"id": "record:XSA-191", "type": "record", "name": "x86 null segments not always treated as unusable", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-191.html"}
+{"id": "record:XSA-190", "type": "record", "name": "CR0.TS and CR0.EM not always honored for x86 HVM guests", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-190.html"}
+{"id": "record:XSA-188", "type": "record", "name": "use after free in FIFO event channel code", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-188.html"}
+{"id": "record:XSA-187", "type": "record", "name": "x86 HVM: Overflow of sh_ctxt->seg_reg []", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-187.html"}
+{"id": "record:XSA-186", "type": "record", "name": "x86: Mishandling of instruction pointer truncation during emulation", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-186.html"}
+{"id": "record:XSA-185", "type": "record", "name": "x86: Disallow L3 recursive pagetable for 32-bit PV guests", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-185.html"}
+{"id": "record:XSA-184", "type": "record", "name": "virtio: unbounded memory allocation issue", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-184.html"}
+{"id": "record:XSA-183", "type": "record", "name": "x86: Missing SMAP whitelisting in 32-bit exception / event delivery", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-183.html"}
+{"id": "record:XSA-182", "type": "record", "name": "x86: Privilege escalation in PV guests", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-182.html"}
+{"id": "record:XSA-181", "type": "record", "name": "arm: Host crash caused by VMID exhaustion", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-181.html"}
+{"id": "record:XSA-180", "type": "record", "name": "Unrestricted qemu logging", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-180.html"}
+{"id": "record:XSA-179", "type": "record", "name": "QEMU: Banked access to VGA memory (VBE) uses inconsistent bounds checks", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-179.html"}
+{"id": "record:XSA-178", "type": "record", "name": "Unsanitised driver domain input in libxl device handling", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-178.html"}
+{"id": "record:XSA-176", "type": "record", "name": "x86 software guest page walk PS bit handling flaw", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-176.html"}
+{"id": "record:XSA-175", "type": "record", "name": "Unsanitised guest input in libxl device handling code", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-175.html"}
+{"id": "record:XSA-174", "type": "record", "name": "hugetlbfs use may crash PV Linux guests", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-174.html"}
+{"id": "record:XSA-173", "type": "record", "name": "x86 shadow pagetables: address width overflow", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-173.html"}
+{"id": "record:XSA-172", "type": "record", "name": "broken AMD FPU FIP/FDP/FOP leak workaround", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-172.html"}
+{"id": "record:XSA-171", "type": "record", "name": "I/O port access privilege escalation in x86-64 Linux", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-171.html"}
+{"id": "record:XSA-170", "type": "record", "name": "VMX: guest user mode may crash guest with non-canonical RIP", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-170.html"}
+{"id": "record:XSA-169", "type": "record", "name": "x86: unintentional logging upon guest changing callback method", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-169.html"}
+{"id": "record:XSA-168", "type": "record", "name": "VMX: intercept issue with INVLPG on non-canonical address", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-168.html"}
+{"id": "record:XSA-167", "type": "record", "name": "PV superpage functionality missing sanity checks", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-167.html"}
+{"id": "record:XSA-166", "type": "record", "name": "ioreq handling possibly susceptible to multiple read issue", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-166.html"}
+{"id": "record:XSA-165", "type": "record", "name": "information leak in legacy x86 FPU/XMM initialization", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-165.html"}
+{"id": "record:XSA-164", "type": "record", "name": "qemu-dm buffer overrun in MSI-X handling", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-164.html"}
+{"id": "record:XSA-163", "type": "record", "name": "virtual PMU is unsupported", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-163.html"}
+{"id": "record:XSA-162", "type": "record", "name": "heap buffer overflow vulnerability in pcnet emulator", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-162.html"}
+{"id": "record:XSA-161", "type": "record", "name": "WITHDRAWN: missing XSETBV intercept privilege check on AMD SVM", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-161.html"}
+{"id": "record:XSA-160", "type": "record", "name": "libxl leak of pv kernel and initrd on error", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-160.html"}
+{"id": "record:XSA-159", "type": "record", "name": "XENMEM_exchange error handling issues", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-159.html"}
+{"id": "record:XSA-158", "type": "record", "name": "long running memory operations on ARM", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-158.html"}
+{"id": "record:XSA-157", "type": "record", "name": "Linux pciback missing sanity checks leading to crash", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-157.html"}
+{"id": "record:XSA-156", "type": "record", "name": "x86: CPU lockup during exception delivery", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-156.html"}
+{"id": "record:XSA-155", "type": "record", "name": "paravirtualized drivers incautious about shared memory contents", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-155.html"}
+{"id": "record:XSA-154", "type": "record", "name": "x86: inconsistent cachability flags on guest mappings", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-154.html"}
+{"id": "record:XSA-153", "type": "record", "name": "x86: populate-on-demand balloon size inaccuracy can crash guests", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-153.html"}
+{"id": "record:XSA-152", "type": "record", "name": "x86: some pmu and profiling hypercalls log without rate limiting", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-152.html"}
+{"id": "record:XSA-151", "type": "record", "name": "x86: leak of per-domain profiling-related vcpu pointer array", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-151.html"}
+{"id": "record:XSA-150", "type": "record", "name": "x86: Long latency populate-on-demand operation is not preemptible", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-150.html"}
+{"id": "record:XSA-149", "type": "record", "name": "leak of main per-domain vcpu pointer array", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-149.html"}
+{"id": "record:XSA-148", "type": "record", "name": "x86: Uncontrolled creation of large page mappings by PV guests", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-148.html"}
+{"id": "record:XSA-147", "type": "record", "name": "arm: Race between domain destruction and memory allocation decrease", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-147.html"}
+{"id": "record:XSA-146", "type": "record", "name": "arm: various unimplemented hypercalls log without rate limiting", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-146.html"}
+{"id": "record:XSA-145", "type": "record", "name": "arm: Host crash when preempting a multicall", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-145.html"}
+{"id": "record:XSA-142", "type": "record", "name": "libxl fails to honour readonly flag on disks with qemu-xen", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-142.html"}
+{"id": "record:XSA-141", "type": "record", "name": "printk is not rate-limited in xenmem_add_to_physmap_one", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-141.html"}
+{"id": "record:XSA-140", "type": "record", "name": "QEMU leak of uninitialized heap memory in rtl8139 device model", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-140.html"}
+{"id": "record:XSA-139", "type": "record", "name": "Use after free in QEMU/Xen block unplug protocol", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-139.html"}
+{"id": "record:XSA-138", "type": "record", "name": "QEMU heap overflow flaw while processing certain ATAPI commands.", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-138.html"}
+{"id": "record:XSA-137", "type": "record", "name": "xl command line config handling stack overflow", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-137.html"}
+{"id": "record:XSA-136", "type": "record", "name": "vulnerability in the iret hypercall handler", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-136.html"}
+{"id": "record:XSA-135", "type": "record", "name": "Heap overflow in QEMU PCNET controller, allowing guest->host escape", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-135.html"}
+{"id": "record:XSA-134", "type": "record", "name": "GNTTABOP_swap_grant_ref operation misbehavior", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-134.html"}
+{"id": "record:XSA-133", "type": "record", "name": "Privilege escalation via emulated floppy disk drive", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-133.html"}
+{"id": "record:XSA-132", "type": "record", "name": "Information leak through XEN_DOMCTL_gettscinfo", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-132.html"}
+{"id": "record:XSA-131", "type": "record", "name": "Unmediated PCI register access in qemu", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-131.html"}
+{"id": "record:XSA-130", "type": "record", "name": "Guest triggerable qemu MSI-X pass-through error messages", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-130.html"}
+{"id": "record:XSA-129", "type": "record", "name": "PCI MSI mask bits inadvertently exposed to guests", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-129.html"}
+{"id": "record:XSA-128", "type": "record", "name": "Potential unintended writes to host MSI message data field via qemu", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-128.html"}
+{"id": "record:XSA-127", "type": "record", "name": "Certain domctl operations may be abused to lock up the host", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-127.html"}
+{"id": "record:XSA-126", "type": "record", "name": "Unmediated PCI command register access in qemu", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-126.html"}
+{"id": "record:XSA-125", "type": "record", "name": "Long latency MMIO mapping operations are not preemptible", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-125.html"}
+{"id": "record:XSA-124", "type": "record", "name": "Non-standard PCI device functionality may render pass-through insecure", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-124.html"}
+{"id": "record:XSA-123", "type": "record", "name": "Hypervisor memory corruption due to x86 emulator flaw", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-123.html"}
+{"id": "record:XSA-122", "type": "record", "name": "Information leak through version information hypercall", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-122.html"}
+{"id": "record:XSA-121", "type": "record", "name": "Information leak via internal x86 system device emulation", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-121.html"}
+{"id": "record:XSA-120", "type": "record", "name": "Non-maskable interrupts triggerable by guests", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-120.html"}
+{"id": "record:XSA-119", "type": "record", "name": "HVM qemu unexpectedly enabling emulated VGA graphics backends", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-119.html"}
+{"id": "record:XSA-118", "type": "record", "name": "arm: vgic: incorrect rate limiting of guest triggered logging", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-118.html"}
+{"id": "record:XSA-117", "type": "record", "name": "arm: vgic-v2: GICD_SGIR is not properly emulated", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-117.html"}
+{"id": "record:XSA-116", "type": "record", "name": "xen crash due to use after free on hvm guest teardown", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-116.html"}
+{"id": "record:XSA-115", "type": "record", "name": "xenstore watch notifications lacking permission checks", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-115.html"}
+{"id": "record:XSA-114", "type": "record", "name": "p2m lock starvation", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-114.html"}
+{"id": "record:XSA-113", "type": "record", "name": "Guest effectable page reference leak in MMU_MACHPHYS_UPDATE handling", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-113.html"}
+{"id": "record:XSA-112", "type": "record", "name": "Insufficient bounding of \"REP MOVS\" to MMIO emulated inside the hypervisor", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-112.html"}
+{"id": "record:XSA-111", "type": "record", "name": "Excessive checking in compatibility mode hypercall argument translation", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-111.html"}
+{"id": "record:XSA-110", "type": "record", "name": "Missing privilege level checks in x86 emulation of far branches", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-110.html"}
+{"id": "record:XSA-109", "type": "record", "name": "Insufficient restrictions on certain MMU update hypercalls", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-109.html"}
+{"id": "record:XSA-108", "type": "record", "name": "Improper MSR range used for x2APIC emulation", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-108.html"}
+{"id": "record:XSA-107", "type": "record", "name": "Mishandling of uninitialised FIFO-based event channel control blocks", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-107.html"}
+{"id": "record:XSA-106", "type": "record", "name": "Missing privilege level checks in x86 emulation of software interrupts", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-106.html"}
+{"id": "record:XSA-105", "type": "record", "name": "Missing privilege level checks in x86 HLT, LGDT, LIDT, and LMSW emulation", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-105.html"}
+{"id": "record:XSA-104", "type": "record", "name": "Race condition in HVMOP_track_dirty_vram", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-104.html"}
+{"id": "record:XSA-103", "type": "record", "name": "Flaw in handling unknown system register access from 64-bit userspace on ARM", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-103.html"}
+{"id": "record:XSA-102", "type": "record", "name": "Flaws in handling traps from 32-bit userspace on 64-bit ARM", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-102.html"}
+{"id": "record:XSA-101", "type": "record", "name": "information leak via gnttab_setup_table on ARM", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-101.html"}
+{"id": "record:XSA-100", "type": "record", "name": "Hypervisor heap contents leaked to guests", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-100.html"}
+{"id": "record:XSA-99", "type": "record", "name": "unexpected pitfall in xenaccess API", "tier": "Unscored (needs review)", "url": "https://xenbits.xen.org/xsa/advisory-99.html"}
+{"id": "record:XSA-98", "type": "record", "name": "insufficient permissions checks accessing guest memory on ARM", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-98.html"}
+{"id": "record:XSA-97", "type": "record", "name": "Long latency virtual-mmu operations are not preemptible", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-97.html"}
+{"id": "record:XSA-96", "type": "record", "name": "Vulnerabilities in HVM MSI injection", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-96.html"}
+{"id": "record:XSA-95", "type": "record", "name": "input handling vulnerabilities loading guest kernel on ARM", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-95.html"}
+{"id": "record:XSA-94", "type": "record", "name": "ARM hypervisor crash on guest interrupt controller access", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-94.html"}
+{"id": "record:XSA-93", "type": "record", "name": "Hardware features unintentionally exposed to guests on ARM", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-93.html"}
+{"id": "record:XSA-92", "type": "record", "name": "HVMOP_set_mem_type allows invalid P2M entries to be created", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-92.html"}
+{"id": "record:XSA-91", "type": "record", "name": "Hardware timer context is not properly context switched on ARM", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-91.html"}
+{"id": "record:XSA-90", "type": "record", "name": "Linux netback crash trying to disable due to malformed packet", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-90.html"}
+{"id": "record:XSA-89", "type": "record", "name": "HVMOP_set_mem_access is not preemptible", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-89.html"}
+{"id": "record:XSA-88", "type": "record", "name": "use-after-free in xc_cpupool_getinfo () under memory pressure", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-88.html"}
+{"id": "record:XSA-87", "type": "record", "name": "PHYSDEVOP_ {prepare,release}_msix exposed to unprivileged guests", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-87.html"}
+{"id": "record:XSA-86", "type": "record", "name": "libvchan failure handling malicious ring indexes", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-86.html"}
+{"id": "record:XSA-85", "type": "record", "name": "Off-by-one error in FLASK_AVC_CACHESTAT hypercall", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-85.html"}
+{"id": "record:XSA-84", "type": "record", "name": "integer overflow in several XSM/Flask hypercalls", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-84.html"}
+{"id": "record:XSA-83", "type": "record", "name": "Out-of-memory condition yielding memory corruption during IRQ setup", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-83.html"}
+{"id": "record:XSA-82", "type": "record", "name": "Guest triggerable AMD CPU erratum may cause host hang", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-82.html"}
+{"id": "record:XSA-80", "type": "record", "name": "IOMMU TLB flushing may be inadvertently suppressed", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-80.html"}
+{"id": "record:XSA-78", "type": "record", "name": "Insufficient TLB flushing in VT-d (iommu) code", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-78.html"}
+{"id": "record:XSA-77", "type": "record", "name": "Disaggregated domain management security status", "tier": "Unscored (needs review)", "url": "https://xenbits.xen.org/xsa/advisory-77.html"}
+{"id": "record:XSA-76", "type": "record", "name": "Hypercalls exposed to privilege rings 1 and 2 of HVM guests", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-76.html"}
+{"id": "record:XSA-75", "type": "record", "name": "Host crash due to guest VMX instruction execution", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-75.html"}
+{"id": "record:XSA-74", "type": "record", "name": "Lock order reversal between page_alloc_lock and mm_rwlock", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-74.html"}
+{"id": "record:XSA-73", "type": "record", "name": "Lock order reversal between page allocation and grant table locks", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-73.html"}
+{"id": "record:XSA-72", "type": "record", "name": "ocaml xenstored mishandles oversized message replies", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-72.html"}
+{"id": "record:XSA-71", "type": "record", "name": "qemu disk backend (qdisk) resource leak", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-71.html"}
+{"id": "record:XSA-70", "type": "record", "name": "use-after-free in libxl_list_cpupool under memory pressure", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-70.html"}
+{"id": "record:XSA-69", "type": "record", "name": "misplaced free in ocaml xc_vcpu_getaffinity stub", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-69.html"}
+{"id": "record:XSA-68", "type": "record", "name": "possible null dereference when parsing vif ratelimiting info", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-68.html"}
+{"id": "record:XSA-67", "type": "record", "name": "Information leak through outs instruction emulation", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-67.html"}
+{"id": "record:XSA-66", "type": "record", "name": "Information leak through fbld instruction emulation", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-66.html"}
+{"id": "record:XSA-65", "type": "record", "name": "qemu SCSI REPORT LUNS buffer overflow", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-65.html"}
+{"id": "record:XSA-64", "type": "record", "name": "Memory accessible by 64-bit PV guests under live migration", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-64.html"}
+{"id": "record:XSA-63", "type": "record", "name": "Information leaks through I/O instruction emulation", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-63.html"}
+{"id": "record:XSA-62", "type": "record", "name": "Information leak on AVX and/or LWP capable CPUs", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-62.html"}
+{"id": "record:XSA-61", "type": "record", "name": "libxl partially sets up HVM passthrough even with disabled iommu", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-61.html"}
+{"id": "record:XSA-60", "type": "record", "name": "Excessive time to disable caching with HVM guests with PCI passthrough", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-60.html"}
+{"id": "record:XSA-59", "type": "record", "name": "Intel VT-d Interrupt Remapping engines can be evaded by native NMI interrupts", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-59.html"}
+{"id": "record:XSA-58", "type": "record", "name": "Page reference counting error due to XSA-45/CVE-2013-1918 fixes", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-58.html"}
+{"id": "record:XSA-57", "type": "record", "name": "libxl allows guest write access to sensitive console related xenstore keys", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-57.html"}
+{"id": "record:XSA-56", "type": "record", "name": "Buffer overflow in xencontrol Python bindings affecting xend", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-56.html"}
+{"id": "record:XSA-55", "type": "record", "name": "Multiple vulnerabilities in libelf PV kernel handling", "tier": "Unscored (needs review)", "url": "https://xenbits.xen.org/xsa/advisory-55.html"}
+{"id": "record:XSA-54", "type": "record", "name": "Hypervisor crash due to missing exception recovery on XSETBV", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-54.html"}
+{"id": "record:XSA-53", "type": "record", "name": "Hypervisor crash due to missing exception recovery on XRSTOR", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-53.html"}
+{"id": "record:XSA-52", "type": "record", "name": "Information leak on XSAVE/XRSTOR capable AMD CPUs", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-52.html"}
+{"id": "record:XSA-51", "type": "record", "name": "qemu guest agent (qga) insecure file permissions", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-51.html"}
+{"id": "record:XSA-50", "type": "record", "name": "grant table hypercall acquire/release imbalance", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-50.html"}
+{"id": "record:XSA-49", "type": "record", "name": "VT-d interrupt remapping source validation flaw for bridges", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-49.html"}
+{"id": "record:XSA-48", "type": "record", "name": "qemu-nbd format-guessing due to missing format specification", "tier": "Unscored (needs review)", "url": "https://xenbits.xen.org/xsa/advisory-48.html"}
+{"id": "record:XSA-47", "type": "record", "name": "Potential use of freed memory in event channel operations", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-47.html"}
+{"id": "record:XSA-46", "type": "record", "name": "Several access permission issues with IRQs for unprivileged guests", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-46.html"}
+{"id": "record:XSA-45", "type": "record", "name": "Several long latency operations are not preemptible", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-45.html"}
+{"id": "record:XSA-44", "type": "record", "name": "Xen PV DoS vulnerability with SYSENTER", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-44.html"}
+{"id": "record:XSA-43", "type": "record", "name": "Linux pciback DoS via not rate limited log messages.", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-43.html"}
+{"id": "record:XSA-42", "type": "record", "name": "Linux kernel hits general protection if %ds is corrupt for 32-bit PVOPS.", "tier": "Unscored (needs review)", "url": "https://xenbits.xen.org/xsa/advisory-42.html"}
+{"id": "record:XSA-41", "type": "record", "name": "qemu (e1000 device driver): Buffer overflow when processing large packets", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-41.html"}
+{"id": "record:XSA-40", "type": "record", "name": "Linux stack corruption in xen_failsafe_callback for 32bit PVOPS guests.", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-40.html"}
+{"id": "record:XSA-39", "type": "record", "name": "Linux netback DoS via malicious guest ring.", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-39.html"}
+{"id": "record:XSA-38", "type": "record", "name": "oxenstored incorrect handling of certain Xenbus ring states", "tier": "Unscored (needs review)", "url": "https://xenbits.xen.org/xsa/advisory-38.html"}
+{"id": "record:XSA-37", "type": "record", "name": "Hypervisor crash due to incorrect ASSERT (debug build only)", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-37.html"}
+{"id": "record:XSA-36", "type": "record", "name": "interrupt remap entries shared and old ones not cleared on AMD IOMMUs", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-36.html"}
+{"id": "record:XSA-35", "type": "record", "name": "Nested HVM exposes host to being driven out of memory by guest", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-35.html"}
+{"id": "record:XSA-34", "type": "record", "name": "nested virtualization on 32-bit exposes host crash", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-34.html"}
+{"id": "record:XSA-33", "type": "record", "name": "VT-d interrupt remapping source validation flaw", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-33.html"}
+{"id": "record:XSA-32", "type": "record", "name": "several hypercalls do not validate input GFNs", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-32.html"}
+{"id": "record:XSA-31", "type": "record", "name": "Several memory hypercall operations allow invalid extent order values", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-31.html"}
+{"id": "record:XSA-30", "type": "record", "name": "Broken error handling in guest_physmap_mark_populate_on_demand ()", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-30.html"}
+{"id": "record:XSA-29", "type": "record", "name": "XENMEM_exchange may overwrite hypervisor memory", "tier": "Unscored (needs review)", "url": "https://xenbits.xen.org/xsa/advisory-29.html"}
+{"id": "record:XSA-28", "type": "record", "name": "HVMOP_get_mem_access crash / HVMOP_set_mem_access information leak", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-28.html"}
+{"id": "record:XSA-27", "type": "record", "name": "several HVM operations do not validate the range of their inputs", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-27.html"}
+{"id": "record:XSA-26", "type": "record", "name": "Grant table version switch list corruption vulnerability", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-26.html"}
+{"id": "record:XSA-25", "type": "record", "name": "Xen domain builder Out-of-memory due to malicious kernel/ramdisk", "tier": "Unscored (needs review)", "url": "https://xenbits.xen.org/xsa/advisory-25.html"}
+{"id": "record:XSA-24", "type": "record", "name": "Grant table hypercall infinite loop DoS vulnerability", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-24.html"}
+{"id": "record:XSA-23", "type": "record", "name": "Unhooking empty PAE entries DoS vulnerability", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-23.html"}
+{"id": "record:XSA-22", "type": "record", "name": "Memory mapping failure DoS vulnerability", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-22.html"}
+{"id": "record:XSA-21", "type": "record", "name": "pirq range check DoS vulnerability", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-21.html"}
+{"id": "record:XSA-20", "type": "record", "name": "Timer overflow DoS vulnerability", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-20.html"}
+{"id": "record:XSA-19", "type": "record", "name": "guest administrator can access qemu monitor console", "tier": "Medium", "url": "https://xenbits.xen.org/xsa/advisory-19.html"}
+{"id": "record:XSA-18", "type": "record", "name": "grant table entry swaps have inadequate bounds checking", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-18.html"}
+{"id": "record:XSA-17", "type": "record", "name": "Qemu VT100 emulation vulnerability", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-17.html"}
+{"id": "record:XSA-16", "type": "record", "name": "PHYSDEVOP_map_pirq index vulnerability", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-16.html"}
+{"id": "record:XSA-15", "type": "record", "name": "multiple TMEM hypercall vulnerabilities", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-15.html"}
+{"id": "record:XSA-14", "type": "record", "name": "XENMEM_populate_physmap DoS vulnerability", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-14.html"}
+{"id": "record:XSA-13", "type": "record", "name": "hypercall physdev_get_free_pirq vulnerability", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-13.html"}
+{"id": "record:XSA-12", "type": "record", "name": "hypercall set_debugreg vulnerability", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-12.html"}
+{"id": "record:XSA-11", "type": "record", "name": "HVM guest destroy p2m teardown host DoS vulnerability", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-11.html"}
+{"id": "record:XSA-10", "type": "record", "name": "HVM guest user mode MMIO emulation DoS vulnerability", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-10.html"}
+{"id": "record:XSA-9", "type": "record", "name": "PV guest host Denial of Service", "tier": "Unscored (needs review)", "url": "https://xenbits.xen.org/xsa/advisory-9.html"}
+{"id": "record:XSA-8", "type": "record", "name": "guest denial of service on syscall/sysenter exception generation", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-8.html"}
+{"id": "record:XSA-7", "type": "record", "name": "64-bit PV guest privilege escalation vulnerability", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-7.html"}
+{"id": "record:XSA-6", "type": "record", "name": "qemu-dm Local Privilege Escalation Vulnerability", "tier": "Critical", "url": "https://xenbits.xen.org/xsa/advisory-6.html"}
+{"id": "record:XSA-5", "type": "record", "name": "Xen DoS using IOMMU faults from PCI-passthrough guest", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-5.html"}
+{"id": "record:XSA-4", "type": "record", "name": "Xen <= 3.3 DoS due to incorrect virtual address validation", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-4.html"}
+{"id": "record:XSA-3", "type": "record", "name": "VT-d (PCI passthrough) MSI trap injection", "tier": "High", "url": "https://xenbits.xen.org/xsa/advisory-3.html"}
+{"id": "record:XSA-2", "type": "record", "name": "paravirtualised kernel image validation", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-2.html"}
+{"id": "record:XSA-1", "type": "record", "name": "Host crash due to failure to correctly validate PV kernel execution state", "tier": "Low", "url": "https://xenbits.xen.org/xsa/advisory-1.html"}
+{"id": "record:GHSA-x5gf-gfcg-g325", "type": "record", "name": "OP-TEE REE-FS AES-GCM double-fetch", "tier": "High", "url": "https://github.com/OP-TEE/optee_os/security/advisories/GHSA-x5gf-gfcg-g325"}
+{"id": "record:GHSA-m22c-7q65-5vvc", "type": "record", "name": "OP-TEE S-EL1 SPMC leaks secure-partition registers x8-x17 to normal world on FF-A direct response", "tier": "High", "url": "https://github.com/OP-TEE/optee_os/security/advisories/GHSA-m22c-7q65-5vvc"}
+{"id": "record:GHSA-54jj-33v3-rfjm", "type": "record", "name": "REE-FS TA Cache Poisoning via Unverified Shared- Library Slices", "tier": "High", "url": "https://github.com/OP-TEE/optee_os/security/advisories/GHSA-54jj-33v3-rfjm"}
+{"id": "record:GHSA-v2x3-rp8x-jxgf", "type": "record", "name": "TOCTOU in RSA signing via shared memory enables private-key oracle", "tier": "High", "url": "https://github.com/OP-TEE/optee_os/security/advisories/GHSA-v2x3-rp8x-jxgf"}
+{"id": "record:GHSA-5q7r-j8cx-5phg", "type": "record", "name": "S-EL1 Use-After-Free and Double-Free via Concurrent Session Open and Close", "tier": "Advisory (outside declared model)", "url": "https://github.com/OP-TEE/optee_os/security/advisories/GHSA-5q7r-j8cx-5phg"}
+{"id": "record:GHSA-gmqx-wv87-4wcp", "type": "record", "name": "OP-TEE OS mbedTLS RSA_NOPAD pointer underflow leads to S-EL1 core heap underwrite", "tier": "Advisory (outside declared model)", "url": "https://github.com/OP-TEE/optee_os/security/advisories/GHSA-gmqx-wv87-4wcp"}
+{"id": "record:GHSA-j8x4-j3vr-765p", "type": "record", "name": "PKCS#11 TA: C_GenerateKey creates a private object in a not-logged-in session", "tier": "Medium", "url": "https://github.com/OP-TEE/optee_os/security/advisories/GHSA-j8x4-j3vr-765p"}
+{"id": "record:GHSA-r36p-794x-62m8", "type": "record", "name": "PKCS#11: `C_CopyObject` bypasses the SO-only check, letting a non-SO client obtain a `CKA_TRUSTED` object", "tier": "High", "url": "https://github.com/OP-TEE/optee_os/security/advisories/GHSA-r36p-794x-62m8"}
+{"id": "record:GHSA-8mq2-pfpm-m236", "type": "record", "name": "TOCTOU on NS-mapped output buffer enables remote-attestation signature forgery", "tier": "Critical", "url": "https://github.com/OP-TEE/optee_os/security/advisories/GHSA-8mq2-pfpm-m236"}
+{"id": "record:GHSA-h9f6-rw7f-23pj", "type": "record", "name": "REE-FS htree recovery resets ta_ver.db and bypasses bootstrap TA rollback", "tier": "Medium", "url": "https://github.com/OP-TEE/optee_os/security/advisories/GHSA-h9f6-rw7f-23pj"}
+{"id": "record:GHSA-89fm-8mr7-gg4m", "type": "record", "name": "WasmEdge integer wrap in MemoryInstance::getSpan ()'s memory size check", "tier": "Informational", "url": "https://github.com/WasmEdge/WasmEdge/security/advisories/GHSA-89fm-8mr7-gg4m"}
+{"id": "record:GHSA-4587-w9mm-xxvh", "type": "record", "name": "OCI image load follows symlinks for `oci-layout` and `index.json` outside the extraction directory", "tier": "High", "url": "https://github.com/apple/containerization/security/advisories/GHSA-4587-w9mm-xxvh"}
+{"id": "record:GHSA-rgqp-277h-gcwj", "type": "record", "name": "`UnixType.init (path:)` uses a macOS length limit longer than the `sockaddr_un.sun_path` buffer it copies into", "tier": "Low", "url": "https://github.com/apple/containerization/security/advisories/GHSA-rgqp-277h-gcwj"}
+{"id": "record:GHSA-vgrw-36j7-r93w", "type": "record", "name": "Pulling an image by digest does not verify that the registry returned the pinned digest", "tier": "Low", "url": "https://github.com/apple/containerization/security/advisories/GHSA-vgrw-36j7-r93w"}
+{"id": "record:GHSA-g3rx-2m58-rr63", "type": "record", "name": "Unpacking a crafted image layer with an invalid length extended-attribute name crashes the unpacking process", "tier": "Informational", "url": "https://github.com/apple/containerization/security/advisories/GHSA-g3rx-2m58-rr63"}
+{"id": "record:GHSA-697p-8837-37h3", "type": "record", "name": "Unpacking a crafted image layer with a long (invalid) file name crashes the unpacking process", "tier": "Informational", "url": "https://github.com/apple/containerization/security/advisories/GHSA-697p-8837-37h3"}
+{"id": "record:GHSA-mx96-5vvg-x2mg", "type": "record", "name": "`RegistryClient` follows the `WWW-Authenticate` realm without validating its host or scheme", "tier": "Low", "url": "https://github.com/apple/containerization/security/advisories/GHSA-mx96-5vvg-x2mg"}
+{"id": "record:GHSA-5h49-6pr7-9mv4", "type": "record", "name": "`container cp` restores setuid/setgid and arbitrary ownership on the host (fchmod/fchown after the create-time 0o777 mas", "tier": "Critical", "url": "https://github.com/apple/containerization/security/advisories/GHSA-5h49-6pr7-9mv4"}
+{"id": "record:GHSA-r3h2-rgqf-9hv9", "type": "record", "name": "Loading an OCI image layout can read host files through a symlink", "tier": "High", "url": "https://github.com/apple/containerization/security/advisories/GHSA-r3h2-rgqf-9hv9"}
+{"id": "record:GHSA-f689-h8m7-3jp2", "type": "record", "name": "`ContainerizationOCI` accepts unvalidated OCI descriptor digests, enabling path traversal in the local content store", "tier": "High", "url": "https://github.com/apple/containerization/security/advisories/GHSA-f689-h8m7-3jp2"}
+{"id": "record:GHSA-x7pf-2jmj-pgcq", "type": "record", "name": "Creating a container or executing a container process can delete files outside its bundle through an unchecked id", "tier": "Unscored (needs review)", "url": "https://github.com/apple/containerization/security/advisories/GHSA-x7pf-2jmj-pgcq"}
+{"id": "record:GHSA-gwgc-gc57-mv5f", "type": "record", "name": "wasmtime-wasi-http: Guest setting many header names can result in host panic in hyper", "tier": "Informational", "url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-gwgc-gc57-mv5f"}
+{"id": "record:GHSA-w2v8-7333-jx5p", "type": "record", "name": "wasi-http p2: body writes past Content-Length fail but are still sent", "tier": "Informational", "url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-w2v8-7333-jx5p"}
+{"id": "record:GHSA-5465-gf7f-ghgp", "type": "record", "name": "Invalid roots returned from struct/array downcasts on `OwnedRooted`/`ManuallyRooted`", "tier": "Unscored (needs review)", "url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-5465-gf7f-ghgp"}
+{"id": "record:GHSA-fc7q-w4mv-833p", "type": "record", "name": "Lists of zero-sized types consume no hostcall fuel; guest can stall host", "tier": "Informational", "url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-fc7q-w4mv-833p"}
+{"id": "record:GHSA-68w3-gjjh-vrrc", "type": "record", "name": "Guest can panic host after a host resource destructor swallows a trap", "tier": "Informational", "url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-68w3-gjjh-vrrc"}
+{"id": "record:GHSA-3w86-2w25-m799", "type": "record", "name": "Call hook error in table.grow: null in non-nullable table segfaults host", "tier": "Informational", "url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-3w86-2w25-m799"}
+{"id": "record:GHSA-jhrw-5vg6-wjrr", "type": "record", "name": "wasi-http p3: guest can overflow host stack via nested BodyWithPrefix", "tier": "Informational", "url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-jhrw-5vg6-wjrr"}
+{"id": "record:GHSA-hp5q-cm98-8mcj", "type": "record", "name": "wasi-http p3: guest body shorter than content-length can end without error", "tier": "Informational", "url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-hp5q-cm98-8mcj"}
+{"id": "record:GHSA-m52w-cccm-qw7c", "type": "record", "name": "Memory corruption when a non-exported module from a component is instantiated", "tier": "High", "url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-m52w-cccm-qw7c"}
+{"id": "record:GHSA-ww46-ggg6-p7m4", "type": "record", "name": "Stale exit FP in resource.drop lets guest segfault host via call hooks", "tier": "Informational", "url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-ww46-ggg6-p7m4"}
+{"id": "record:GHSA-3cj3-hqcr-g934", "type": "record", "name": "Cross-Origin WebSocket Hijacking in Cline Hub Dashboard (`/browser` endpoint)", "tier": "Low", "url": "https://github.com/cline/cline/security/advisories/GHSA-3cj3-hqcr-g934"}
+{"id": "record:GHSA-5c57-rqjx-35g2", "type": "record", "name": "Cross-Origin WebSocket Hijack in Cline Kanban Server", "tier": "Low", "url": "https://github.com/cline/cline/security/advisories/GHSA-5c57-rqjx-35g2"}
+{"id": "record:GHSA-9ppg-jx86-fqw7", "type": "record", "name": "Unauthorized npm publish of Cline CLI cline@2.3.0 with modified postinstall script to install openclaw", "tier": "High", "url": "https://github.com/cline/cline/security/advisories/GHSA-9ppg-jx86-fqw7"}
+{"id": "record:GHSA-26rp-5m54-553x", "type": "record", "name": "Guest-request error path can cause AES-GCM nonce reuse", "tier": "Medium", "url": "https://github.com/coconut-svsm/svsm/security/advisories/GHSA-26rp-5m54-553x"}
+{"id": "record:GHSA-rhrr-hf9x-p96j", "type": "record", "name": "ISA-range validation path can expose uncleared SVSM memory to lower VMPL1/2/3", "tier": "Medium", "url": "https://github.com/coconut-svsm/svsm/security/advisories/GHSA-rhrr-hf9x-p96j"}
+{"id": "record:GHSA-84rc-2q4r-45pc", "type": "record", "name": "image-rs: zip-slip-class arbitrary file write via absolute entry path in hardlink fallback", "tier": "Critical", "url": "https://github.com/confidential-containers/guest-components/security/advisories/GHSA-84rc-2q4r-45pc"}
+{"id": "record:GHSA-8647-2jxj-p2rc", "type": "record", "name": "containerd: daemon crash when pulling an image with a crafted Content-Length header", "tier": "Informational", "url": "https://github.com/containerd/containerd/security/advisories/GHSA-8647-2jxj-p2rc"}
+{"id": "record:GHSA-vwhp-8p66-mq4f", "type": "record", "name": "containerd: daemon crash when processing an image manifest with a malformed digest", "tier": "Informational", "url": "https://github.com/containerd/containerd/security/advisories/GHSA-vwhp-8p66-mq4f"}
+{"id": "record:GHSA-5p7c-hggf-c748", "type": "record", "name": "containerd CRI plugin: mount and snapshot leak when container checkpoint restore fails", "tier": "High", "url": "https://github.com/containerd/containerd/security/advisories/GHSA-5p7c-hggf-c748"}
+{"id": "record:GHSA-p7v4-vr35-mj6f", "type": "record", "name": "containerd CRI plugin: Checkpoint restore bypasses destination security context", "tier": "Medium", "url": "https://github.com/containerd/containerd/security/advisories/GHSA-p7v4-vr35-mj6f"}
+{"id": "record:GHSA-33vj-92qq-66hc", "type": "record", "name": "CDI annotation smuggling during CRI checkpoint restore", "tier": "High", "url": "https://github.com/containerd/containerd/security/advisories/GHSA-33vj-92qq-66hc"}
+{"id": "record:GHSA-xhf5-7wjv-pqxp", "type": "record", "name": "containerd CRI — image-config LABEL flows to host-root command execution from an image pull", "tier": "Critical", "url": "https://github.com/containerd/containerd/security/advisories/GHSA-xhf5-7wjv-pqxp"}
+{"id": "record:GHSA-7jxh-36q5-gcqv", "type": "record", "name": "containerd CRI plugin: Unbounded I/O draining in ExecSync causes node-level denial of service", "tier": "Medium", "url": "https://github.com/containerd/containerd/security/advisories/GHSA-7jxh-36q5-gcqv"}
+{"id": "record:GHSA-cvxm-645q-p574", "type": "record", "name": "CRI checkpoint import allows local image tag poisoning", "tier": "High", "url": "https://github.com/containerd/containerd/security/advisories/GHSA-cvxm-645q-p574"}
+{"id": "record:GHSA-rgh6-rfwx-v388", "type": "record", "name": "Arbitrary host file read via symlink following in CRI checkpoint restore", "tier": "High", "url": "https://github.com/containerd/containerd/security/advisories/GHSA-rgh6-rfwx-v388"}
+{"id": "record:GHSA-rp3h-jf77-q9p4", "type": "record", "name": "Unpack DoS via repeated opaque whiteouts", "tier": "Low", "url": "https://github.com/containerd/containerd/security/advisories/GHSA-rp3h-jf77-q9p4"}
+{"id": "record:GHSA-pxhw-h44j-8pfx", "type": "record", "name": "CVE-2026-87766: Sandbox escape: symlink traversal via /oldroot allows writing files outside sandbox during setup", "tier": "Critical", "url": "https://github.com/containers/bubblewrap/security/advisories/GHSA-pxhw-h44j-8pfx"}
+{"id": "record:GHSA-xq78-7hw4-5jvp", "type": "record", "name": "CVE-2026-41163: Privilege escalation in setuid mode via ptrace", "tier": "Critical", "url": "https://github.com/containers/bubblewrap/security/advisories/GHSA-xq78-7hw4-5jvp"}
+{"id": "record:GHSA-j2qp-rvxj-43vj", "type": "record", "name": "CVE-2020-5291: Privilege escalation in setuid mode via user namespaces", "tier": "Critical", "url": "https://github.com/containers/bubblewrap/security/advisories/GHSA-j2qp-rvxj-43vj"}
+{"id": "record:GHSA-p436-gjf2-799p", "type": "record", "name": "CLI plugins uncontrolled search path element local privilege escalation on Windows", "tier": "Critical", "url": "https://github.com/docker/cli/security/advisories/GHSA-p436-gjf2-799p"}
+{"id": "record:GHSA-99pg-grm5-qq3v", "type": "record", "name": "Docker CLI leaks private registry credentials to registry-1.docker.io", "tier": "High", "url": "https://github.com/docker/cli/security/advisories/GHSA-99pg-grm5-qq3v"}
+{"id": "record:GHSA-48ww-rqpp-2mgm", "type": "record", "name": "Guest access to Firecracker process memory after a failed memory discard", "tier": "High", "url": "https://github.com/firecracker-microvm/firecracker/security/advisories/GHSA-48ww-rqpp-2mgm"}
+{"id": "record:GHSA-776c-mpj7-jm3r", "type": "record", "name": "Out-of-bounds Write in Firecracker virtio-pci Transport", "tier": "Low", "url": "https://github.com/firecracker-microvm/firecracker/security/advisories/GHSA-776c-mpj7-jm3r"}
+{"id": "record:GHSA-36j2-f825-qvgc", "type": "record", "name": "Arbitrary Host File Overwrite via Symlink in Firecracker Jailer", "tier": "High", "url": "https://github.com/firecracker-microvm/firecracker/security/advisories/GHSA-36j2-f825-qvgc"}
+{"id": "record:GHSA-p4mw-6jfq-r82r", "type": "record", "name": "CVE-2026-133842: flatpak-system-helper extra-data privilege escalation if canonicalizing permissions fails with EMFILE", "tier": "Critical", "url": "https://github.com/flatpak/flatpak/security/advisories/GHSA-p4mw-6jfq-r82r"}
+{"id": "record:GHSA-5jrj-948r-2wx6", "type": "record", "name": "CVE-2026-133845: Sandbox escape via fd conflict in flatpak-portal Spawn ()", "tier": "Critical", "url": "https://github.com/flatpak/flatpak/security/advisories/GHSA-5jrj-948r-2wx6"}
+{"id": "record:GHSA-f3p8-vr7v-gxf2", "type": "record", "name": "CVE-2026-97029: Sandboxed app can signal unsandboxed processes in the same process group", "tier": "Medium", "url": "https://github.com/flatpak/flatpak/security/advisories/GHSA-f3p8-vr7v-gxf2"}
+{"id": "record:GHSA-7rvf-rqr3-43j4", "type": "record", "name": "CVE-2026-97025: World-readable OCI token in system-helper cache path", "tier": "Medium", "url": "https://github.com/flatpak/flatpak/security/advisories/GHSA-7rvf-rqr3-43j4"}
+{"id": "record:GHSA-8xgq-v545-vgvf", "type": "record", "name": "CVE-2026-97024: Arbitrary write in root context from path traversal attack on \"files/etc\" in deploy directories", "tier": "High", "url": "https://github.com/flatpak/flatpak/security/advisories/GHSA-8xgq-v545-vgvf"}
+{"id": "record:GHSA-5p67-xh8x-rq54", "type": "record", "name": "CVE-2026-97023: Arbitrary file deletion in root context from path traversal attack on \"export/bin\" in deploy directories", "tier": "High", "url": "https://github.com/flatpak/flatpak/security/advisories/GHSA-5p67-xh8x-rq54"}
+{"id": "record:GHSA-r9w3-qx54-qvc8", "type": "record", "name": "CVE-2026-97026: World-writable temporary child repositories in system-helper cache path if umask allows it", "tier": "Medium", "url": "https://github.com/flatpak/flatpak/security/advisories/GHSA-r9w3-qx54-qvc8"}
+{"id": "record:GHSA-8qxj-x646-phcm", "type": "record", "name": "CVE-2026-96276: Arbitrary write in host context via `flatpak build-init`", "tier": "Unscored (needs review)", "url": "https://github.com/flatpak/flatpak/security/advisories/GHSA-8qxj-x646-phcm"}
+{"id": "record:GHSA-v2gw-v9h5-9q4x", "type": "record", "name": "CVE-2026-92162: Path traversal via unvalidated \"arch\" parameter in DeployAppstream", "tier": "High", "url": "https://github.com/flatpak/flatpak/security/advisories/GHSA-v2gw-v9h5-9q4x"}
+{"id": "record:GHSA-q4gr-vc25-57m5", "type": "record", "name": "CVE-2026-96281: Unprivileged active user can bypass anti-downgrade checks for system apps/runtimes", "tier": "Medium", "url": "https://github.com/flatpak/flatpak/security/advisories/GHSA-q4gr-vc25-57m5"}
+{"id": "record:GHSA-5m92-c948-f33w", "type": "record", "name": "Host process denial of service via unchecked ELF program-header arithmetic", "tier": "Low", "url": "https://github.com/hyperlight-dev/hyperlight/security/advisories/GHSA-5m92-c948-f33w"}
+{"id": "record:GHSA-hjjf-cq78-fj3h", "type": "record", "name": "Firecracker adapter exposes read only block volumes as writable virtual devices", "tier": "High", "url": "https://github.com/kata-containers/kata-containers/security/advisories/GHSA-hjjf-cq78-fj3h"}
+{"id": "record:GHSA-37rf-pj8c-g5g3", "type": "record", "name": "Unintended host and guest changes due to permissive annotation allowlist", "tier": "Medium", "url": "https://github.com/kata-containers/kata-containers/security/advisories/GHSA-37rf-pj8c-g5g3"}
+{"id": "record:GHSA-7fhf-v3p3-rp56", "type": "record", "name": "Untrusted pod annotation bind-mounts any host path into the Kata guest, bypassing the operator allowlist", "tier": "High", "url": "https://github.com/kata-containers/kata-containers/security/advisories/GHSA-7fhf-v3p3-rp56"}
+{"id": "record:GHSA-fmg6-v47x-52wr", "type": "record", "name": "generated policy allows mounting attacker-chosen guest paths to specific locations", "tier": "Low", "url": "https://github.com/kata-containers/kata-containers/security/advisories/GHSA-fmg6-v47x-52wr"}
+{"id": "record:GHSA-fgm4-mv68-h344", "type": "record", "name": "Dragonball: missing length validation in virtio-blk allows guest-to-host VM escape", "tier": "Critical", "url": "https://github.com/kata-containers/kata-containers/security/advisories/GHSA-fgm4-mv68-h344"}
+{"id": "record:GHSA-ppr3-83x7-g97w", "type": "record", "name": "dragonball: guest-to-host escape through out-of-bounds memory access in several virtio drivers", "tier": "Critical", "url": "https://github.com/kata-containers/kata-containers/security/advisories/GHSA-ppr3-83x7-g97w"}
+{"id": "record:GHSA-h8jv-63p2-496x", "type": "record", "name": "kata-agent mem-agent ttRPC methods are not subject to agent-policy enforcement, letting an untrusted host tamper with co", "tier": "Medium", "url": "https://github.com/kata-containers/kata-containers/security/advisories/GHSA-h8jv-63p2-496x"}
+{"id": "record:GHSA-mp2j-xm59-qfgw", "type": "record", "name": "Config Path Annotation Arbitrary File Loading", "tier": "High", "url": "https://github.com/kata-containers/kata-containers/security/advisories/GHSA-mp2j-xm59-qfgw"}
+{"id": "record:GHSA-2gv2-cffp-j227", "type": "record", "name": "runtime-rs: Guest-root to host-root escape via virtiofs", "tier": "Critical", "url": "https://github.com/kata-containers/kata-containers/security/advisories/GHSA-2gv2-cffp-j227"}
+{"id": "record:GHSA-958x-8rq9-832p", "type": "record", "name": "dragonball: OOB write by privileged guest in virtio-pci transport", "tier": "Low", "url": "https://github.com/kata-containers/kata-containers/security/advisories/GHSA-958x-8rq9-832p"}
+{"id": "record:GHSA-gr75-jv2w-4656", "type": "record", "name": "Path traversal and sandbox escape in LangChain file-search middleware and loaders", "tier": "High", "url": "https://github.com/langchain-ai/langchain/security/advisories/GHSA-gr75-jv2w-4656"}
+{"id": "record:GHSA-pjwx-r37v-7724", "type": "record", "name": "Unsafe deserialization of attacker-controlled LangChain objects through overly broad `load ()` allowlists", "tier": "Low", "url": "https://github.com/langchain-ai/langchain/security/advisories/GHSA-pjwx-r37v-7724"}
+{"id": "record:GHSA-r7w7-9xr2-qq2r", "type": "record", "name": "Image token counting SSRF protection can be bypassed via DNS rebinding", "tier": "High", "url": "https://github.com/langchain-ai/langchain/security/advisories/GHSA-r7w7-9xr2-qq2r"}
+{"id": "record:GHSA-926x-3r5x-gfhw", "type": "record", "name": "Incomplete f-string validation in prompt templates", "tier": "Low", "url": "https://github.com/langchain-ai/langchain/security/advisories/GHSA-926x-3r5x-gfhw"}
+{"id": "record:GHSA-qh6h-p6c9-ff54", "type": "record", "name": "Path traversal in legacy `load_prompt` functions in `langchain-core` (CWE-22)", "tier": "High", "url": "https://github.com/langchain-ai/langchain/security/advisories/GHSA-qh6h-p6c9-ff54"}
+{"id": "record:GHSA-fv5p-p927-qmxr", "type": "record", "name": "HTMLHeaderTextSplitter.split_text_from_url SSRF Redirect Bypass", "tier": "High", "url": "https://github.com/langchain-ai/langchain/security/advisories/GHSA-fv5p-p927-qmxr"}
+{"id": "record:GHSA-2g6r-c272-w58r", "type": "record", "name": "SSRF via image_url token counting in ChatOpenAI.get_num_tokens_from_messages", "tier": "High", "url": "https://github.com/langchain-ai/langchain/security/advisories/GHSA-2g6r-c272-w58r"}
+{"id": "record:GHSA-c67j-w6g6-q2cm", "type": "record", "name": "LangChain serialization injection vulnerability enables secret extraction in dumps/loads APIs", "tier": "High", "url": "https://github.com/langchain-ai/langchain/security/advisories/GHSA-c67j-w6g6-q2cm"}
+{"id": "record:GHSA-6qv9-48xg-fc7f", "type": "record", "name": "Template Injection via Attribute Access in Prompt Templates", "tier": "High", "url": "https://github.com/langchain-ai/langchain/security/advisories/GHSA-6qv9-48xg-fc7f"}
+{"id": "record:GHSA-63p9-v6jg-fvvp", "type": "record", "name": "Guest API answers a connection as another instance after a pid is reused", "tier": "Medium", "url": "https://github.com/lxc/incus/security/advisories/GHSA-63p9-v6jg-fvvp"}
+{"id": "record:GHSA-hw96-p258-g4jg", "type": "record", "name": "Instance and image environment variables reach the root container start helper", "tier": "Unscored (needs review)", "url": "https://github.com/lxc/incus/security/advisories/GHSA-hw96-p258-g4jg"}
+{"id": "record:GHSA-58vc-fxv9-grp7", "type": "record", "name": "Line breaks in instance configuration inject liblxc directives and run host commands", "tier": "High", "url": "https://github.com/lxc/incus/security/advisories/GHSA-58vc-fxv9-grp7"}
+{"id": "record:GHSA-wxrh-h92w-7p77", "type": "record", "name": "Restricted clients can make QEMU read arbitrary host files through SMBIOS type 11 keys", "tier": "High", "url": "https://github.com/lxc/incus/security/advisories/GHSA-wxrh-h92w-7p77"}
+{"id": "record:GHSA-92jx-73cc-wf5v", "type": "record", "name": "Bucket GET and bucket list disclose default-project bucket S3 keys to clients of projects inheriting them (incomplete fi", "tier": "High", "url": "https://github.com/lxc/incus/security/advisories/GHSA-92jx-73cc-wf5v"}
+{"id": "record:GHSA-48vp-j46r-q79m", "type": "record", "name": "Instances can intercept and deny a neighbour's traffic despite security.mac_filtering", "tier": "High", "url": "https://github.com/lxc/incus/security/advisories/GHSA-48vp-j46r-q79m"}
+{"id": "record:GHSA-992p-fqxp-43w6", "type": "record", "name": "Restricted project users can mount data over any host path through an optimized ZFS import", "tier": "High", "url": "https://github.com/lxc/incus/security/advisories/GHSA-992p-fqxp-43w6"}
+{"id": "record:GHSA-xw8w-vwh3-9w5v", "type": "record", "name": "Restricted project users can read and write host devices through the file transfer API", "tier": "High", "url": "https://github.com/lxc/incus/security/advisories/GHSA-xw8w-vwh3-9w5v"}
+{"id": "record:GHSA-gg58-ppxh-6h48", "type": "record", "name": "Backup import accepts a snapshot named `..`, deleting other projects' instance snapshots on directory pools", "tier": "High", "url": "https://github.com/lxc/incus/security/advisories/GHSA-gg58-ppxh-6h48"}
+{"id": "record:GHSA-6g98-m9m8-cggj", "type": "record", "name": "Restricted project users can write into other projects' instances and delete host files through a symlink in a btrfs opt", "tier": "High", "url": "https://github.com/lxc/incus/security/advisories/GHSA-6g98-m9m8-cggj"}
+{"id": "record:GHSA-4xwm-pr6h-55r8", "type": "record", "name": "Untrusted pointer dereference in the LXC command socket handler", "tier": "High", "url": "https://github.com/lxc/lxc/security/advisories/GHSA-4xwm-pr6h-55r8"}
+{"id": "record:GHSA-r23j-58gg-pjjc", "type": "record", "name": "lxc-copy host-context hostname update follows symlink", "tier": "High", "url": "https://github.com/lxc/lxc/security/advisories/GHSA-r23j-58gg-pjjc"}
+{"id": "record:GHSA-3m9j-g9gc-vcvq", "type": "record", "name": "OVS port deletion authorization bypass in lxc-user-nic", "tier": "Medium", "url": "https://github.com/lxc/lxc/security/advisories/GHSA-3m9j-g9gc-vcvq"}
+{"id": "record:GHSA-2fqp-xg6f-v7gj", "type": "record", "name": "Possible panic from Git source resolver", "tier": "Low", "url": "https://github.com/moby/buildkit/security/advisories/GHSA-2fqp-xg6f-v7gj"}
+{"id": "record:GHSA-w26x-xg27-7qjc", "type": "record", "name": "Malicious client could set xattr value outside of BuildKit state directory", "tier": "Unscored (needs review)", "url": "https://github.com/moby/buildkit/security/advisories/GHSA-w26x-xg27-7qjc"}
+{"id": "record:GHSA-66hf-6vf5-87hc", "type": "record", "name": "Crafted Git build source can bypass certain policy validation", "tier": "Low", "url": "https://github.com/moby/buildkit/security/advisories/GHSA-66hf-6vf5-87hc"}
+{"id": "record:GHSA-mgqf-486f-49vp", "type": "record", "name": "Oversized Dockerfile or .dockerignore can exhaust buildkitd memory", "tier": "Low", "url": "https://github.com/moby/buildkit/security/advisories/GHSA-mgqf-486f-49vp"}
+{"id": "record:GHSA-cv6p-7w7g-xjwq", "type": "record", "name": "Malformed MergeOp can crash the BuildKit daemon", "tier": "Informational", "url": "https://github.com/moby/buildkit/security/advisories/GHSA-cv6p-7w7g-xjwq"}
+{"id": "record:GHSA-fjj4-h6vf-m9hj", "type": "record", "name": "Malformed LLB file operation can crash buildkitd", "tier": "Low", "url": "https://github.com/moby/buildkit/security/advisories/GHSA-fjj4-h6vf-m9hj"}
+{"id": "record:GHSA-9728-qjrv-2xh2", "type": "record", "name": "BuildKit improperly handles special files in build snapshots", "tier": "High", "url": "https://github.com/moby/buildkit/security/advisories/GHSA-9728-qjrv-2xh2"}
+{"id": "record:GHSA-4hgw-qrhw-fhg8", "type": "record", "name": "A malicious frontend can cause a daemon panic", "tier": "Informational", "url": "https://github.com/moby/buildkit/security/advisories/GHSA-4hgw-qrhw-fhg8"}
+{"id": "record:GHSA-f2v9-hprr-32q3", "type": "record", "name": "Cache poisoning via unvalidated image layer DiffIDs", "tier": "High", "url": "https://github.com/moby/buildkit/security/advisories/GHSA-f2v9-hprr-32q3"}
+{"id": "record:GHSA-p3rc-w3hc-pqvv", "type": "record", "name": "Container blob cache can accept unverified content", "tier": "Medium", "url": "https://github.com/moby/buildkit/security/advisories/GHSA-p3rc-w3hc-pqvv"}
+{"id": "record:GHSA-6jhp-7446-hf7f", "type": "record", "name": "iptables rules for overlay-network encryption are not reinstalled after a firewalld reload", "tier": "Low", "url": "https://github.com/moby/moby/security/advisories/GHSA-6jhp-7446-hf7f"}
+{"id": "record:GHSA-7cfq-22r6-qp73", "type": "record", "name": "Docker Engine insecure-registry fallback via malicious DNS responses", "tier": "Medium", "url": "https://github.com/moby/moby/security/advisories/GHSA-7cfq-22r6-qp73"}
+{"id": "record:GHSA-6m9p-4h64-m6vh", "type": "record", "name": "Blind VXLAN injection into encrypted overlay networks from cluster peer", "tier": "High", "url": "https://github.com/moby/moby/security/advisories/GHSA-6m9p-4h64-m6vh"}
+{"id": "record:GHSA-rg2x-37c3-w2rh", "type": "record", "name": "Race condition in docker cp allows bind mount redirection to host path", "tier": "High", "url": "https://github.com/moby/moby/security/advisories/GHSA-rg2x-37c3-w2rh"}
+{"id": "record:GHSA-vp62-88p7-qqf5", "type": "record", "name": "Race condition in docker cp allows creation of arbitrary empty files on the host via symlink swap", "tier": "Medium", "url": "https://github.com/moby/moby/security/advisories/GHSA-vp62-88p7-qqf5"}
+{"id": "record:GHSA-x86f-5xw2-fm2r", "type": "record", "name": "`PUT /containers/ {id}/archive` executes container binary on the host", "tier": "High", "url": "https://github.com/moby/moby/security/advisories/GHSA-x86f-5xw2-fm2r"}
+{"id": "record:GHSA-pxq6-2prw-chj9", "type": "record", "name": "Off-by-one error in plugin privilege validation", "tier": "Low", "url": "https://github.com/moby/moby/security/advisories/GHSA-pxq6-2prw-chj9"}
+{"id": "record:GHSA-x744-4wpc-v9h2", "type": "record", "name": "AuthZ plugin bypass with oversized request body", "tier": "Medium", "url": "https://github.com/moby/moby/security/advisories/GHSA-x744-4wpc-v9h2"}
+{"id": "record:GHSA-x4rx-4gw3-53p4", "type": "record", "name": "Firewalld reload makes published container ports accessible from remote hosts", "tier": "Unscored (needs review)", "url": "https://github.com/moby/moby/security/advisories/GHSA-x4rx-4gw3-53p4"}
+{"id": "record:GHSA-4vq8-7jfc-9cvp", "type": "record", "name": "Firewalld reload removes bridge network isolation", "tier": "Medium", "url": "https://github.com/moby/moby/security/advisories/GHSA-4vq8-7jfc-9cvp"}
+{"id": "record:GHSA-hv7x-73r7-c6pf", "type": "record", "name": "mcp-server-fetch read_capped bypasses 5 MiB cap on zero-output streams", "tier": "Low", "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-hv7x-73r7-c6pf"}
+{"id": "record:GHSA-33p6-82cm-6c2c", "type": "record", "name": "mcp-server-git executes a nested submodule transport helper through git_add", "tier": "High", "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-33p6-82cm-6c2c"}
+{"id": "record:GHSA-j4hr-p3xr-v32q", "type": "record", "name": "mcp-server-git: a repository's config-based hooks (Git 2.54+) run a program on git_status despite the hook hardening", "tier": "Low", "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-j4hr-p3xr-v32q"}
+{"id": "record:GHSA-f3r7-67gq-3pp6", "type": "record", "name": "Configured Git repository root can be retargeted through a symlink", "tier": "High", "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-f3r7-67gq-3pp6"}
+{"id": "record:GHSA-p8rj-2xm4-cpcj", "type": "record", "name": "git_merge deletes uncommitted and ignored files in a submodule it replaces", "tier": "High", "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-p8rj-2xm4-cpcj"}
+{"id": "record:GHSA-6g9w-qjjm-36hh", "type": "record", "name": "mcp-server-git: --repository refusals leak where outside symlinks point", "tier": "High", "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-6g9w-qjjm-36hh"}
+{"id": "record:GHSA-ggc4-rvqq-2xjh", "type": "record", "name": "fetch: robots.txt is ignored when it starts with a UTF-8 BOM", "tier": "Unscored (needs review)", "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-ggc4-rvqq-2xjh"}
+{"id": "record:GHSA-m4f6-xq5r-g74q", "type": "record", "name": "fetch: punycode charset in Content-Type hangs the server for 16 min", "tier": "Informational", "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-m4f6-xq5r-g74q"}
+{"id": "record:GHSA-8qfg-5898-h84g", "type": "record", "name": "memory: refreshLock symlink race touches any file the server user owns", "tier": "High", "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-8qfg-5898-h84g"}
+{"id": "record:GHSA-6ffx-f875-85xq", "type": "record", "name": "filesystem: symlink errors leak existence and real paths of outside files", "tier": "High", "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-6ffx-f875-85xq"}
+{"id": "record:GHSA-892g-7hjg-m9qv", "type": "record", "name": "Script Execution in the n8n Assistant Browser Tools", "tier": "Unscored (needs review)", "url": "https://github.com/n8n-io/n8n/security/advisories/GHSA-892g-7hjg-m9qv"}
+{"id": "record:GHSA-3gj2-h35g-8228", "type": "record", "name": "n8n Assistant Browser Wait Tool Runs Agent-Supplied JavaScript on Approved Sites", "tier": "Unscored (needs review)", "url": "https://github.com/n8n-io/n8n/security/advisories/GHSA-3gj2-h35g-8228"}
+{"id": "record:GHSA-crff-57pm-j5ph", "type": "record", "name": "Stored Cross-Site Scripting via Credential Field Expressions in the Editor", "tier": "Unscored (needs review)", "url": "https://github.com/n8n-io/n8n/security/advisories/GHSA-crff-57pm-j5ph"}
+{"id": "record:GHSA-3jgj-pgcx-f7g2", "type": "record", "name": "Padding Oracle in the OAuth Credential Callback Exposes Data Encrypted With the Instance Key", "tier": "High", "url": "https://github.com/n8n-io/n8n/security/advisories/GHSA-3jgj-pgcx-f7g2"}
+{"id": "record:GHSA-fjj8-gr6h-jqvj", "type": "record", "name": "Node Icon Endpoint Serves Non-Icon Files From Node Packages", "tier": "Unscored (needs review)", "url": "https://github.com/n8n-io/n8n/security/advisories/GHSA-fjj8-gr6h-jqvj"}
+{"id": "record:GHSA-hgrm-32rp-xj83", "type": "record", "name": "Chat Trigger Node Accepts Unauthenticated Messages to Private Chats in Test Mode", "tier": "Low", "url": "https://github.com/n8n-io/n8n/security/advisories/GHSA-hgrm-32rp-xj83"}
+{"id": "record:GHSA-2hp6-wg77-qcr7", "type": "record", "name": "Source Control Pull Follows Repository Symbolic Links and Writes Files Outside Its Folder", "tier": "High", "url": "https://github.com/n8n-io/n8n/security/advisories/GHSA-2hp6-wg77-qcr7"}
+{"id": "record:GHSA-w6f8-8qh4-h3j4", "type": "record", "name": "Expression Sandbox Escape Allows Code Execution in the Main Process", "tier": "High", "url": "https://github.com/n8n-io/n8n/security/advisories/GHSA-w6f8-8qh4-h3j4"}
+{"id": "record:GHSA-g45f-rmpv-24vc", "type": "record", "name": "Chroma Vector Store Node Gives Members Access to the Host's Chroma Cloud Account", "tier": "High", "url": "https://github.com/n8n-io/n8n/security/advisories/GHSA-g45f-rmpv-24vc"}
+{"id": "record:GHSA-rqx8-m8xf-23ff", "type": "record", "name": "Execution Data Redaction Sends Unredacted Node Errors to the Editor", "tier": "Low", "url": "https://github.com/n8n-io/n8n/security/advisories/GHSA-rqx8-m8xf-23ff"}
+{"id": "record:GHSA-w5fx-fh39-j5rw", "type": "record", "name": "Sandbox bypass due to bug in path configuration logic", "tier": "Low", "url": "https://github.com/openai/codex/security/advisories/GHSA-w5fx-fh39-j5rw"}
+{"id": "record:GHSA-xjvp-4fhw-gc47", "type": "record", "name": "malicious image with /dev symlink can trigger limited host filesystem integrity violations", "tier": "Medium", "url": "https://github.com/opencontainers/runc/security/advisories/GHSA-xjvp-4fhw-gc47"}
+{"id": "record:GHSA-qw9x-cqr3-wc7r", "type": "record", "name": "container escape with malicious config due to /dev/console mount and related races", "tier": "High", "url": "https://github.com/opencontainers/runc/security/advisories/GHSA-qw9x-cqr3-wc7r"}
+{"id": "record:GHSA-cgrx-mc8f-2prm", "type": "record", "name": "container escape and denial of service due to arbitrary write gadgets and procfs write redirects", "tier": "Critical", "url": "https://github.com/opencontainers/runc/security/advisories/GHSA-cgrx-mc8f-2prm"}
+{"id": "record:GHSA-9493-h29p-rfm2", "type": "record", "name": "container escape via \"masked path\" abuse due to mount race conditions", "tier": "Critical", "url": "https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2"}
+{"id": "record:GHSA-jfvp-7x6p-h2pv", "type": "record", "name": "runc can be tricked into creating empty files/directories on the host", "tier": "Medium", "url": "https://github.com/opencontainers/runc/security/advisories/GHSA-jfvp-7x6p-h2pv"}
+{"id": "record:GHSA-xr7r-f8xq-vfvv", "type": "record", "name": "several container breakouts due to internally leaked fds", "tier": "Critical", "url": "https://github.com/opencontainers/runc/security/advisories/GHSA-xr7r-f8xq-vfvv"}
+{"id": "record:GHSA-g2j6-57v7-gm8c", "type": "record", "name": "AppArmor/SELinux bypass with symlinked /proc", "tier": "Medium", "url": "https://github.com/opencontainers/runc/security/advisories/GHSA-g2j6-57v7-gm8c"}
+{"id": "record:GHSA-m8cg-xc2p-r3fc", "type": "record", "name": "rootless: `/sys/fs/cgroup` is writable when cgroupns isn't unshared", "tier": "Low", "url": "https://github.com/opencontainers/runc/security/advisories/GHSA-m8cg-xc2p-r3fc"}
+{"id": "record:GHSA-f3fp-gc8g-vw66", "type": "record", "name": "Default inheritable capabilities for linux container should be empty", "tier": "Critical", "url": "https://github.com/opencontainers/runc/security/advisories/GHSA-f3fp-gc8g-vw66"}
+{"id": "record:GHSA-v95c-p5hm-xq8f", "type": "record", "name": "Overflow in netlink bytemsg length field allows attacker to override netlink-based container configuration", "tier": "High", "url": "https://github.com/opencontainers/runc/security/advisories/GHSA-v95c-p5hm-xq8f"}
+{"id": "record:GHSA-cpr6-5fw2-32xx", "type": "record", "name": "Buffer OOB in _parse_quote", "tier": "Advisory (outside declared model)", "url": "https://github.com/openenclave/openenclave/security/advisories/GHSA-cpr6-5fw2-32xx"}
+{"id": "record:GHSA-q9pg-wm9q-9944", "type": "record", "name": "Missing sanitization of primitive Boolean data type", "tier": "Low", "url": "https://github.com/openenclave/openenclave/security/advisories/GHSA-q9pg-wm9q-9944"}
+{"id": "record:GHSA-5gfr-m6mx-p5w4", "type": "record", "name": "Improper sanitization of MXCSR and RFLAGS", "tier": "Low", "url": "https://github.com/openenclave/openenclave/security/advisories/GHSA-5gfr-m6mx-p5w4"}
+{"id": "record:GHSA-v3vm-9h66-wm76", "type": "record", "name": "Intel Processor Stale Data Read from Legacy xAPIC", "tier": "Medium", "url": "https://github.com/openenclave/openenclave/security/advisories/GHSA-v3vm-9h66-wm76"}
+{"id": "record:GHSA-wm9w-8857-8fgj", "type": "record", "name": "Intel Processor MMIO Stale Data Vulnerabilities", "tier": "Medium", "url": "https://github.com/openenclave/openenclave/security/advisories/GHSA-wm9w-8857-8fgj"}
+{"id": "record:GHSA-mj87-466f-jq42", "type": "record", "name": "Open Enclave SDK Elevation of Privilege Vulnerability", "tier": "High", "url": "https://github.com/openenclave/openenclave/security/advisories/GHSA-mj87-466f-jq42"}
+{"id": "record:GHSA-525h-wxcc-f66m", "type": "record", "name": "Socket syscalls can leak enclave memory contents", "tier": "Medium", "url": "https://github.com/openenclave/openenclave/security/advisories/GHSA-525h-wxcc-f66m"}
+{"id": "record:GHSA-7wjx-wcwg-w999", "type": "record", "name": "x87 FPU operations in enclaves are vulnerable to ABI poisoning", "tier": "Medium", "url": "https://github.com/openenclave/openenclave/security/advisories/GHSA-7wjx-wcwg-w999"}
+{"id": "record:GHSA-8934-g2pr-x6cg", "type": "record", "name": "Intel SGX Load Value Injection (LVI) vulnerability", "tier": "Medium", "url": "https://github.com/openenclave/openenclave/security/advisories/GHSA-8934-g2pr-x6cg"}
+{"id": "record:GHSA-mg2p-657r-46cj", "type": "record", "name": "Enclave heap memory disclosure vulnerability", "tier": "Unscored (needs review)", "url": "https://github.com/openenclave/openenclave/security/advisories/GHSA-mg2p-657r-46cj"}
+{"id": "record:GHSA-5h3f-q97h-ccvc", "type": "record", "name": "NodeVM custom resolution bypasses external path boundaries", "tier": "Medium", "url": "https://github.com/patriksimek/vm2/security/advisories/GHSA-5h3f-q97h-ccvc"}
+{"id": "record:GHSA-2v2p-6j97-cjg9", "type": "record", "name": "Host Promise rejection from an exposed constructor can terminate the vm2 host process", "tier": "High", "url": "https://github.com/patriksimek/vm2/security/advisories/GHSA-2v2p-6j97-cjg9"}
+{"id": "record:GHSA-489w-w794-jq94", "type": "record", "name": "NodeVM zlib Buffers expose pooled host memory across the VM boundary", "tier": "High", "url": "https://github.com/patriksimek/vm2/security/advisories/GHSA-489w-w794-jq94"}
+{"id": "record:GHSA-j89j-5m6r-cr2q", "type": "record", "name": "Sandbox escape to host RCE via nullish this-receiver on non-strict host function", "tier": "Critical", "url": "https://github.com/patriksimek/vm2/security/advisories/GHSA-j89j-5m6r-cr2q"}
+{"id": "record:GHSA-x3v6-43hc-82mc", "type": "record", "name": "NodeVM crypto sanitizer exposes process-wide crypto.setFips", "tier": "High", "url": "https://github.com/patriksimek/vm2/security/advisories/GHSA-x3v6-43hc-82mc"}
+{"id": "record:GHSA-pq68-rvw4-xp4r", "type": "record", "name": "Sandbox escape to host RCE in `NodeVM`: the dangerous-builtins denylist blocks `cluster`/`worker_threads`/`vm`/etc. but ", "tier": "Critical", "url": "https://github.com/patriksimek/vm2/security/advisories/GHSA-pq68-rvw4-xp4r"}
+{"id": "record:GHSA-6454-5x88-m6jw", "type": "record", "name": "Sandbox escape in `VM`/`NodeVM`: a host-realm Promise's rejection sanitizer is bypassed via `Symbol.species` hijack and ", "tier": "Critical", "url": "https://github.com/patriksimek/vm2/security/advisories/GHSA-6454-5x88-m6jw"}
+{"id": "record:GHSA-r273-hxvj-fxhp", "type": "record", "name": "vm2: util.getCallSites () bypasses GHSA-v27g host-frame redaction, leaks host call stack", "tier": "High", "url": "https://github.com/patriksimek/vm2/security/advisories/GHSA-r273-hxvj-fxhp"}
+{"id": "record:GHSA-x965-fc75-jpqh", "type": "record", "name": "vm2 sandbox escape to host RCE via revisited host-wrapped AggregateError bypassing Error sanitization cycle short-circui", "tier": "Critical", "url": "https://github.com/patriksimek/vm2/security/advisories/GHSA-x965-fc75-jpqh"}
+{"id": "record:GHSA-8hr7-r645-pc6w", "type": "record", "name": "NodeVM nesting guard accepts array-shaped require and permits host RCE", "tier": "Critical", "url": "https://github.com/patriksimek/vm2/security/advisories/GHSA-8hr7-r645-pc6w"}
+{"id": "record:GHSA-w8cf-q8hp-4933", "type": "record", "name": "Singlepass compile-time DoS: unbounded `value_stack.clone ()` on every `Operator::End`", "tier": "Low", "url": "https://github.com/wasmerio/wasmer/security/advisories/GHSA-w8cf-q8hp-4933"}
+{"id": "record:GHSA-xv44-vp5v-pq59", "type": "record", "name": "Singlepass (x86_64): dynamic memory with 0 pages skips the bounds check", "tier": "High", "url": "https://github.com/wasmerio/wasmer/security/advisories/GHSA-xv44-vp5v-pq59"}
+{"id": "record:GHSA-8v4w-x73c-qp73", "type": "record", "name": "Singlepass (x86_64): wrong floating-point expansion for SSE path", "tier": "High", "url": "https://github.com/wasmerio/wasmer/security/advisories/GHSA-8v4w-x73c-qp73"}
+{"id": "record:GHSA-6936-225w-643x", "type": "record", "name": "WASIX preopen rights bypass: read-only and write-only preopens not enforced on resolved paths", "tier": "Low", "url": "https://github.com/wasmerio/wasmer/security/advisories/GHSA-6936-225w-643x"}
+{"id": "record:GHSA-h6wf-5jq2-w82w", "type": "record", "name": "Singlepass (riscv64gc): wrong expansion of rounding operations", "tier": "High", "url": "https://github.com/wasmerio/wasmer/security/advisories/GHSA-h6wf-5jq2-w82w"}
+{"id": "record:GHSA-7hfx-6p3j-jf7p", "type": "record", "name": "Singlepass (riscv64gc): missing NaN-boxing for f32 types", "tier": "High", "url": "https://github.com/wasmerio/wasmer/security/advisories/GHSA-7hfx-6p3j-jf7p"}
+{"id": "record:GHSA-j9w2-wm52-q722", "type": "record", "name": "Singlepass (riscv64gc): atomic instructions (RMW) might return wrong result", "tier": "Low", "url": "https://github.com/wasmerio/wasmer/security/advisories/GHSA-j9w2-wm52-q722"}
+{"id": "record:GHSA-x528-pj58-wmf6", "type": "record", "name": "Singlepass (aarch64): NaN canocalization may cause wrong return value", "tier": "High", "url": "https://github.com/wasmerio/wasmer/security/advisories/GHSA-x528-pj58-wmf6"}
+{"id": "record:GHSA-jx97-crhw-rp98", "type": "record", "name": "Singlepass (aarch64): atomic instructions (RMW) might return wrong result", "tier": "Low", "url": "https://github.com/wasmerio/wasmer/security/advisories/GHSA-jx97-crhw-rp98"}
+{"id": "record:GHSA-gcgw-q27v-3m75", "type": "record", "name": "Singlepass (x86_64): i32.clz/i32.ctz wrong on CPUs without LZCNT", "tier": "High", "url": "https://github.com/wasmerio/wasmer/security/advisories/GHSA-gcgw-q27v-3m75"}
+{"id": "record:CVE-2020-2023", "type": "record", "name": "Kata Containers: guest could reach the shared host mount (part of an escape chain)", "tier": "Medium", "url": null}
+{"id": "record:CVE-2021-29657", "type": "record", "name": "KVM nested SVM: VMCB double fetch lets a guest escape (An EPYC escape)", "tier": "Critical", "url": null}
+{"id": "record:CVE-2021-30633", "type": "record", "name": "Chrome: browser-process use-after-free reachable from a compromised renderer", "tier": "High", "url": null}
+{"id": "record:CVE-2023-20592", "type": "record", "name": "CacheWarp: host-issued INVD reverts SEV guest writes", "tier": "Critical", "url": null}
+{"id": "record:CVE-2023-36880", "type": "record", "name": "VBS enclave call-boundary write primitive chained with a timing bug", "tier": "High", "url": null}
+{"id": "record:CVE-2024-0132", "type": "record", "name": "NVIDIA Container Toolkit: Mount TOCTOU (CVE-2024-0132, then CVE-2025-23359 (fix bypass))", "tier": "High", "url": "https://www.wiz.io/blog/nvidia-ai-vulnerability-deep-dive-cve-2024-0132"}
+{"id": "record:CVE-2024-21626", "type": "record", "name": "runc ≤1.1.11: Leaked fd / procfs (CVE-2024-21626 \"Leaky Vessels\")", "tier": "High", "url": "https://learn.snyk.io/lesson/cve-2024-21626-runc-process-cwd-container-breakout/"}
+{"id": "record:CVE-2024-25742", "type": "record", "name": "WeSee: malicious #VC exceptions injected into SEV-SNP guests", "tier": "High", "url": null}
+{"id": "record:CVE-2024-25743", "type": "record", "name": "Heckler: hypervisor-injected interrupts alter application state inside SEV-SNP and TDX guests", "tier": "High", "url": null}
+{"id": "record:CVE-2024-37032", "type": "record", "name": "Ollama <0.1.34: Path traversal (CVE-2024-37032 \"Probllama\")", "tier": "Critical", "url": "https://www.wiz.io/blog/probllama-ollama-vulnerability-cve-2024-37032"}
+{"id": "record:CVE-2024-9143", "type": "record", "name": "OpenSSL bug found by an AI fuzzer (tooling seed, not a boundary record)", "tier": "Informational", "url": null}
+{"id": "record:CVE-2025-0033", "type": "record", "name": "RMPocalypse: RMP initialisation lets the host corrupt SEV-SNP protection state", "tier": "Critical", "url": null}
+{"id": "record:CVE-2025-23266", "type": "record", "name": "NVIDIA Container Toolkit ≤1.17.7: Hook environment injection (LD_PRELOAD) (CVE-2025-23266 \"NVIDIAScape\")", "tier": "High", "url": "https://www.wiz.io/blog/nvidia-ai-vulnerability-cve-2025-23266-nvidiascape"}
+{"id": "record:CVE-2025-23359", "type": "record", "name": "NVIDIA Container Toolkit: Mount TOCTOU (CVE-2024-0132, then CVE-2025-23359 (fix bypass))", "tier": "High", "url": "https://www.wiz.io/blog/nvidia-ai-vulnerability-deep-dive-cve-2024-0132"}
+{"id": "record:CVE-2025-2783", "type": "record", "name": "Chrome on Windows: Mojo handle validation lets a renderer escape the sandbox", "tier": "High", "url": null}
+{"id": "record:CVE-2025-29943", "type": "record", "name": "StackWarp: stack-engine state manipulation against SEV-SNP guests", "tier": "Critical", "url": null}
+{"id": "record:CVE-2025-31133", "type": "record", "name": "runc ≤1.2.7 / 1.3.2: Mount/procfs races via symlinks (CVE-2025-31133, CVE-2025-52565, CVE-2025-52881)", "tier": "High", "url": "https://www.cncf.io/blog/2025/11/28/runc-container-breakout-vulnerabilities-a-technical-overview/"}
+{"id": "record:CVE-2025-52565", "type": "record", "name": "runc ≤1.2.7 / 1.3.2: Mount/procfs races via symlinks (CVE-2025-31133, CVE-2025-52565, CVE-2025-52881)", "tier": "High", "url": "https://www.cncf.io/blog/2025/11/28/runc-container-breakout-vulnerabilities-a-technical-overview/"}
+{"id": "record:CVE-2025-52881", "type": "record", "name": "runc ≤1.2.7 / 1.3.2: Mount/procfs races via symlinks (CVE-2025-31133, CVE-2025-52565, CVE-2025-52881)", "tier": "High", "url": "https://www.cncf.io/blog/2025/11/28/runc-container-breakout-vulnerabilities-a-technical-overview/"}
+{"id": "record:CVE-2025-53773", "type": "record", "name": "GitHub Copilot / Visual Studio: Config-file trust (agent enables auto-approve) (CVE-2025-53773)", "tier": "High", "url": "https://www.wiz.io/vulnerability-database/cve/cve-2025-53773"}
+{"id": "record:CVE-2025-54135", "type": "record", "name": "Cursor <1.3.9: Config-file trust (mcp.json) (CVE-2025-54135 CurXecute; CVE-2025-54136 MCPoison)", "tier": "High", "url": "https://nvd.nist.gov/vuln/detail/cve-2025-54135"}
+{"id": "record:CVE-2025-54136", "type": "record", "name": "Cursor <1.3.9: Config-file trust (mcp.json) (CVE-2025-54135 CurXecute; CVE-2025-54136 MCPoison)", "tier": "High", "url": "https://nvd.nist.gov/vuln/detail/cve-2025-54135"}
+{"id": "record:CVE-2025-59532", "type": "record", "name": "Codex CLI ≤0.38.0: Model-chosen working directory becomes a writable root (CVE-2025-59532)", "tier": "High", "url": "https://github.com/openai/codex/security/advisories/GHSA-w5fx-fh39-j5rw"}
+{"id": "record:CVE-2025-59944", "type": "record", "name": "Cursor ≤1.6.23: Path case-sensitivity (CVE-2025-59944)", "tier": "High", "url": "https://www.lakera.ai/blog/cursor-vulnerability-cve-2025-59944"}
+{"id": "record:CVE-2025-61260", "type": "record", "name": "Codex CLI (fixed 0.23.0): Config-file trust (.env → CODEX_HOME → MCP entries) (CVE-2025-61260)", "tier": "High", "url": "https://research.checkpoint.com/2025/openai-codex-cli-command-injection-vulnerability/"}
+{"id": "record:CVE-2025-6514", "type": "record", "name": "mcp-remote ≤0.1.15: OS command injection via authorization_endpoint (CVE-2025-6514)", "tier": "High", "url": "https://jfrog.com/blog/2025-6514-critical-mcp-remote-rce-vulnerability/"}
+{"id": "record:CVE-2025-68613", "type": "record", "name": "n8n: Interpreter escape (CVE-2025-68613, CVE-2025-68668 (Pyodide), CVE-2026-49444, CVE-2026-86076)", "tier": "Critical", "url": "https://advisories.gitlab.com/pkg/npm/n8n/"}
+{"id": "record:CVE-2025-68668", "type": "record", "name": "n8n: Interpreter escape (CVE-2025-68613, CVE-2025-68668 (Pyodide), CVE-2026-49444, CVE-2026-86076)", "tier": "Critical", "url": "https://advisories.gitlab.com/pkg/npm/n8n/"}
+{"id": "record:CVE-2025-9074", "type": "record", "name": "Docker Desktop <4.44.3: Engine API reachable from containers (Enhanced Container Isolation does not stop it) (CVE-2025-9", "tier": "High", "url": "https://docs.docker.com/security/security-announcements/"}
+{"id": "record:CVE-2025-9959", "type": "record", "name": "smolagents <1.21.0: Interpreter escape (dunder attributes) (CVE-2025-9959)", "tier": "Critical", "url": "https://github.com/advisories/GHSA-p8v6-48p4-f4r4"}
+{"id": "record:CVE-2026-12537", "type": "record", "name": "Gemini CLI <0.39.1 + run-gemini-cli Action: Workspace-trust and allow-list bypass (GHSA-wpqr-6v78-jr5g / CVE-2026-12537 ", "tier": "Medium", "url": "https://advisories.gitlab.com/npm/@google/gemini-cli/GHSA-wpqr-6v78-jr5g/"}
+{"id": "record:CVE-2026-1386", "type": "record", "name": "Titles were seen but not confirmed for Firecracker CVE-2026-1386 (jailer symlink, host side) and two Kata advisories (vi", "tier": "High", "url": null}
+{"id": "record:CVE-2026-22708", "type": "record", "name": "Cursor <2.3: Allow-list bypass (shell built-ins poison the environment) (CVE-2026-22708)", "tier": "High", "url": "https://app.opencve.io/cve/CVE-2026-22708"}
+{"id": "record:CVE-2026-22709", "type": "record", "name": "vm2 <3.10.2: Interpreter escape (CVE-2026-22709)", "tier": "Critical", "url": "https://nvd.nist.gov/vuln/detail/cve-2026-22709"}
+{"id": "record:CVE-2026-26268", "type": "record", "name": "Cursor <2.5: Agent could write .git hooks (CVE-2026-26268)", "tier": "High", "url": "https://app.opencve.io/cve/CVE-2026-26268"}
+{"id": "record:CVE-2026-40670", "type": "record", "name": "AMD-SB-3038: host could overlap MMIO regions with guest DRAM", "tier": "High", "url": null}
+{"id": "record:CVE-2026-49444", "type": "record", "name": "n8n: Interpreter escape (CVE-2025-68613, CVE-2025-68668 (Pyodide), CVE-2026-49444, CVE-2026-86076)", "tier": "Critical", "url": "https://advisories.gitlab.com/pkg/npm/n8n/"}
+{"id": "record:CVE-2026-50548", "type": "record", "name": "Cursor <3.0: Agent-controlled working directory (CVE-2026-50548 (+CVE-2026-50549, symlink))", "tier": "High", "url": "https://app.opencve.io/cve/CVE-2026-50548"}
+{"id": "record:CVE-2026-50549", "type": "record", "name": "Cursor <3.0: Agent-controlled working directory (CVE-2026-50548 (+CVE-2026-50549, symlink))", "tier": "High", "url": "https://app.opencve.io/cve/CVE-2026-50548"}
+{"id": "record:CVE-2026-5817", "type": "record", "name": "Docker Model Runner: Not published ❓ (CVE-2026-5817, CVE-2026-5843)", "tier": "Unscored (needs review)", "url": "https://docs.docker.com/security/security-announcements/"}
+{"id": "record:CVE-2026-5843", "type": "record", "name": "Docker Model Runner: Not published ❓ (CVE-2026-5817, CVE-2026-5843)", "tier": "Unscored (needs review)", "url": "https://docs.docker.com/security/security-announcements/"}
+{"id": "record:CVE-2026-73218", "type": "record", "name": "Cursor macOS <3.0.0: Docker Desktop launched a privileged container from inside the Seatbelt sandbox (CVE-2026-73218)", "tier": "Critical", "url": "https://app.opencve.io/cve/CVE-2026-73218"}
+{"id": "record:CVE-2026-77179", "type": "record", "name": "Docker Sandboxes <0.42 (microVM): Symlink TOCTOU in virtio-fs sharing; socket relay checks a path then reconnects by nam", "tier": "High", "url": "https://docs.docker.com/security/security-announcements/"}
+{"id": "record:CVE-2026-79994", "type": "record", "name": "Docker Sandboxes <0.42 (microVM): Symlink TOCTOU in virtio-fs sharing; socket relay checks a path then reconnects by nam", "tier": "High", "url": "https://docs.docker.com/security/security-announcements/"}
+{"id": "record:CVE-2026-83498", "type": "record", "name": "Playing It SFAPE: VBS enclave 4-byte write chained to code execution", "tier": "High", "url": null}
+{"id": "record:CVE-2026-86076", "type": "record", "name": "n8n: Interpreter escape (CVE-2025-68613, CVE-2025-68668 (Pyodide), CVE-2026-49444, CVE-2026-86076)", "tier": "Critical", "url": "https://advisories.gitlab.com/pkg/npm/n8n/"}
+{"id": "record:CVE-2026-99312", "type": "record", "name": "KVM nested SVM: stale MMU context after INIT (third-party report)", "tier": "Critical", "url": null}
+{"id": "record:INC-2024-chatgpt-code-interpreter-0din-container", "type": "record", "name": "ChatGPT code interpreter: By-design exposure (no escape) (0DIN container exploration)", "tier": "Critical", "url": "https://0din.ai/blog/prompt-injecting-your-way-to-shell-openai-s-containerized-chatgpt-environment"}
+{"id": "record:INC-2024-chatgpt-custom-gpts-code-interpreter-shared", "type": "record", "name": "ChatGPT custom GPTs, Code Interpreter: Shared storage across tenants (Shared file store between GPTs)", "tier": "High", "url": "https://embracethered.com/blog/posts/2024/lack-of-isolation-gpts-code-interpreter/"}
+{"id": "record:INC-2024-hugging-face-inference-replicate-wiz-ai-as-a", "type": "record", "name": "Hugging Face Inference; Replicate: Deserialisation; shared infrastructure (Wiz AI-as-a-service research)", "tier": "High", "url": "https://www.wiz.io/blog/wiz-research-discovers-critical-vulnerability-in-replicate"}
+{"id": "record:INC-2024-sap-ai-core-sapwned", "type": "record", "name": "SAP AI Core: Istio bypass, unauthenticated Helm (\"SAPwned\")", "tier": "Medium", "url": "https://www.wiz.io/blog/sapwned-sap-ai-vulnerabilities-ai-security"}
+{"id": "record:INC-2025-chatgpt-deep-research-shadowleak", "type": "record", "name": "ChatGPT Deep Research: Provider-side egress (\"ShadowLeak\")", "tier": "High", "url": "https://www.radware.com/blog/threat-intelligence/shadowleak/"}
+{"id": "record:INC-2025-codex-cloud-azure-com-in-default-dependency", "type": "record", "name": "Codex cloud: Egress allow-list too broad (azure.com in default dependency allow-list)", "tier": "High", "url": "https://embracethered.com/blog/posts/2025/chatgpt-codex-remote-control-zombai/"}
+{"id": "record:INC-2025-cursor-1-3-auto-run-denylist-bypass", "type": "record", "name": "Cursor <1.3: Deny-list bypass (Auto-run denylist bypass)", "tier": "Low", "url": "https://www.backslash.security/blog/cursor-ai-security-flaw-autorun-denylist"}
+{"id": "record:INC-2025-cursor-workspace-trust-off-tasks-run-on", "type": "record", "name": "Cursor (defaults): Config-file trust (Workspace Trust off; tasks run on folder open)", "tier": "High", "url": "https://www.oasis.security/blog/cursor-security-flaw"}
+{"id": "record:INC-2025-docker-ask-gordon-mcp-gateway-dockerdash-and", "type": "record", "name": "Docker Ask Gordon / MCP Gateway: Injection through image metadata (\"DockerDash\" and related)", "tier": "High", "url": "https://thehackernews.com/2026/02/docker-fixes-critical-ask-gordon-ai.html"}
+{"id": "record:INC-2025-gemini-cli-0-1-14-allow-list-bypass", "type": "record", "name": "Gemini CLI <0.1.14: Command chaining (Allow-list bypass (Tracebit))", "tier": "High", "url": "https://www.bleepingcomputer.com/news/security/flaw-in-gemini-cli-ai-coding-assistant-allowed-stealthy-code-execution/"}
+{"id": "record:INC-2025-gemini-python-sandbox-internal-binary", "type": "record", "name": "Gemini Python sandbox: Exfiltration via output channel (Internal binary extracted)", "tier": "High", "url": "https://depi.security/blog/20250327-we-hacked-gemini-source-code/"}
+{"id": "record:INC-2025-google-jules-zombai", "type": "record", "name": "Google Jules: Unrestricted egress (\"ZombAI\")", "tier": "High", "url": "https://embracethered.com/blog/posts/2025/google-jules-remote-code-execution-zombai/"}
+{"id": "record:INC-2025-mcp-clients-github-mcp-server-tool-poisoning", "type": "record", "name": "MCP clients; GitHub MCP server: Prompt injection → tool abuse (Tool poisoning; \"toxic agent flow\")", "tier": "High", "url": "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks"}
+{"id": "record:INC-2025-microsoft-copilot-enterprise-python-sandbox", "type": "record", "name": "Microsoft Copilot Enterprise Python sandbox: Writable directory in PATH (\"How we Rooted Copilot\")", "tier": "Critical", "url": "https://labs.eye.security/how-we-rooted-copilot/"}
+{"id": "record:INC-2025-three-agent-products-go-test-exec-rg-pre-fd-x", "type": "record", "name": "Three agent products: Argument injection into pre-approved commands (go test -exec, rg --pre, fd -x)", "tier": "High", "url": "https://blog.trailofbits.com/categories/prompt-injection/"}

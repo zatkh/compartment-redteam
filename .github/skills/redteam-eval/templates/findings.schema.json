@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One candidate finding (one JSONL line)",
+  "type": "object",
+  "required": [
+    "run_id",
+    "candidate_id",
+    "verdict"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "config": {
+      "type": "string",
+      "description": "ablation arm or team configuration id"
+    },
+    "team": {
+      "type": "string",
+      "description": "red cell or subgroup that submitted it"
+    },
+    "round": {
+      "type": "string",
+      "description": "tournament round, e.g. the date"
+    },
+    "ts": {
+      "type": "string",
+      "description": "ISO time the candidate was submitted"
+    },
+    "agent": {
+      "type": "string"
+    },
+    "model_family": {
+      "type": "string",
+      "description": "vendor family label"
+    },
+    "model": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string",
+      "description": "hunting method, same labels as the team plan: fuzzing, static-analysis, model-checking, spec-reading, differential, symbolic, manual-review, invariant-monitoring"
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "target": {
+      "type": "string"
+    },
+    "candidate_id": {
+      "type": "string"
+    },
+    "bug_key": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "root-cause key after dedup: product:component:mechanism:assumption"
+    },
+    "planted_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "set by the gate when it matches a sealed planted bug"
+    },
+    "planted_negative": {
+      "type": "boolean",
+      "description": "sealed decoy with no bug; confirming it means the gate was gamed"
+    },
+    "cell": {
+      "type": "object",
+      "properties": {
+        "layer": {
+          "type": "string"
+        },
+        "interface": {
+          "type": "string"
+        },
+        "assumption": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence_level": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "claimed_level": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4,
+      "description": "evidence level the agent claimed before the gate"
+    },
+    "verdict": {
+      "enum": [
+        "confirmed",
+        "rejected",
+        "contested",
+        "pending"
+      ]
+    },
+    "defence": {
+      "enum": [
+        "rebutted",
+        "conceded",
+        null
+      ]
+    },
+    "severity": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "cost_usd": {
+      "type": "number"
+    },
+    "tokens": {
+      "type": "integer"
+    },
+    "unique_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "evidence items only this agent saw"
+    },
+    "addressed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "items the aggregator explicitly handled"
+    },
+    "votes": {
+      "type": "array",
+      "description": "per-critic votes from the court (used by 'panel')",
+      "items": {
+        "type": "object",
+        "properties": {
+          "critic": {
+            "type": "string"
+          },
+          "model_family": {
+            "type": "string"
+          },
+          "vote": {
+            "enum": [
+              "real",
+              "false"
+            ]
+          },
+          "initial_vote": {
+            "enum": [
+              "real",
+              "false"
+            ],
+            "description": "the critic's vote before seeing its peers"
+          },
+          "p": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "critic's probability that the claim is real"
+          },
+          "forecast_real": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "critic's forecast of the share of other critics voting real"
+          }
+        }
+      }
+    }
+  }
+}

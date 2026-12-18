@@ -1,0 +1,38 @@
+id: wesee-2024
+type: work
+kind: attack
+role: attacks
+title: WeSee
+year: 2024
+venue: IEEE S&P, ETH
+status: curated
+summary: 'Injects #VC exceptions to get arbitrary guest read/write and a shell'
+unique: Does not depend on the guest application (CVE-2024-25742)
+interface_text: '#VC handler'
+layer:
+- tee
+tee_form:
+- confidential-vm
+tee_impl:
+- amd-sev-snp
+interface:
+- interrupt-injection
+- vc-ve-handler
+primitive:
+- ext-tee
+code:
+  repos:
+  - ahoi-attacks/WeSee
+  license:
+  - AGPL-3.0
+  project_status: []
+  text: ahoi-attacks/WeSee · AGPL-3.0
+links:
+- https://github.com/ahoi-attacks/WeSee
+related_cves:
+- CVE-2024-25742
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Confidential VMs, TEEs and VBS: attacks across the host → guest interface'
+updated: '2026-11-26'

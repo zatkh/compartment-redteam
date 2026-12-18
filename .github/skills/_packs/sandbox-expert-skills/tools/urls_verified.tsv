@@ -1,0 +1,247 @@
+key	url	how_verified
+aepic	https://aepicleak.com/	fetched
+aflpp	https://github.com/AFLplusplus/AFLplusplus	fetched
+amd-psirt	https://www.amd.com/en/resources/product-security.html	fetched
+amdsev-repo	https://github.com/AMDESE/AMDSEV	fetched
+appcontainer	https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation	fetched
+apple-sep	https://support.apple.com/guide/security/the-secure-enclave-sec59b0b31ff/web	fetched
+arm-security	https://developer.arm.com/Arm%20Security%20Center	fetched
+arxiv-api	https://info.arxiv.org/help/api/index.html	fetched
+asyncshock	https://www.ibr.cs.tu-bs.de/users/weichbr/papers/esorics2016.pdf	fetched
+attack-containers	https://attack.mitre.org/techniques/T1611/	fetched
+attack-t1610	https://attack.mitre.org/techniques/T1610/	fetched
+avf-security	https://source.android.com/docs/core/virtualization/security	fetched
+badram	https://badram.eu/	fetched
+battering	https://batteringram.eu/	fetched
+bochspwn	https://j00ru.vexillium.org/papers/2018/bochspwn_reloaded.pdf	fetched
+boomerang	https://www.ndss-symposium.org/ndss2017/ndss-2017-programme/boomerang-exploiting-semantic-gap-trusted-execution-environments/	fetched
+buzzer	https://github.com/google/buzzer	fetched
+caliptra	https://github.com/chipsalliance/Caliptra	fetched
+canonical-tdx	https://github.com/canonical/tdx	fetched
+capec	https://capec.mitre.org/	fetched
+cca-den0125	https://developer.arm.com/documentation/den0125/latest	fetched
+cca-fvp	https://learn.arm.com/learning-paths/servers-and-cloud-computing/cca-container/	fetched
+cca-osdi22	https://www.usenix.org/conference/osdi22/presentation/li	fetched
+cca-rmm-den0137	https://developer.arm.com/documentation/den0137/latest	fetched
+ccc-tech	https://confidentialcomputing.io/wp-content/uploads/sites/10/2023/03/CCC-A-Technical-Analysis-of-Confidential-Computing-v1.3_unlocked.pdf	fetched
+ccc-terms	https://confidentialcomputing.io/wp-content/uploads/sites/10/2023/03/Common-Terminology-for-Confidential-Computing.pdf	fetched
+cerdeira-sok	https://ieeexplore.ieee.org/document/9152801	fetched
+cert-cvd	https://certcc.github.io/CERT-Guide-to-CVD/	fetched
+cheri	https://www.cl.cam.ac.uk/research/security/ctsrd/cheri/	fetched
+chipsec	https://github.com/chipsec/chipsec	fetched
+chromium-asan	https://chromium.googlesource.com/chromium/src/+/main/docs/asan.md	fetched
+chromium-bugs	https://www.chromium.org/Home/chromium-security/reporting-security-bugs/	fetched
+chromium-compromised	https://chromium.googlesource.com/chromium/src/+/main/docs/security/compromised-renderers.md	fetched
+chromium-mojo-sec	https://chromium.googlesource.com/chromium/src/+/main/docs/security/mojo.md	fetched
+chromium-sandbox	https://chromium.googlesource.com/chromium/src/+/main/docs/design/sandbox.md	fetched
+chromium-severity	https://chromium.googlesource.com/chromium/src/+/main/docs/security/severity-guidelines.md	fetched
+cipherleaks	https://www.usenix.org/conference/usenixsecurity21/presentation/li-mengyuan	fetched
+clkscrew	https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/tang	fetched
+controlled-channel	https://www.ieee-security.org/TC/SP2015/papers-archived/6949a640.pdf	fetched
+cve-2015-3456	https://nvd.nist.gov/vuln/detail/CVE-2015-3456	fetched
+cve-2019-5736	https://nvd.nist.gov/vuln/detail/CVE-2019-5736	fetched
+cvss4	https://www.first.org/cvss/v4.0/specification-document	fetched
+cwe-1000	https://cwe.mitre.org/data/definitions/1000.html	fetched
+cwe-1189	https://cwe.mitre.org/data/definitions/1189.html	fetched
+cwe-1303	https://cwe.mitre.org/data/definitions/1303.html	fetched
+cwe-1342	https://cwe.mitre.org/data/definitions/1342.html	fetched
+cwe-20	https://cwe.mitre.org/data/definitions/20.html	fetched
+cwe-226	https://cwe.mitre.org/data/definitions/226.html	fetched
+cwe-367	https://cwe.mitre.org/data/definitions/367.html	fetched
+cwe-441	https://cwe.mitre.org/data/definitions/441.html	fetched
+cwe-822	https://cwe.mitre.org/data/definitions/822.html	fetched
+dblp	https://dblp.org/	fetched
+dice	https://trustedcomputinggroup.org/work-groups/dice-architectures/	fetched
+doublefetch	https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/wang-pengfei	fetched
+downfall	https://downfall.page/	fetched
+ebpf-verifier	https://docs.kernel.org/bpf/verifier.html	fetched
+efixplorer	https://github.com/binarly-io/efiXplorer	fetched
+enclave-malware	https://arxiv.org/abs/1902.03256	fetched
+epss	https://www.first.org/epss/	fetched
+fc-design	https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md	search-confirmed
+fc-nsdi	https://www.usenix.org/conference/nsdi20/presentation/agache	fetched
+fc-repo	https://github.com/firecracker-microvm/firecracker	fetched
+foreshadow	https://foreshadowattack.eu/	fetched
+fuzzilli	https://github.com/googleprojectzero/fuzzilli	search-confirmed
+gh-pvr	https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability	fetched
+globalconfusion	https://www.usenix.org/conference/usenixsecurity24/presentation/busch-globalconfusion	fetched
+gp-client	https://globalplatform.org/specs-library/tee-client-api-specification/	fetched
+gp-sysarch	https://globalplatform.org/specs-library/tee-system-architecture/	fetched
+gvisor-sec	https://gvisor.dev/docs/architecture_guide/security/	fetched
+heckler	https://arxiv.org/abs/2404.03387	fetched
+hpe	https://www.usenix.org/conference/usenixsecurity20/presentation/suciu	fetched
+hw-vuln	https://docs.kernel.org/admin-guide/hw-vuln/index.html	fetched
+hyperv-arch	https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/reference/hyper-v-architecture	fetched
+iago	https://hovav.net/ucsd/dist/iago.pdf	fetched
+ibm-se	https://www.ibm.com/docs/en/linux-on-systems?topic=kvm-secure-execution	search-confirmed
+intel-guest-hardening	https://intel.github.io/ccc-linux-guest-hardening-docs/	fetched
+intel-memprot	https://cdrdv2-public.intel.com/869103/2026%20WW23%20SoC%20Memory%20Protection%20869103-0011.pdf	fetched
+intel-psirt	https://github.com/intel/security-center/tree/main/advisories	fetched
+intel-sec-guidance	https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/introduction-speculative-side-channel-methods.html	fetched
+ium	https://learn.microsoft.com/en-us/windows/win32/procthread/isolated-user-mode--ium--processes	fetched
+k8s-pss	https://kubernetes.io/docs/concepts/security/pod-security-standards/	fetched
+kafl	https://github.com/IntelLabs/kAFL	fetched
+kani	https://github.com/model-checking/kani	fetched
+kernel-secbugs	https://docs.kernel.org/process/security-bugs.html	fetched
+kev	https://www.cisa.gov/known-exploited-vulnerabilities-catalog	fetched
+keystone-arxiv	https://arxiv.org/abs/1907.10119	fetched
+keystone-docs	https://docs.keystone-enclave.org/en/latest/	fetched
+keystone-repo	https://github.com/keystone-enclave/keystone	fetched
+kvm-api	https://docs.kernel.org/virt/kvm/api.html	fetched
+landlock	https://docs.kernel.org/userspace-api/landlock.html	fetched
+landwehr	https://dl.acm.org/doi/10.1145/185403.185412	search-confirmed
+leaky-vessels	https://github.com/opencontainers/runc/security/advisories/GHSA-xr7r-f8xq-vfvv	fetched
+libafl	https://github.com/AFLplusplus/LibAFL	fetched
+linux-cc-threat	https://docs.kernel.org/security/snp-tdx-threat-model.html	fetched
+linux-sgx	https://github.com/intel/confidential-computing.sgx.sdk/	fetched
+logofail	https://www.binarly.io/blog/finding-logofail-the-dangers-of-image-parsing-during-system-boot	fetched
+mcp-sec	https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices	search-confirmed
+meltdown	https://meltdownattack.com/	fetched
+mojolpm	https://chromium.googlesource.com/chromium/src/+/master/mojo/docs/mojolpm.md	fetched
+msrc-report	https://msrc.microsoft.com/report/	fetched
+namespaces	https://man7.org/linux/man-pages/man7/namespaces.7.html	fetched
+ncc-unikernel	https://www.nccgroup.com/media/tgsj1css/_ncc_group-assessing_unikernel_security.pdf	fetched
+nickerson	https://link.springer.com/article/10.1057/ejis.2012.26	search-confirmed
+nist-800-125	https://csrc.nist.gov/pubs/sp/800/125/final	fetched
+nist-800-193	https://csrc.nist.gov/pubs/sp/800/193/final	fetched
+nist-bf	https://www.nist.gov/itl/csd/secure-systems-and-applications/samate/bugs-framework-bf	fetched
+nitro	https://docs.aws.amazon.com/enclaves/latest/user/nitro-enclave.html	fetched
+nvidia-cc	https://docs.nvidia.com/confidential-computing/index.html	fetched
+nvidia-cc-cvm	https://docs.nvidia.com/cc-deployment-guide-snp.pdf	fetched
+nyx	https://nyx-fuzz.com/	search-confirmed
+one-glitch	https://arxiv.org/abs/2108.04575	fetched
+openalex	https://docs.openalex.org/	fetched
+openenclave	https://github.com/openenclave/openenclave	fetched
+optee-arch	https://optee.readthedocs.io/en/4.11.0/architecture/trusted_applications.html	search-confirmed
+optee-docs	https://optee.readthedocs.io/	search-confirmed
+optee-qemu	https://optee.readthedocs.io/en/latest/building/devices/qemu.html	fetched
+optee-repo	https://github.com/OP-TEE/optee_os	fetched
+ossfuzz	https://github.com/google/oss-fuzz	fetched
+owasp-llm	https://genai.owasp.org/llm-top-10/	fetched
+p-lang	https://github.com/p-org/P	fetched
+partemu	https://www.usenix.org/conference/usenixsecurity20/presentation/harrison	fetched
+penglai	https://www.usenix.org/conference/osdi21/presentation/feng	fetched
+pkvm-avf	https://source.android.com/docs/core/virtualization	fetched
+plundervolt	https://plundervolt.com/	fetched
+pluton	https://learn.microsoft.com/en-us/windows/security/hardware-security/pluton/microsoft-pluton-security-processor	fetched
+proverif	https://bblanche.gitlabpages.inria.fr/proverif/	fetched
+qemu-sec	https://www.qemu.org/docs/master/system/security.html	fetched
+rats	https://www.rfc-editor.org/rfc/rfc9334	fetched
+riscv-cove	https://github.com/riscv-non-isa/riscv-ap-tee	fetched
+rowhammer	https://safari.ethz.ch/memory_systems/2018/lib/exe/fetch.php?media=kim-isca14.pdf	search-confirmed
+s2-api	https://api.semanticscholar.org/api-docs/	fetched
+seccomp	https://docs.kernel.org/userspace-api/seccomp_filter.html	fetched
+sel4	https://sel4.systems/	fetched
+severed	https://arxiv.org/abs/1805.09604	fetched
+sgx-explained	https://eprint.iacr.org/2016/086	fetched
+sgx-step	https://github.com/jovanbulck/sgx-step	search-confirmed
+sgx-survey	https://arxiv.org/abs/2006.13598	fetched
+site-isolation	https://www.chromium.org/Home/chromium-security/site-isolation/	fetched
+snp-whitepaper	https://www.amd.com/content/dam/amd/en/documents/epyc-business-docs/white-papers/SEV-SNP-strengthening-vm-isolation-with-integrity-protection-and-more.pdf	fetched
+sok-hwtee	https://arxiv.org/abs/2205.12742	fetched
+specular	https://github.com/specular-org/Specular	fetched
+ssvc	https://certcc.github.io/SSVC/	fetched
+svsm	https://github.com/coconut-svsm/svsm	fetched
+syzkaller	https://github.com/google/syzkaller	search-confirmed
+syzlang	https://github.com/google/syzkaller/blob/master/docs/syscall_descriptions.md	fetched
+syztrust	https://arxiv.org/abs/2309.14742	fetched
+tamarin	https://tamarin-prover.com/	fetched
+tdx-demystified	https://arxiv.org/abs/2303.15540	fetched
+tdx-google-review	https://services.google.com/fh/files/misc/intel_tdx_-_full_report_041423.pdf	fetched
+tdx-overview	https://cc-enabling.trustedservices.intel.com/intel-tdx-enabling-guide/01/introduction/	fetched
+tee-io	https://pcisig.com/PCI%20Express/ECN/Base/TEEDeviceInterfaceSecurityProtocol	fetched
+teefail	https://tee.fail/	fetched
+teezz-paper	https://ieeexplore.ieee.org/document/10179302	fetched
+teezz-repo	https://github.com/HexHive/teezz-fuzzer	search-confirmed
+tfa	https://www.trustedfirmware.org/projects/tf-a/	fetched
+tfa-advisories	https://tf-a.docs.trustedfirmware.org/en/stable/security_advisories/index.html	fetched
+tfrmm	https://github.com/TF-RMM/tf-rmm	fetched
+tla	https://lamport.azurewebsites.net/tla/tla.html	fetched
+trust-issues	https://googleprojectzero.blogspot.com/2017/07/trust-issues-exploiting-trustzone-tees.html	fetched
+trusty	https://source.android.com/docs/security/features/trusty	fetched
+two-worlds	https://dl.acm.org/doi/10.1145/3319535.3363206	search-confirmed
+two-worlds-repo	https://github.com/jovanbulck/0xbadc0de	fetched
+tz-downgrade	https://arxiv.org/abs/1707.05082	fetched
+v8-sandbox	https://v8.dev/blog/sandbox	fetched
+vbs-devguide	https://learn.microsoft.com/en-us/windows/win32/trusted-execution/vbs-enclaves-dev-guide	fetched
+vbs-enclaves	https://learn.microsoft.com/en-us/windows/win32/trusted-execution/vbs-enclaves	fetched
+vbs-restrict	https://learn.microsoft.com/en-us/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclaverestrictcontainingprocessaccess	fetched
+verus	https://github.com/verus-lang/verus	fetched
+wasm-binsec	https://www.usenix.org/system/files/sec20-lehmann.pdf	fetched
+wasm-provably	https://www.usenix.org/conference/usenixsecurity22/presentation/bosamiya	fetched
+wasm-sec	https://webassembly.org/docs/security/	fetched
+wasm-tools	https://github.com/bytecodealliance/wasm-tools	fetched
+wasmtime-sec	https://docs.wasmtime.dev/security.html	fetched
+wesee	https://arxiv.org/abs/2404.03526	fetched
+xen-secpolicy	https://xenproject.org/developers/security-policy/	fetched
+xsa	https://xenbits.xen.org/xsa/	fetched
+zenbleed	https://www.amd.com/en/resources/product-security/bulletin/amd-sb-7008.html	fetched
+zenbleed-nvd	https://nvd.nist.gov/vuln/detail/CVE-2023-20593	fetched
+qemu-fuzzing	https://www.qemu.org/docs/master/devel/testing/fuzzing.html	fetched (generic-fuzz PIO/MMIO/DMA; OSS-Fuzz)
+p0-epyc-escape	https://googleprojectzero.blogspot.com/2021/06/an-epyc-escape-case-study-of-kvm.html	fetched (redirects to projectzero.google; CVE-2021-29657 nested SVM TOCTOU)
+hyperpill	https://www.usenix.org/conference/usenixsecurity24/presentation/bulekov	fetched (HyperPill, USENIX Sec 2024, 26 bugs QEMU/Hyper-V/macOS VF)
+morphuzz	https://www.usenix.org/conference/usenixsecurity22/presentation/bulekov	fetched (Morphuzz, USENIX Sec 2022, 33 devices, 110 crashes)
+cve-2024-21626	https://nvd.nist.gov/vuln/detail/CVE-2024-21626	fetched (runc <=1.1.11 fd leak, cwd in host fs)
+cve-2022-0492	https://nvd.nist.gov/vuln/detail/CVE-2022-0492	fetched (cgroup v1 release_agent; in CISA KEV)
+cve-2025-9074	https://nvd.nist.gov/vuln/detail/CVE-2025-9074	fetched (Docker Desktop Engine API reachable from containers, with or without ECI)
+gvisor-repo	https://github.com/google/gvisor	fetched (application kernel in Go, runsc OCI runtime, Apache-2.0)
+openat2	https://man7.org/linux/man-pages/man2/openat2.2.html	fetched (RESOLVE_BENEATH/IN_ROOT/NO_MAGICLINKS/NO_SYMLINKS/NO_XDEV; magic links in /proc may escape container)
+cve-2025-2783	https://nvd.nist.gov/vuln/detail/CVE-2025-2783	fetched (Mojo incorrect handle, Chrome on Windows <134.0.6998.177, sandbox escape; CISA KEV)
+cve-2026-22709	https://nvd.nist.gov/vuln/detail/CVE-2026-22709	fetched (vm2 <3.10.2 Promise callback sanitisation bypass -> sandbox escape)
+wasmtime-ghsa-ff4p	https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-ff4p-7xrq-q5r8	fetched (CVE-2023-26489 Cranelift x86_64 35-bit effective address, OOB ~34G from linear memory)
+buzzer-blog	https://security.googleblog.com/2023/05/introducing-new-way-to-buzz-for-ebpf.html	search-confirmed (Buzzer; first find CVE-2023-2163 verifier branch pruning)
+cve-2023-2163-deepdive	https://bughunters.google.com/blog/a-deep-dive-into-cve-2023-2163-how-we-found-and-fixed-an-ebpf-linux-kernel-vulnerability	search-confirmed (path pruning bug; LPE and container escape)
+cve-2021-30633	https://www.cve.org/CVERecord?id=CVE-2021-30633	search-confirmed (Indexed DB UAF; attacker who compromised renderer -> sandbox escape)
+pku-pitfalls	https://www.usenix.org/conference/usenixsecurity20/presentation/connor	fetched (PKU Pitfalls, USENIX Sec 2020; kernel as confused deputy bypasses PKU isolation)
+erim	https://www.usenix.org/conference/usenixsecurity19/presentation/vahldiek-oberwagner	fetched (ERIM, USENIX Sec 2019; MPK + binary inspection)
+rlbox-paper	https://www.usenix.org/conference/usenixsecurity20/presentation/narayan	fetched (RLBox, USENIX Sec 2020; tainted types; SFI or process isolation; Firefox)
+pkeys-man	https://man7.org/linux/man-pages/man7/pkeys.7.html	fetched (WRPKRU unprivileged; signal handler default PKRU; clone inherits; pkey_free reuse)
+invariant-tpa	https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks	fetched (MCP tool poisoning, rug pulls, shadowing)
+codex-ghsa-w5fx	https://github.com/openai/codex/security/advisories/GHSA-w5fx-fh39-j5rw	fetched (CVE-2025-59532 model-generated cwd as writable root, Codex CLI <=0.38.0)
+jfrog-mcp-remote	https://jfrog.com/blog/2025-6514-critical-mcp-remote-rce-vulnerability/	fetched (CVE-2025-6514 mcp-remote authorization_endpoint -> OS command execution, fixed 0.1.16)
+embracethered-jules	https://embracethered.com/blog/posts/2025/google-jules-remote-code-execution-zombai/	fetched (Jules: injection via GitHub issue, unrestricted egress, C2)
+eye-rooted-copilot	https://labs.eye.security/how-we-rooted-copilot/	fetched (Copilot Enterprise Python sandbox: root script runs pgrep via PATH with writable dir; root in container, no breakout)
+lfi-repo	https://github.com/lfi-project/lfi	search-confirmed (LFI in-process native-code SFI, verifier, Arm64/x86-64, MIT)
+nvidia-cc-threat	https://docs.nvidia.com/confidential-computing/virtual-machines/threat-model	search-confirmed (web_search returned page text: CPU TEE protections follow CPU vendor threat model; CPU-GPU traffic encrypted; GPU memory protected by access control not encryption)
+cohen-kappa	https://doi.org/10.1177/001316446002000104	search-confirmed (Crossref record: Cohen 1960, Educ. Psychol. Meas. 20(1):37-46)
+fleiss-kappa	https://doi.org/10.1037/h0031619	search-confirmed (APA PsycNet/Crossref: Fleiss 1971, Psychol. Bull. 76(5):378-382)
+landis-koch	https://doi.org/10.2307/2529310	search-confirmed (Crossref/JSTOR: Landis & Koch 1977, Biometrics 33:159-174)
+kcsan	https://docs.kernel.org/dev-tools/kcsan.html	fetched (KCSAN: dynamic data-race detector, watchpoints, value-change reports)
+codeql-mrva	https://docs.github.com/en/code-security/concepts/code-scanning/multi-repository-variant-analysis	search-confirmed (MRVA runs CodeQL queries on up to 1,000 repos)
+weggli	https://github.com/weggli-rs/weggli	fetched (semantic search for C/C++, no build needed, Apache-2.0)
+coccinelle	https://coccinelle.gitlabpages.inria.fr/website/	fetched (SmPL semantic patches; used for bug finding in systems code)
+bindiff	https://github.com/google/bindiff	fetched (binary diffing to isolate fixes in vendor patches, Apache-2.0)
+semgrep	https://semgrep.dev/docs/	fetched (redirects to docs.semgrep.dev; rule-based code scanning)
+p0-dejavu	https://projectzero.google/2021/02/deja-vu-lnerability.html	search-confirmed (25% of 2020 ITW 0-days related to previously disclosed bugs; correct vs comprehensive patch)
+p0-2022-variants	https://projectzero.google/2022/06/2022-0-day-in-wild-exploitationso-far.html	search-confirmed (at least 9 of 18 H1-2022 ITW 0-days were variants of patched bugs)
+p0-rca	https://googleprojectzero.github.io/0days-in-the-wild/rca.html	search-confirmed (Project Zero root cause analyses list and template)
+kani-firecracker	https://model-checking.github.io/kani-verifier-blog/2023/08/31/using-kani-to-validate-security-boundaries-in-aws-firecracker.html	search-confirmed (27 Kani harnesses in Firecracker CI; rate-limiter rounding bug)
+nvd-api	https://nvd.nist.gov/developers/vulnerabilities	fetched (CVE API 2.0; lastMod/pub ranges max 120 days; hasKev; ssvc object)
+gh-advisories-api	https://docs.github.com/en/rest/security-advisories/global-advisories	fetched (GET /advisories with published/updated/modified/cwes/epss filters)
+osv-api	https://google.github.io/osv.dev/api/	fetched (query, querybatch, vulns/{id}; no rate limit stated)
+dblp-api	https://dblp.org/faq/How+to+use+the+dblp+search+API	fetched (publ/author/venue search API; q, format, h<=1000, f)
+amd-ghcb	https://github.com/AMDESE/AMDSEV/blob/main/docs/56421-Guest_Hypervisor_Communication_Block_Standardization.pdf	search-confirmed (AMD GHCB standardization spec 56421 in AMDESE/AMDSEV docs)
+intel-ghci	https://cdrdv2-public.intel.com/726790/TDX%20Guest-Hypervisor%20Communication%20Interface_1.0_344426_004.pdf	search-confirmed (Intel TDX GHCI 1.0 spec: TDG.VP.VMCALL leaves, #VE)
+incus-incomplete-fix	https://github.com/lxc/incus/security/advisories/GHSA-92jx-73cc-wf5v	fetched (incomplete fix of GHSA-pf5w-m8m6-5265; check evaluated against requested project)
+xsa-479	https://xenbits.xen.org/xsa/advisory-479.html	fetched (incomplete IBPB for vCPU isolation; XSA-254 backports vulnerable)
+tee-attest-formal	https://github.com/CCC-Attestation/formal-spec-TEE/blob/main/README.md	search-confirmed (ProVerif models of TDX and CCA attestation; TDX TCB insecurity reported and fixed)
+verismo	https://www.usenix.org/conference/osdi24/presentation/zhou	search-confirmed (VeriSMo, OSDI 24: Verus-verified SEV-SNP security module; found requirement overlooked by AMD SVSM)
+cloud-hypervisor-repo	https://github.com/cloud-hypervisor/cloud-hypervisor	fetched (Rust VMM on KVM and MSHV; minimal emulation; vhost-user offload; fuzz/ dir; snapshot/restore, live migration)
+nvidia-cc-overview	https://docs.nvidia.com/confidential-computing/overview	search-confirmed (web_search returned page text: trust boundaries do not eliminate shared-hardware, fabric, physical, or side-channel risks; three deployment modalities)
+note	https://access.redhat.com/security/cve/cve-2024-21626	fetched
+note	https://arxiv.org/abs/2410.08434	fetched
+note	https://checkoway.net/papers/iago2013	fetched
+note	https://conffuzz.github.io	fetched
+note	https://docs.aws.amazon.com/lambda/latest/dg/snapstart-uniqueness.html	fetched
+note	https://github.com/HexHive/ViDeZZo/blob/master/README.md	fetched
+note	https://intel.github.io/ccc-linux-guest-hardening-docs/security-spec.html	fetched
+note	https://intel.github.io/ccc-linux-guest-hardening-docs/tdx-guest-hardening.html	fetched
+note	https://manadhata.github.io/pdf/tse11.pdf	fetched
+note	https://www.cisa.gov/resources-tools/resources/stakeholder-specific-vulnerability-categorization-ssvc	fetched
+note	https://www.cve.org/CVERecord?id=CVE-2024-21626	fetched
+note	https://www.ndss-symposium.org/wp-content/uploads/2023/02/ndss2023_f117_paper.pdf	fetched
+note	https://www.rfc-editor.org/info/rfc9334	fetched
+note	https://www.usenix.org/system/files/usenixsecurity24-schluter.pdf	fetched
+note	https://www.x41-dsec.de/news/missing-or-weak-mitigations-in-various-unikernels	fetched
+note	https://yajin.org/papers/sp2023_videzzo.pdf	fetched
+note	https://zisc.ethz.ch/2024/05/02/ahoi-attacks-disrupting-tees-with-malicious-notifications	fetched

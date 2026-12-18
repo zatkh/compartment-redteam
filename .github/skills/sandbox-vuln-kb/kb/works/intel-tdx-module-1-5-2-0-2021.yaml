@@ -1,0 +1,35 @@
+id: intel-tdx-module-1-5-2-0-2021
+type: work
+kind: system
+role: isolates
+title: Intel TDX Module 1.5/2.0
+year: 2021
+venue: 2021–
+status: curated
+summary: SEAM-mode firmware that isolates trust domains (TDs) from the VMM
+unique: Source is published so builds can be reproduced against each release's MRSEAM hash
+interface_text: SEAMCALL ABI from the VMM; TDVMCALL/#VE from the guest. DDRop abused its page-table initialisation
+layer:
+- tee
+tee_form:
+- confidential-vm
+tee_impl:
+- intel-tdx
+interface:
+- vc-ve-handler
+primitive:
+- ext-tee
+code:
+  repos:
+  - intel/confidential-computing.tdx.tdx-module
+  license: []
+  project_status:
+  - active
+  text: intel/confidential-computing.tdx.tdx-module · licence ❓ · active
+links:
+- https://github.com/intel/confidential-computing.tdx.tdx-module
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): CPU TEE stacks, paravisors and attestation'
+updated: '2026-11-26'

@@ -1,0 +1,32 @@
+type: product
+status: curated
+internal: false
+tags_source: curated
+sources:
+- seed review (Nov 2026): curated identifiers
+updated: '2026-11-26'
+id: windows-vbs
+name: Windows VBS / Secure Kernel / VBS enclaves
+kind: substrate
+layer:
+- tee
+- hypervisor
+tee_form:
+- enclave
+- secure-world
+tee_impl:
+- windows-vbs-enclave
+- windows-vtl1-trustlets
+attack_surface:
+- securecall
+- enclave-export
+- hypercall
+identifiers:
+  keywords:
+  - virtualization-based security
+  - vbs enclave
+  - secure kernel
+  msrc:
+  - Windows Secure Kernel Mode
+  - Virtualization-Based Security
+  - VBS Enclave

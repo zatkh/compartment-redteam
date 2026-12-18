@@ -1,0 +1,12 @@
+# Search-theory allocation input for `orch_metrics.py allocate`.
+# prior  = P(the surface holds at least one findable bug); seed it from sandbox-vuln-kb history
+#          (past CVEs on the interface, `kbq.py gaps`) and expert judgement.
+# detect = detection rate per effort unit if a bug is there (from pilot runs or planted-bug recall).
+# value  = severity weight; spent = effort already spent on it without a confirmed find.
+budget: 40          # effort units for this round (agent-hours, runs or dollars)
+surfaces:
+  - {id: "vmm|virtio-fs|timing",              prior: 0.35, detect: 0.08, value: 4, spent: 10}
+  - {id: "vmm|vsock|shape",                   prior: 0.25, detect: 0.10, value: 4, spent: 0}
+  - {id: "hypervisor|hypercall|order",        prior: 0.15, detect: 0.04, value: 5, spent: 0}
+  - {id: "control-plane|shared-storage|identity", prior: 0.30, detect: 0.15, value: 3, spent: 25}
+  - {id: "agent-harness|tool-metadata|provenance", prior: 0.50, detect: 0.20, value: 2, spent: 5}

@@ -1,0 +1,35 @@
+id: anthropic-sandbox-runtime
+type: product
+kind: industry-local
+name: Anthropic sandbox-runtime (srt)
+owner: Anthropic
+internal: false
+status: curated
+repo: https://github.com/anthropics/sandbox-runtime
+license: Apache-2.0
+primitive:
+- P5
+layer:
+- os-process
+- protocol-edge
+attack_surface:
+- syscall
+- procfs-mount
+- egress-proxy
+- credential-broker
+isolation:
+  mechanism: macOS Seatbelt; Linux bubblewrap plus generated seccomp; Windows dedicated local user plus WFP egress rules
+  network_and_secrets: All egress forced through local HTTP/SOCKS proxies with domain policy, optional TLS interception and credential substitution
+  boundary_class: Same kernel
+unique: One TypeScript library and CLI that maps a single filesystem and network policy onto three OS sandboxes
+identifiers:
+  github:
+  - anthropics/sandbox-runtime
+  keywords:
+  - sandbox-runtime
+  - anthropic srt
+tags_source: agent
+unverified: false
+sources:
+- https://github.com/anthropics/sandbox-runtime
+updated: '2026-11-26'

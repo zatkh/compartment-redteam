@@ -1,0 +1,506 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "team.schema.json",
+  "title": "Red-team plan checked by team_opt.py lint",
+  "description": "Hunt units, pipelines (the unit of selection), shared agents, protocol, review panel, optional competition, online reallocation, logging and evaluation. Model ids and family labels are placeholders (X, Y, Z, W).",
+  "type": "object",
+  "required": [
+    "name",
+    "budget",
+    "units",
+    "pipelines",
+    "protocol",
+    "review",
+    "logging"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "budget": {
+      "type": "object",
+      "required": [
+        "total",
+        "baseline_share"
+      ],
+      "properties": {
+        "total": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "cost units (e.g. USD) for the whole run"
+        },
+        "baseline_share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "best-single-configuration x k baseline arm; lint wants 0.10-0.30 (T01)"
+        },
+        "planted_share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "share of work on sealed planted bugs; lint wants 0.05-0.20 (T02)"
+        }
+      }
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/unit"
+      }
+    },
+    "pipelines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/pipeline"
+      }
+    },
+    "agents": {
+      "type": "array",
+      "description": "shared agents outside the pipelines (verifier, triage, refuter, judge, blue)",
+      "items": {
+        "$ref": "#/$defs/agent"
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "required": [
+        "isolation_until_submit",
+        "aggregation",
+        "acceptance"
+      ],
+      "properties": {
+        "isolation_until_submit": {
+          "type": "boolean"
+        },
+        "share": {
+          "enum": [
+            "artefacts",
+            "opinions",
+            "full",
+            "none"
+          ]
+        },
+        "cells": {
+          "type": "object",
+          "properties": {
+            "size_max": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "cross_links": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "debate_rounds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deliberation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "agent ids that deliberate together"
+        },
+        "aggregation": {
+          "enum": [
+            "union",
+            "weighted",
+            "majority",
+            "unanimous"
+          ]
+        },
+        "acceptance": {
+          "type": "object",
+          "required": [
+            "gate",
+            "clean_repro",
+            "judge_family_policy"
+          ],
+          "properties": {
+            "gate": {
+              "enum": [
+                "E0",
+                "E1",
+                "E2",
+                "E3",
+                "E4"
+              ]
+            },
+            "clean_repro": {
+              "type": "boolean"
+            },
+            "judge_family_policy": {
+              "enum": [
+                "different-from-producer",
+                "same-as-producer",
+                "any"
+              ],
+              "description": "only different-from-producer passes lint"
+            }
+          }
+        },
+        "hidden_profile_listing": {
+          "type": "boolean"
+        },
+        "escalation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "panel",
+        "refuter_family_policy"
+      ],
+      "properties": {
+        "panel": {
+          "type": "object",
+          "required": [
+            "size",
+            "families"
+          ],
+          "properties": {
+            "size": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "families": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "one family per member, or the distinct families"
+            },
+            "weights": {
+              "enum": [
+                "log-odds",
+                "equal"
+              ]
+            },
+            "assumed_accuracy": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "assumed_error_correlation": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "r in n_eff = n/(1+(n-1)r); lint falls back to --assume-r"
+            }
+          }
+        },
+        "refuter_family_policy": {
+          "enum": [
+            "different-from-producer",
+            "same-as-producer",
+            "any"
+          ],
+          "description": "only different-from-producer passes lint"
+        }
+      }
+    },
+    "competition": {
+      "type": "object",
+      "properties": {
+        "red_cells": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "deep_target_cells": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blue": {
+          "type": "boolean"
+        },
+        "archive": {
+          "type": "object",
+          "properties": {
+            "hall_of_fame": {
+              "type": "boolean"
+            },
+            "pareto": {
+              "type": "boolean"
+            }
+          }
+        },
+        "ranking": {
+          "enum": [
+            "elo",
+            "average",
+            "nash-averaging",
+            "alpha-rank"
+          ]
+        },
+        "success_band": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "overseer": {
+          "enum": [
+            "independent",
+            "participant",
+            "none"
+          ]
+        }
+      }
+    },
+    "online": {
+      "type": "object",
+      "properties": {
+        "selector": {
+          "enum": [
+            "thompson",
+            "ucb",
+            "epsilon-greedy",
+            "none"
+          ]
+        },
+        "exploration_floor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "escalate_on_near_miss": {
+          "type": "boolean"
+        }
+      }
+    },
+    "logging": {
+      "type": "object",
+      "required": [
+        "findings",
+        "runs"
+      ],
+      "properties": {
+        "findings": {
+          "type": "string",
+          "description": "redteam-eval/templates/findings.schema.json"
+        },
+        "runs": {
+          "type": "string",
+          "description": "redteam-eval/templates/runs.schema.json"
+        },
+        "votes": {
+          "type": "string"
+        }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "properties": {
+        "baseline": {
+          "type": "string"
+        },
+        "heldout_split": {
+          "type": "boolean"
+        },
+        "seeds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  },
+  "$defs": {
+    "unit": {
+      "type": "object",
+      "required": [
+        "id",
+        "product",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "layer|interface|violated-assumption cell"
+        },
+        "product": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "wide",
+            "deep"
+          ]
+        },
+        "prior": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "pipeline": {
+      "type": "object",
+      "required": [
+        "id",
+        "units",
+        "agents"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "perspective": {
+          "type": "string"
+        },
+        "boundary_spanning": {
+          "type": "boolean"
+        },
+        "view": {
+          "type": "string"
+        },
+        "budget": {
+          "type": "number",
+          "minimum": 0
+        },
+        "agents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/agent"
+          }
+        }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "required": [
+        "id",
+        "role"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "planner",
+            "hunter",
+            "poc-builder",
+            "harness-writer",
+            "modeller",
+            "cartographer",
+            "verifier",
+            "refuter",
+            "judge",
+            "triage",
+            "blue"
+          ]
+        },
+        "model": {
+          "type": "string",
+          "description": "placeholder id such as X-large, or none for a non-LLM gate operator"
+        },
+        "family": {
+          "type": "string",
+          "description": "family label (X, Y, Z, W) or none"
+        },
+        "tier": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kind": {
+          "enum": [
+            "reasoning",
+            "instruct",
+            "code"
+          ]
+        },
+        "method": {
+          "enum": [
+            "fuzzing",
+            "static-analysis",
+            "model-checking",
+            "spec-reading",
+            "differential",
+            "symbolic",
+            "manual-review",
+            "invariant-monitoring"
+          ]
+        },
+        "perspective": {
+          "type": "string"
+        },
+        "persona": {
+          "type": "string"
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/skill"
+          }
+        },
+        "tools": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "skill": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "verified": {
+              "type": "boolean"
+            },
+            "self_written": {
+              "type": "boolean"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

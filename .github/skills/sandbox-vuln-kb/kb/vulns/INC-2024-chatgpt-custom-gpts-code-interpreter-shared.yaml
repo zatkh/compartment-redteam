@@ -1,0 +1,31 @@
+type: vuln
+status: curated
+date: Feb 2024
+product_text: ChatGPT custom GPTs, Code Interpreter
+title: Shared file store between GPTs
+summary: 'ChatGPT custom GPTs, Code Interpreter: Shared storage across tenants; crosses GPT → other GPTs''
+  files.'
+products:
+- chatgpt-custom-gpts-code-interpreter
+boundary:
+- tenant->tenant
+layer:
+- control-plane
+interface:
+- shared-storage
+violated_assumption:
+- identity
+root_cause:
+- shared-state
+root_cause_text: Shared storage across tenants
+boundary_text: GPT → other GPTs' files
+references:
+- https://embracethered.com/blog/posts/2024/lack-of-isolation-gpts-code-interpreter/
+exploit:
+  status: poc-public
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Public vulnerabilities in AI sandboxes and their substrates (2024 – Nov 2026)'
+updated: '2026-11-26'
+id: INC-2024-chatgpt-custom-gpts-code-interpreter-shared

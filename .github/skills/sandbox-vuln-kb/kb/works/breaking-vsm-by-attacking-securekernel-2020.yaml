@@ -1,0 +1,38 @@
+id: breaking-vsm-by-attacking-securekernel-2020
+type: work
+kind: attack
+role: attacks
+title: Breaking VSM by Attacking SecureKernel
+year: 2020
+venue: Black Hat USA, MSRC
+status: curated
+summary: 10 VTL0 → VTL1 bugs found by fuzzing securecalls with a retargeted hypercall fuzzer (Hyperseed)
+unique: Shows VTL1 lacks SLAT protection for itself; fixed addresses and shared pages
+interface_text: IumInvokeSecureService securecalls
+layer:
+- tee
+- hypervisor
+tee_form:
+- secure-world
+tee_impl:
+- windows-vtl1-trustlets
+interface:
+- securecall
+- hypercall
+primitive:
+- ext-tee
+discovery_method:
+- coverage-fuzzing
+code:
+  repos:
+  - microsoft/MSRC-Security-Research
+  license: []
+  project_status: []
+  text: Slides
+links:
+- https://github.com/microsoft/MSRC-Security-Research/blob/master/presentations/2020_08_BlackHatUSA/Breaking_VSM_by_Attacking_SecureKernel.pdf
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Confidential VMs, TEEs and VBS: attacks across the host → guest interface'
+updated: '2026-11-26'

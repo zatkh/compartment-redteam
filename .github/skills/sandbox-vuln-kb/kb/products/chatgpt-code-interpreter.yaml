@@ -1,0 +1,15 @@
+id: chatgpt-code-interpreter
+type: product
+kind: component
+name: ChatGPT code interpreter
+status: stub
+internal: false
+layer:
+- os-process
+identifiers:
+  keywords:
+  - chatgpt code interpreter
+tags_source: auto
+sources:
+- stub from INC-2024-chatgpt-code-interpreter-0din-container
+updated: '2026-11-26'

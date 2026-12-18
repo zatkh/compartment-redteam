@@ -1,0 +1,27 @@
+type: product
+status: curated
+internal: false
+tags_source: curated
+sources:
+- seed review (Nov 2026): curated identifiers
+updated: '2026-11-26'
+id: intel-tdx
+name: Intel TDX
+kind: substrate
+primitive:
+- ext-tee
+layer:
+- tee
+tee_form:
+- confidential-vm
+tee_impl:
+- intel-tdx
+identifiers:
+  keywords:
+  - intel tdx
+  - trust domain extensions
+attack_surface:
+- attestation-quote
+- interrupt-injection
+- page-management
+- vc-ve-handler

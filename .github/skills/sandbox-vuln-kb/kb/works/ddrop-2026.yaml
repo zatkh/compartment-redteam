@@ -1,0 +1,31 @@
+id: ddrop-2026
+type: work
+kind: attack
+role: attacks
+title: DDRop
+year: 2026
+venue: CCS
+status: curated
+summary: Active DDR5 interposer that drops write-backs
+unique: Forces TDs into debug mode and forges attestation
+interface_text: Missing memory freshness; TDX module and ASP flows
+layer:
+- tee
+interface:
+- dram-bus
+primitive:
+- ext-tee
+discovery_method:
+- physical-interposer
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: GitHub release announced, URL ❓; ETH record
+links:
+- https://www.research-collection.ethz.ch/items/168a7378-05d0-4435-b604-c4d127bf536e
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Confidential VMs, TEEs and VBS: attacks across the host → guest interface'
+updated: '2026-11-26'

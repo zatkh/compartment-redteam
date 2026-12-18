@@ -1,0 +1,38 @@
+id: confidential-containers-trustee-2023
+type: work
+kind: system
+role: isolates
+title: 'Confidential Containers: Trustee'
+year: 2023
+venue: 2023–
+status: curated
+summary: Key broker, attestation service and reference-value provider for CoCo
+unique: Many TEEs supported, including NVIDIA GPU evidence
+interface_text: Parses evidence and collateral sent by untrusted guests
+layer:
+- tee
+tee_form:
+- confidential-vm
+tee_impl:
+- generic
+interface:
+- attestation-quote
+- interpreter-object
+- mojo-ipc
+primitive:
+- ext-tee
+code:
+  repos:
+  - confidential-containers/trustee
+  license:
+  - Apache-2.0
+  project_status:
+  - active
+  text: confidential-containers/trustee · Apache-2.0 · active
+links:
+- https://github.com/confidential-containers/trustee
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): CPU TEE stacks, paravisors and attestation'
+updated: '2026-11-26'

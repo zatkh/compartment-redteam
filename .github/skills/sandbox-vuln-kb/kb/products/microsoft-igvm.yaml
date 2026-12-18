@@ -1,0 +1,35 @@
+id: microsoft-igvm
+type: product
+kind: substrate
+name: microsoft/igvm
+owner: microsoft
+internal: false
+status: curated
+repo: https://github.com/microsoft/igvm
+license: MIT
+project_status: Active; crate 0.5.0
+primitive:
+- ext-tee
+layer:
+- tee
+tee_form:
+- confidential-vm
+tee_impl:
+- generic
+attack_surface:
+- attestation-quote
+- interrupt-injection
+- page-management
+- vc-ve-handler
+isolation:
+  mechanism: Launch-image format for SEV-SNP / TDX
+role: OpenHCL, Cloud Hypervisor
+identifiers:
+  github:
+  - microsoft/igvm
+  keywords:
+  - igvm
+tags_source: auto
+sources:
+- 'seed review (Nov 2026): GitHub Repository Catalogue'
+updated: '2026-11-26'

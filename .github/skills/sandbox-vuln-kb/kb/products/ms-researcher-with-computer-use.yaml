@@ -1,0 +1,30 @@
+id: ms-researcher-with-computer-use
+type: product
+kind: platform
+name: Researcher with Computer Use
+owner: Microsoft
+internal: false
+status: curated
+primitive:
+- P1
+layer:
+- hypervisor
+attack_surface:
+- egress-proxy
+- hypercall
+- identity-endpoint
+- pool-lifecycle
+- vmbus
+isolation:
+  unit: Windows 365 for Agents VM hosting Linux containers; network proxy with safety classifiers
+  mechanism: W365A Cloud PC + containers
+  hypervisor: Azure VM
+evidence: 'Pub: Learn FAQ'
+identifiers:
+  keywords:
+  - researcher with computer use
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Stack Map: What Each Platform Runs On'
+updated: '2026-11-26'

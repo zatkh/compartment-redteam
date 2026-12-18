@@ -1,0 +1,23 @@
+[
+  { "id": "openshell", "name": "OpenShell", "repository": "https://github.com/NVIDIA/OpenShell" },
+  { "id": "firecracker", "name": "firecracker", "repository": "https://github.com/firecracker-microvm/firecracker" },
+  { "id": "cloud-hypervisor", "name": "cloud-hypervisor", "repository": "https://github.com/cloud-hypervisor/cloud-hypervisor" },
+  { "id": "libkrun", "name": "libkrun", "repository": "https://github.com/libkrun/libkrun" },
+  { "id": "microsandbox", "name": "microsandbox", "repository": "https://github.com/superradcompany/microsandbox" },
+  { "id": "hyperlight", "name": "hyperlight", "repository": "https://github.com/hyperlight-dev/hyperlight" },
+  { "id": "hyperlight-wasm", "name": "hyperlight-wasm", "repository": "https://github.com/hyperlight-dev/hyperlight-wasm" },
+  { "id": "hyperlight-js", "name": "hyperlight-js", "repository": "https://github.com/hyperlight-dev/hyperlight-js" },
+  { "id": "hyperlight-sandbox", "name": "hyperlight-sandbox", "repository": "https://github.com/hyperlight-dev/hyperlight-sandbox" },
+  { "id": "wasmtime", "name": "wasmtime", "repository": "https://github.com/bytecodealliance/wasmtime" },
+  { "id": "gvisor", "name": "gvisor", "repository": "https://github.com/google/gvisor" },
+  { "id": "litebox", "name": "litebox", "repository": "https://github.com/microsoft/litebox" },
+  { "id": "kata-containers", "name": "kata-containers", "repository": "https://github.com/kata-containers/kata-containers" },
+  { "id": "nsjail", "name": "nsjail", "repository": "https://github.com/google/nsjail" },
+  { "id": "bubblewrap", "name": "bubblewrap", "repository": "https://github.com/containers/bubblewrap" },
+  { "id": "sandbox-runtime", "name": "sandbox-runtime", "repository": "https://github.com/anthropics/sandbox-runtime" },
+  { "id": "toolhive", "name": "toolhive", "repository": "https://github.com/stacklok/toolhive" },
+  { "id": "agent-sandbox", "name": "agent-sandbox", "repository": "https://github.com/kubernetes-sigs/agent-sandbox" },
+  { "id": "opensandbox", "name": "OpenSandbox", "repository": "https://github.com/opensandbox-group/OpenSandbox" },
+  { "id": "e2b", "name": "E2B", "repository": "https://github.com/e2b-dev/E2B" },
+  { "id": "e2b-runtime", "name": "e2b-runtime", "repository": "https://github.com/e2b-dev/runtime" }
+]

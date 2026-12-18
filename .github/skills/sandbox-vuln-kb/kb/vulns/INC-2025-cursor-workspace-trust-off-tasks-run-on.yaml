@@ -1,0 +1,30 @@
+type: vuln
+status: curated
+date: Sep 2025
+product_text: Cursor (defaults)
+title: Workspace Trust off; tasks run on folder open
+summary: 'Cursor (defaults): Config-file trust; crosses Opening a repo → host.'
+products:
+- cursor
+boundary:
+- agent->host-user
+layer:
+- os-process
+interface:
+- config-file
+violated_assumption:
+- provenance
+root_cause:
+- config-trust
+root_cause_text: Config-file trust
+boundary_text: Opening a repo → host
+references:
+- https://www.oasis.security/blog/cursor-security-flaw
+exploit:
+  status: poc-public
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Public vulnerabilities in AI sandboxes and their substrates (2024 – Nov 2026)'
+updated: '2026-11-26'
+id: INC-2025-cursor-workspace-trust-off-tasks-run-on

@@ -1,0 +1,32 @@
+type: vuln
+status: curated
+date: Oct 2025
+product_text: Three agent products
+title: go test -exec, rg --pre, fd -x
+summary: 'Three agent products: Argument injection into pre-approved commands; crosses Injection → host,
+  past approval.'
+products:
+- three-agent-products
+boundary:
+- agent->host-user
+layer:
+- os-process
+interface:
+- command-allowlist
+violated_assumption:
+- completeness
+- provenance
+root_cause:
+- injection
+root_cause_text: Argument injection into pre-approved commands
+boundary_text: Injection → host, past approval
+references:
+- https://blog.trailofbits.com/categories/prompt-injection/
+exploit:
+  status: poc-public
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Public vulnerabilities in AI sandboxes and their substrates (2024 – Nov 2026)'
+updated: '2026-11-26'
+id: INC-2025-three-agent-products-go-test-exec-rg-pre-fd-x

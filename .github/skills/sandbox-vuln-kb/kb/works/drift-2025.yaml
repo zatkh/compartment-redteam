@@ -1,0 +1,31 @@
+id: drift-2025
+type: work
+kind: system
+role: defends
+title: DRIFT
+year: 2025
+venue: NeurIPS
+status: curated
+summary: Builds constraints, isolates injected content and validates dynamically around the tool loop
+unique: Also evaluated on AgentDyn's dynamic suites
+interface_text: Validators are LLM-driven ❓
+layer:
+- language-runtime
+- agent-harness
+primitive:
+- ext-harness
+code:
+  repos:
+  - SaFo-Lab/DRIFT
+  license:
+  - MIT
+  project_status:
+  - active
+  text: SaFo-Lab/DRIFT · MIT · active
+links:
+- https://github.com/SaFo-Lab/DRIFT
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Isolating AI agents: academic architectures'
+updated: '2026-11-26'

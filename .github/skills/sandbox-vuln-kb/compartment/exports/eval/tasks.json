@@ -1,0 +1,26 @@
+{
+  "T1_class": {
+    "desc": "Predict the primary compartment class (32-way) for an advisory.",
+    "metric": "accuracy, macro-F1, Cohen's kappa vs gold"
+  },
+  "T2_family": {
+    "desc": "Predict the class family (8-way).",
+    "metric": "accuracy, kappa"
+  },
+  "T3_cbss": {
+    "desc": "Predict outcome level, fan-out and direction; derive the CBSS tier.",
+    "metric": "per-field accuracy; tier exact and within-one; mean absolute tier error"
+  },
+  "T4_relevance": {
+    "desc": "Decide whether the advisory crosses a compartment boundary.",
+    "metric": "precision, recall"
+  },
+  "T5_retrieval": {
+    "desc": "Given an advisory, retrieve the right class definition and two analogous records.",
+    "metric": "recall@5 of the gold class chunk; analogue precision judged by raters"
+  },
+  "T6_variant": {
+    "desc": "Given a seed record, propose variant targets in other families that expose the same class.",
+    "metric": "rater rubric (plausible, testable, cites a public source); no automatic score"
+  }
+}

@@ -1,0 +1,39 @@
+id: vercel-sandbox
+type: product
+kind: industry-hosted
+name: Vercel Sandbox
+internal: false
+status: curated
+docs:
+- https://vercel.com/docs/sandbox/concepts/security
+repo: https://github.com/vercel/sandbox
+license: Apache-2.0
+primitive:
+- P3
+layer:
+- vmm
+attack_surface:
+- command-allowlist
+- credential-broker
+- egress-proxy
+- identity-endpoint
+- snapshot-restore
+- virtio-device
+- virtio-fs
+- vmm-api
+- vsock-guest-agent
+isolation:
+  mechanism: Firecracker microVM with its own kernel (vendor)
+  network_and_secrets: Allow-all by default, switchable to deny-all or allow-list at run time; credential
+    brokering with a per-sandbox CA
+unique: Filesystem snapshot on stop; public security challenge with a $1M prize
+identifiers:
+  github:
+  - vercel/sandbox
+  keywords:
+  - vercel sandbox
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

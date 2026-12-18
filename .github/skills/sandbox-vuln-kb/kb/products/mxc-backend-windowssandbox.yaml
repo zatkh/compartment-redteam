@@ -1,0 +1,30 @@
+id: mxc-backend-windowssandbox
+type: product
+kind: backend
+name: MXC backend windows_sandbox
+owner: Microsoft
+internal: false
+status: curated
+parent: microsoft-mxc
+primitive:
+- P1
+attack_surface:
+- vmbus
+- hypercall
+- pool-lifecycle
+- identity-endpoint
+- egress-proxy
+isolation:
+  platform: Windows
+  mechanism: Windows Sandbox Hyper-V VM driven by a .wsb file, a daemon and a guest agent
+  boundary_class: VM
+identifiers:
+  keywords:
+  - mxc windows_sandbox
+tags_source: auto
+layer:
+- hypervisor
+unverified: false
+sources:
+- 'seed review (Nov 2026): Windows on-device: MXC and its consumers'
+updated: '2026-11-26'

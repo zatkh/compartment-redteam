@@ -1,0 +1,29 @@
+id: isolated-vm-nd
+type: work
+kind: system
+role: isolates
+title: isolated-vm
+status: curated
+summary: Exposes V8 isolates to Node.js
+unique: Common in JS code-execution tools. Leaking a Reference to guest code gives full process control
+interface_text: Transferable handles and callbacks
+layer:
+- language-runtime
+interface:
+- interpreter-object
+primitive:
+- P6
+code:
+  repos:
+  - laverdet/isolated-vm
+  license:
+  - ISC
+  project_status: []
+  text: laverdet/isolated-vm · ISC · maintenance mode
+links:
+- https://github.com/laverdet/isolated-vm
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Wasm, language-level and software fault isolation'
+updated: '2026-11-26'

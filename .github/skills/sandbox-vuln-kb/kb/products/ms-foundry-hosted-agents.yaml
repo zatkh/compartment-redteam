@@ -1,0 +1,27 @@
+id: ms-foundry-hosted-agents
+type: product
+kind: platform
+name: Foundry hosted agents
+owner: Microsoft
+internal: false
+status: curated
+primitive: []
+layer:
+- vmm
+attack_surface:
+- egress-proxy
+- identity-endpoint
+- pool-lifecycle
+isolation:
+  unit: Per-session VM-isolated sandbox with the customer container inside
+  mechanism: Not publicly documented
+  hypervisor: Not publicly documented
+evidence: 'Pub: Microsoft Foundry docs ("per-session VM-isolated sandboxes")'
+identifiers:
+  keywords:
+  - foundry hosted agents
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Stack Map: What Each Platform Runs On'
+updated: '2026-11-26'

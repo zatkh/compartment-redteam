@@ -1,0 +1,36 @@
+id: tee-fail-2025
+type: work
+kind: attack
+role: attacks
+title: TEE.fail
+year: 2025
+venue: S&P 2026, Georgia Tech / Purdue
+status: curated
+summary: DDR5 bus snooping for under $1,000; extracts the Intel attestation key
+unique: Forged TDX quotes rated "UpToDate"; NVIDIA CC workloads ran unprotected yet passed attestation
+interface_text: Deterministic memory encryption; attestation chain
+layer:
+- tee
+tee_form:
+- enclave
+- confidential-vm
+tee_impl:
+- intel-sgx
+- intel-tdx
+- amd-sev-snp
+interface:
+- attestation-quote
+primitive:
+- ext-tee
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: tee.fail
+links:
+- https://tee.fail/
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Confidential VMs, TEEs and VBS: attacks across the host → guest interface'
+updated: '2026-11-26'

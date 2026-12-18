@@ -1,0 +1,33 @@
+id: github-copilot-cli
+type: product
+kind: substrate
+name: github/copilot-cli
+owner: github
+internal: false
+status: curated
+repo: https://github.com/github/copilot-cli
+license: Proprietary
+project_status: Active
+primitive:
+- P5
+layer:
+- os-process
+attack_surface:
+- command-allowlist
+- config-file
+- egress-proxy
+- procfs-mount
+- syscall
+- writable-root
+isolation:
+  mechanism: MXC process containment
+role: Local coding agent
+identifiers:
+  github:
+  - github/copilot-cli
+  keywords:
+  - copilot-cli
+tags_source: auto
+sources:
+- 'seed review (Nov 2026): GitHub Repository Catalogue'
+updated: '2026-11-26'

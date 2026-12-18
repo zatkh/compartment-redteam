@@ -1,0 +1,30 @@
+id: google-gemini-api-code-execution
+type: product
+kind: industry-hosted
+name: Google Gemini API code execution
+internal: false
+status: curated
+docs:
+- https://ai.google.dev/gemini-api/docs/code-execution
+primitive:
+- ext-gvisor
+layer:
+- os-process
+attack_surface:
+- egress-proxy
+- gpu-ioctl
+- procfs-mount
+- syscall
+isolation:
+  mechanism: Not documented; outside research describes gVisor ❓
+  network_and_secrets: No package installs; egress not documented
+unique: Python only, 30-second limit
+identifiers:
+  github: []
+  keywords:
+  - google gemini api code execution
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

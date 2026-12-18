@@ -1,0 +1,36 @@
+id: cellmate-2025
+type: work
+kind: system
+role: defends
+title: ceLLMate
+year: 2025
+venue: UCSD, [arXiv 2512.12594](https://arxiv.org/abs/2512.12594
+status: curated
+summary: Sandboxes browser agents at the HTTP layer; a site "agent sitemap" maps UI events to semantic
+  actions
+unique: Blocks WASP injections at 7.25–15% overhead
+interface_text: Needs Manifest V2 blocking webRequest (Chromium ≤138 with a legacy flag) and site-authored
+  sitemaps
+layer:
+- protocol-edge
+- browser
+interface:
+- tool-metadata
+primitive:
+- ext-harness
+code:
+  repos:
+  - earlence-security/cellmate
+  license:
+  - Apache-2.0
+  project_status:
+  - active
+  text: earlence-security/cellmate · Apache-2.0 · active
+links:
+- https://arxiv.org/abs/2512.12594
+- https://github.com/earlence-security/cellmate
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Isolating AI agents: academic architectures'
+updated: '2026-11-26'

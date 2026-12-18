@@ -1,0 +1,33 @@
+id: rust-vmm-mshv
+type: product
+kind: substrate
+name: rust-vmm/mshv
+owner: rust-vmm
+internal: false
+status: curated
+repo: https://github.com/rust-vmm/mshv
+license: Apache-2.0
+project_status: Slow; 0.7.1
+primitive:
+- P2
+layer:
+- vmm
+attack_surface:
+- hypercall
+- pool-lifecycle
+- snapshot-restore
+- virtio-device
+- virtio-fs
+- vsock-guest-agent
+isolation:
+  mechanism: /dev/mshv ioctl crates (x86_64)
+role: Cloud Hypervisor on MSHV
+identifiers:
+  github:
+  - rust-vmm/mshv
+  keywords:
+  - mshv
+tags_source: auto
+sources:
+- 'seed review (Nov 2026): GitHub Repository Catalogue'
+updated: '2026-11-26'

@@ -1,0 +1,32 @@
+id: fides-2025
+type: work
+kind: system
+role: defends
+title: FIDES
+year: 2025
+venue: Microsoft Research, [arXiv 2505.23643](https://arxiv.org/abs/2505.23643
+status: curated
+summary: Planner tracks confidentiality and integrity labels on every value
+unique: Formal label lattice; already shipping as experimental middleware in Microsoft Agent Framework
+interface_text: Labels are only as good as tool annotations
+layer:
+- agent-harness
+primitive:
+- ext-harness
+code:
+  repos:
+  - microsoft/fides
+  - microsoft/fides-gateway
+  license:
+  - MIT
+  project_status: []
+  text: microsoft/fides · MIT; microsoft/fides-gateway for MCP
+links:
+- https://arxiv.org/abs/2505.23643
+- https://github.com/microsoft/fides
+- https://github.com/microsoft/fides-gateway
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Isolating AI agents: academic architectures'
+updated: '2026-11-26'

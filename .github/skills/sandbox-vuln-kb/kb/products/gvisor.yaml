@@ -1,0 +1,27 @@
+type: product
+status: curated
+internal: false
+tags_source: curated
+sources:
+- seed review (Nov 2026): curated identifiers
+updated: '2026-11-26'
+id: gvisor
+name: gVisor
+kind: substrate
+primitive:
+- ext-gvisor
+repo: https://github.com/google/gvisor
+identifiers:
+  osv:
+  - ecosystem: Go
+    name: gvisor.dev/gvisor
+  github:
+  - google/gvisor
+  keywords:
+  - gvisor
+layer:
+- os-process
+attack_surface:
+- gpu-ioctl
+- procfs-mount
+- syscall

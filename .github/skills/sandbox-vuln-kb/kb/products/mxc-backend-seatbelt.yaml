@@ -1,0 +1,31 @@
+id: mxc-backend-seatbelt
+type: product
+kind: backend
+name: MXC backend seatbelt
+owner: Microsoft
+internal: false
+status: curated
+parent: microsoft-mxc
+primitive:
+- P5
+attack_surface:
+- syscall
+- config-file
+- writable-root
+- command-allowlist
+- egress-proxy
+- procfs-mount
+isolation:
+  platform: macOS
+  mechanism: Seatbelt profile (deny default)
+  boundary_class: Same kernel
+identifiers:
+  keywords:
+  - mxc seatbelt
+tags_source: auto
+layer:
+- os-process
+unverified: false
+sources:
+- 'seed review (Nov 2026): Windows on-device: MXC and its consumers'
+updated: '2026-11-26'

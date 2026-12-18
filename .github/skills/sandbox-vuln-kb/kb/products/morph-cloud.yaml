@@ -1,0 +1,29 @@
+id: morph-cloud
+type: product
+kind: industry-hosted
+name: Morph Cloud
+internal: false
+status: curated
+docs:
+- https://cloud.morph.so/docs/developers
+repo: https://github.com/morph-labs/morph-python-sdk
+license: Apache-2.0
+layer:
+- hypervisor
+- protocol-edge
+attack_surface:
+- egress-proxy
+isolation:
+  mechanism: MorphVM; hypervisor ❓
+  network_and_secrets: API-key-protected HTTP endpoints; egress ❓
+unique: '"Infinibranch": copies a live VM, memory and disk, N ways in under 250 ms (vendor)'
+identifiers:
+  github:
+  - morph-labs/morph-python-sdk
+  keywords:
+  - morph cloud
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

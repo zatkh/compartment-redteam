@@ -1,0 +1,25 @@
+id: segue-colorguard-2025
+type: work
+kind: system
+role: isolates
+title: Segue & ColorGuard
+year: 2025
+venue: ASPLOS
+status: curated
+summary: Segue uses an x86 segment base for SFI addressing; ColorGuard uses MPK-coloured guard regions
+unique: Removes 44.7% of Wasm overhead; up to 15× more instances per process
+interface_text: Linear memory via gs; MPK keys
+layer:
+- language-runtime
+primitive:
+- P6
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: Changes explored in Wasm2c, WAMR and Wasmtime ❓
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Wasm, language-level and software fault isolation'
+updated: '2026-11-26'

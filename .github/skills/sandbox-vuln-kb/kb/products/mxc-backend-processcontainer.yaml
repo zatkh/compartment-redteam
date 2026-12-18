@@ -1,0 +1,32 @@
+id: mxc-backend-processcontainer
+type: product
+kind: backend
+name: MXC backend processcontainer
+owner: Microsoft
+internal: false
+status: curated
+parent: microsoft-mxc
+primitive:
+- P5
+attack_surface:
+- syscall
+- config-file
+- writable-root
+- command-allowlist
+- egress-proxy
+- procfs-mount
+isolation:
+  platform: Windows 11 24H2+
+  mechanism: 'Tier 1: BaseContainer / CreateProcessSecurityEnvironment (25H2+). Tier 2: AppContainer +
+    BFS (compiled out). Tier 3: AppContainer + DACL ACEs. WFP egress filters; job objects for UI limits'
+  boundary_class: Same kernel
+identifiers:
+  keywords:
+  - mxc processcontainer
+tags_source: auto
+layer:
+- os-process
+unverified: false
+sources:
+- 'seed review (Nov 2026): Windows on-device: MXC and its consumers'
+updated: '2026-11-26'

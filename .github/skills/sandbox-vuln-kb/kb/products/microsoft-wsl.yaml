@@ -1,0 +1,33 @@
+id: microsoft-wsl
+type: product
+kind: substrate
+name: microsoft/WSL
+owner: microsoft
+internal: false
+status: curated
+repo: https://github.com/microsoft/WSL
+license: MIT
+project_status: Active
+primitive:
+- P5
+layer:
+- os-process
+attack_surface:
+- command-allowlist
+- config-file
+- egress-proxy
+- procfs-mount
+- syscall
+- writable-root
+isolation:
+  mechanism: WSL2 utility VM; WSLC container CLI/SDK
+role: MXC wslc
+identifiers:
+  github:
+  - microsoft/WSL
+  keywords:
+  - wsl
+tags_source: auto
+sources:
+- 'seed review (Nov 2026): GitHub Repository Catalogue'
+updated: '2026-11-26'

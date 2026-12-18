@@ -1,0 +1,34 @@
+id: arm-cca-tf-rmm-2022
+type: work
+kind: system
+role: isolates
+title: 'Arm CCA: TF-RMM'
+year: 2022
+venue: 2022–
+status: curated
+summary: Realm Management Monitor at R-EL2
+unique: Hypervisor drives Realms through RMI; Realms call RSI. AFL++ fuzzing of a fake-host build ships in-tree
+interface_text: Hypervisor-chosen RMI arguments; EL3 responses
+layer:
+- tee
+tee_form:
+- confidential-vm
+tee_impl:
+- arm-cca
+primitive:
+- ext-tee
+code:
+  repos:
+  - TF-RMM/tf-rmm
+  license:
+  - BSD-3-Clause
+  project_status:
+  - active
+  text: TF-RMM/tf-rmm · BSD-3-Clause · active
+links:
+- https://github.com/TF-RMM/tf-rmm
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): CPU TEE stacks, paravisors and attestation'
+updated: '2026-11-26'

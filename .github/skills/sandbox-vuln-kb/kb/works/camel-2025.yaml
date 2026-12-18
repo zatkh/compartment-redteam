@@ -1,0 +1,32 @@
+id: camel-2025
+type: work
+kind: system
+role: defends
+title: CaMeL
+year: 2025
+venue: Google DeepMind / ETH
+status: curated
+summary: A privileged LLM writes a program; a quarantined LLM parses untrusted data; a custom interpreter
+  tracks capabilities on each value
+unique: 'Capability-tagged dataflow: untrusted data never reaches the planner'
+interface_text: The authors warn the interpreter likely has bugs. Utility drops on data-dependent tasks
+layer:
+- language-runtime
+- agent-harness
+primitive:
+- ext-harness
+code:
+  repos:
+  - google-research/camel-prompt-injection
+  license:
+  - Apache-2.0
+  project_status:
+  - research artefact
+  text: google-research/camel-prompt-injection · Apache-2.0 · research artefact
+links:
+- https://github.com/google-research/camel-prompt-injection
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Isolating AI agents: academic architectures'
+updated: '2026-11-26'

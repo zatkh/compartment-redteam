@@ -1,0 +1,41 @@
+id: microsoft-nvx
+type: product
+kind: substrate
+name: microsoft/nvx
+owner: microsoft
+internal: false
+status: curated
+repo: https://github.com/microsoft/nvx
+license: MIT
+project_status: Active
+primitive:
+- P2
+- P5
+layer:
+- vmm
+- os-process
+attack_surface:
+- command-allowlist
+- config-file
+- egress-proxy
+- hypercall
+- pool-lifecycle
+- procfs-mount
+- snapshot-restore
+- syscall
+- virtio-device
+- virtio-fs
+- vsock-guest-agent
+- writable-root
+isolation:
+  mechanism: OpenVMM-fork micro-VM, Linux guest; KVM/MSHV/WHP; tiered snapshots
+role: MXC microvm backend; ACI edge SDK
+identifiers:
+  github:
+  - microsoft/nvx
+  keywords:
+  - nvx
+tags_source: auto
+sources:
+- 'seed review (Nov 2026): GitHub Repository Catalogue'
+updated: '2026-11-26'

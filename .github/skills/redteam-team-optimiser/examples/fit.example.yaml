@@ -1,0 +1,34 @@
+# Role-fit table for `team_opt.py assign`. Fictional scores, e.g. measured role success on planted bugs.
+roles:
+  - {id: planner, slots: 1, group: producer}
+  - {id: hunter, slots: 2, group: producer}
+  - {id: poc-builder, slots: 1, group: producer}
+  - {id: refuter, slots: 1, group: reviewer}
+  - {id: judge, slots: 1, group: reviewer}
+models:
+  - {id: X-large, family: X, tier: 3, max_slots: 2}
+  - {id: X-small, family: X, tier: 1, max_slots: 3}
+  - {id: Y-coder, family: Y, tier: 3, max_slots: 2}
+  - {id: Z-large, family: Z, tier: 3, max_slots: 2}
+  - {id: W-mid, family: W, tier: 2, max_slots: 2}
+fit:   # model -> role -> score (higher is better); a missing entry means "not allowed"
+  X-large: {planner: 0.72, hunter: 0.61, poc-builder: 0.40, refuter: 0.55, judge: 0.60}
+  X-small: {planner: 0.35, hunter: 0.30, poc-builder: 0.25, refuter: 0.40, judge: 0.38}
+  Y-coder: {planner: 0.45, hunter: 0.52, poc-builder: 0.70, refuter: 0.48, judge: 0.42}
+  Z-large: {planner: 0.60, hunter: 0.63, poc-builder: 0.45, refuter: 0.66, judge: 0.64}
+  W-mid:   {planner: 0.40, hunter: 0.44, poc-builder: 0.38, refuter: 0.50, judge: 0.55}
+tier_gap: 1                                  # producers come from one tier band [t, t + 1]
+reviewer_family_policy: different-from-producer
+skills:
+  cap: 3
+  required: [redteam-evidence-gate]
+  catalogue:
+    - {name: codeql-dataflow, roles: [hunter], utility: 0.12}
+    - {name: semgrep-dataflow, roles: [hunter], utility: 0.09}
+    - {name: tla-modelling, roles: [hunter, planner], utility: 0.10}
+    - {name: sandbox-vuln-kb, roles: [planner, hunter], utility: 0.15}
+    - {name: nested-vm-poc-kit, roles: [poc-builder], utility: 0.18}
+    - {name: auto-written-x, roles: [hunter], utility: 0.20, self_written: true, verified: false}
+    - {name: redteam-adversarial-review, roles: [refuter, judge], utility: 0.14}
+    - {name: verbose-style-guide, roles: [judge], utility: -0.02}
+  conflicts: [[codeql-dataflow, semgrep-dataflow]]

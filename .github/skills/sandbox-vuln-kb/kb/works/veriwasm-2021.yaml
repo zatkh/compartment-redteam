@@ -1,0 +1,30 @@
+id: veriwasm-2021
+type: work
+kind: system
+role: isolates
+title: VeriWasm
+year: 2021
+venue: NDSS, UCSD + Fastly
+status: curated
+summary: Static SFI verifier for native code compiled from Wasm
+unique: Removes the compiler from the TCB; deployed at Fastly
+interface_text: None at run time
+layer:
+- language-runtime
+interface:
+- attestation-quote
+primitive:
+- P6
+code:
+  repos:
+  - PLSysSec/veriwasm
+  license: []
+  project_status: []
+  text: PLSysSec/veriwasm · licence ❓
+links:
+- https://github.com/PLSysSec/veriwasm
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Wasm, language-level and software fault isolation'
+updated: '2026-11-26'

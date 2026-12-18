@@ -1,0 +1,41 @@
+id: ms-confidential-aci
+type: product
+kind: platform
+name: Confidential ACI
+owner: Microsoft
+internal: false
+status: curated
+primitive:
+- P1
+- ext-tee
+layer:
+- hypervisor
+- tee
+tee_form:
+- confidential-vm
+tee_impl:
+- amd-sev-snp
+attack_surface:
+- attestation-quote
+- egress-proxy
+- hypercall
+- identity-endpoint
+- interrupt-injection
+- page-management
+- pool-lifecycle
+- vc-ve-handler
+- vmbus
+isolation:
+  unit: Hyper-V-isolated SEV-SNP utility VM; Rego execution policy enforced in hcsshim; attested key release via
+    sidecars
+  mechanism: HCS + SNP
+  hypervisor: Microsoft Hypervisor + AMD SEV-SNP
+evidence: 'Pub: Learn; hcsshim; confidential-sidecar-containers'
+identifiers:
+  keywords:
+  - confidential aci
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Stack Map: What Each Platform Runs On'
+updated: '2026-11-26'

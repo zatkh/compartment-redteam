@@ -1,0 +1,27 @@
+id: hyperlight-nd
+type: work
+kind: system
+role: isolates
+title: Hyperlight
+venue: Microsoft, CNCF Sandbox
+status: curated
+summary: Function-sized micro-VM with no guest kernel and no virtual devices
+unique: Smallest VM-backed interface in the survey
+interface_text: Registered host function calls only
+layer:
+- language-runtime
+interface:
+- host-function
+code:
+  repos:
+  - hyperlight-dev/hyperlight
+  license: []
+  project_status: []
+  text: hyperlight-dev/hyperlight
+links:
+- https://github.com/hyperlight-dev/hyperlight
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): MicroVMs, VMMs and fast start'
+updated: '2026-11-26'

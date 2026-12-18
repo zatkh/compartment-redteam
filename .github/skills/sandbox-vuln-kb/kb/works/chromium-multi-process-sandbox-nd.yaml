@@ -1,0 +1,27 @@
+id: chromium-multi-process-sandbox-nd
+type: work
+kind: system
+role: isolates
+title: Chromium multi-process sandbox
+status: curated
+summary: Broker/target model; on Windows, a restricted token, job object, alternate desktop, integrity
+  levels, mitigation policies and AppContainer/LPAC
+unique: Principle that emulation is not security
+interface_text: Sandbox IPC forwarding Win32 calls to the broker's policy engine; Mojo
+layer:
+- browser
+- os-process
+interface:
+- mojo-ipc
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: Design doc
+links:
+- https://chromium.googlesource.com/chromium/src/+/main/docs/design/sandbox.md
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Browser sandboxes'
+updated: '2026-11-26'

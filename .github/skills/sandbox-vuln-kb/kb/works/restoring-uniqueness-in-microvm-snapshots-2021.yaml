@@ -1,0 +1,27 @@
+id: restoring-uniqueness-in-microvm-snapshots-2021
+type: work
+kind: system
+role: isolates
+title: Restoring Uniqueness in MicroVM Snapshots
+year: 2021
+venue: AWS, [arXiv 2102.12892](https://arxiv.org/abs/2102.12892
+status: curated
+summary: Shows that snapshot clones share secrets, RNG state, UUIDs, nonces and even TCP/TLS sessions
+unique: Proposes MADV_WIPEONSUSPEND plus a VM generation-ID notification
+interface_text: Generation-ID notification to the guest
+layer:
+- vmm
+interface:
+- snapshot-restore
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: No public code found
+links:
+- https://arxiv.org/abs/2102.12892
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): MicroVMs, VMMs and fast start'
+updated: '2026-11-26'

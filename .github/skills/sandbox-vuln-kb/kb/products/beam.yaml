@@ -1,0 +1,29 @@
+id: beam
+type: product
+kind: industry-hosted
+name: Beam (beta9)
+internal: false
+status: curated
+docs:
+- https://docs.beam.cloud/v2/sandbox/overview
+repo: https://github.com/beam-cloud/beta9
+license: AGPL-3.0
+layer:
+- os-process
+- vmm
+attack_surface:
+- command-allowlist
+isolation:
+  mechanism: Container by default; microVM with use_vm=True (vendor)
+  network_and_secrets: Block-all or host/CIDR allow-list; brokered placeholder secrets
+unique: Fork from memory snapshot; GPUs
+identifiers:
+  github:
+  - beam-cloud/beta9
+  keywords:
+  - beam
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

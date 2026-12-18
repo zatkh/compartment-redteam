@@ -1,0 +1,28 @@
+id: mcp-run-python
+type: product
+kind: industry-local
+name: mcp-run-python
+internal: false
+status: curated
+repo: https://github.com/pydantic/mcp-run-python
+license: MIT
+layer:
+- language-runtime
+- agent-harness
+attack_surface:
+- interpreter-object
+- prompt-context
+isolation:
+  mechanism: Pyodide (Wasm) in Deno
+  network_and_secrets: README warns Python code can reach JavaScript
+unique: Successor "Monty"
+identifiers:
+  github:
+  - pydantic/mcp-run-python
+  keywords:
+  - mcp-run-python
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Local and developer-side sandboxes'
+updated: '2026-11-26'

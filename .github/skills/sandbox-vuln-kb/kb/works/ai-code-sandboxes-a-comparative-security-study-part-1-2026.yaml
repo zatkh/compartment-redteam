@@ -1,0 +1,28 @@
+id: ai-code-sandboxes-a-comparative-security-study-part-1-2026
+type: work
+kind: benchmark
+role: evaluates
+title: 'AI Code Sandboxes: A Comparative Security Study, Part 1'
+year: 2026
+venue: '[arXiv 2606.08433](https://arxiv.org/abs/2606.08433'
+status: curated
+summary: Compares five AI-sandbox products on six engine-level axes
+unique: Engine classes separate cleanly, but downstream version-pin lag (up to 471+ days) dominates exposure
+interface_text: Not peer-reviewed; no live probing
+layer:
+- agent-harness
+code:
+  repos:
+  - orbitalab/RnD-ai-sandboxes-sec-study-part-1
+  license:
+  - Apache-2.0
+  project_status: []
+  text: orbitalab/RnD-ai-sandboxes-sec-study-part-1 · Apache-2.0 per the paper ❓
+links:
+- https://arxiv.org/abs/2606.08433
+- https://github.com/orbitalab/RnD-ai-sandboxes-sec-study-part-1
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Containment benchmarks and evaluation sandboxes'
+updated: '2026-11-26'

@@ -1,0 +1,29 @@
+id: curing-2025
+type: work
+kind: attack
+role: attacks
+title: Curing
+year: 2025
+venue: ARMO
+status: curated
+summary: Rootkit that performs file and network actions through io_uring
+unique: Invisible to Falco and default Tetragon
+interface_text: io_uring as an alternate kernel entry
+layer:
+- os-process
+interface:
+- io-uring
+code:
+  repos:
+  - armosec/curing
+  license:
+  - none-found
+  project_status: []
+  text: armosec/curing · no licence
+links:
+- https://github.com/armosec/curing
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): VM, container and browser escapes'
+updated: '2026-11-26'

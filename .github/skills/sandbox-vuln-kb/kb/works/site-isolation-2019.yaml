@@ -1,0 +1,25 @@
+id: site-isolation-2019
+type: work
+kind: system
+role: isolates
+title: Site Isolation
+year: 2019
+venue: USENIX Security
+status: curated
+summary: One renderer process per site, plus cross-site data filtering
+unique: Mitigates Spectre and compromised renderers
+interface_text: IPC checks against site-locked processes
+layer:
+- browser
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: Paper
+links:
+- https://www.usenix.org/conference/usenixsecurity19/presentation/reis
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Browser sandboxes'
+updated: '2026-11-26'

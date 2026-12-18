@@ -1,0 +1,13 @@
+{
+  "type": "red-blue",
+  "description": "Fictional red-vs-blue meta-game: red success rate of each red-cell configuration against each blue (gate and court) configuration, 20 plays per pairing",
+  "rows": ["X-large-fuzz", "Y-coder-audit", "Z-mini-diff", "W-base-grep"],
+  "cols": ["gate-strict", "gate-lab-repro", "court-crossfamily"],
+  "payoff": [
+    [0.85, 0.35, 0.45],
+    [0.40, 0.65, 0.50],
+    [0.55, 0.50, 0.30],
+    [0.15, 0.30, 0.10]
+  ],
+  "plays": 20
+}

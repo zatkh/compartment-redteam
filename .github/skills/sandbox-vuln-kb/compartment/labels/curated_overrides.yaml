@@ -1,0 +1,24 @@
+# Hand-curated labels for seed records whose text is too thin for the rules
+# (mostly attack papers that received CVEs). Basis: the public work summaries in
+# kb/works/ and the links in each kb/vulns record. Status "curated-assistant":
+# an assistant applied the labelling guide; confirm with two human raters.
+# duplicate_of marks the same bug reached through another source (excluded from rates).
+CVE-2024-25743: {family: tee-cvm, arc: S, cls: E2, cls_secondary: [G4], ch: E, ol: C, f: 1, dir: IN, ap: B, tm: I, br: P, title: "Heckler: hypervisor-injected interrupts alter application state inside SEV-SNP and TDX guests"}
+CVE-2024-25742: {family: tee-cvm, arc: S, cls: E2, ch: E, ol: C, f: 1, dir: IN, ap: B, tm: I, br: P, title: "WeSee: malicious #VC exceptions injected into SEV-SNP guests"}
+CVE-2023-20592: {family: tee-cvm, arc: S, cls: P5, cls_secondary: [E3], ch: S, ol: C, f: 3, dir: IN, ap: B, tm: I, br: H, title: "CacheWarp: host-issued INVD reverts SEV guest writes"}
+CVE-2025-0033: {family: tee-cvm, arc: S, cls: P5, cls_secondary: [L1], ch: L, ol: C, f: 3, dir: IN, ap: B, tm: I, br: H, title: "RMPocalypse: RMP initialisation lets the host corrupt SEV-SNP protection state"}
+CVE-2025-29943: {family: tee-cvm, arc: S, cls: P5, ch: S, ol: C, f: 3, dir: IN, ap: B, tm: I, br: H, title: "StackWarp: stack-engine state manipulation against SEV-SNP guests"}
+CVE-2026-40670: {family: tee-cvm, arc: S, cls: E3, cls_secondary: [O2], ch: E, ol: A, f: 3, dir: IN, ap: B, tm: I, br: H, title: "AMD-SB-3038: host could overlap MMIO regions with guest DRAM"}
+CVE-2023-36880: {family: tee-vbs-enclave, arc: S, cls: G1, cls_secondary: [O1], ch: G, ol: C, f: 1, dir: IN, ap: B, tm: I, br: F, title: "VBS enclave call-boundary write primitive chained with a timing bug"}
+CVE-2026-83498: {family: tee-vbs-enclave, arc: S, cls: G1, cls_secondary: [O1], ch: G, ol: C, f: 1, dir: IN, ap: B, tm: I, br: F, title: "Playing It SFAPE: VBS enclave 4-byte write chained to code execution"}
+CVE-2021-29657: {family: vm-hypervisor, arc: C, cls: O1, cls_secondary: [G3], ch: O, ol: C, f: 3, dir: OUT, ap: B, tm: I, br: P, title: "KVM nested SVM: VMCB double fetch lets a guest escape (An EPYC escape)"}
+CVE-2026-99312: {family: vm-hypervisor, arc: C, cls: L4, cls_secondary: [G3], ch: L, ol: C, f: 3, dir: OUT, ap: B, tm: I, br: P, unverified: true, title: "KVM nested SVM: stale MMU context after INIT (third-party report)"}
+CVE-2021-30633: {family: browser-renderer, arc: C, cls: G3, ch: G, ol: C, f: 3, dir: OUT, ap: U, tm: I, br: P, title: "Chrome: browser-process use-after-free reachable from a compromised renderer"}
+CVE-2025-2783: {family: browser-renderer, arc: C, cls: G2, ch: G, ol: C, f: 3, dir: OUT, ap: U, tm: I, br: P, title: "Chrome on Windows: Mojo handle validation lets a renderer escape the sandbox"}
+CVE-2020-2023: {family: vm-container, arc: C, cls: P4, cls_secondary: [A1], ch: M, ol: A, f: 3, dir: OUT, cx: 1, ap: B, tm: I, br: P, title: "Kata Containers: guest could reach the shared host mount (part of an escape chain)"}
+CVE-2024-9143: {boundary_relevant: false, title: "OpenSSL bug found by an AI fuzzer (tooling seed, not a boundary record)"}
+CVE-2026-1386: {duplicate_of: GHSA-36j2-f825-qvgc}
+GHSA-xr7r-f8xq-vfvv: {duplicate_of: CVE-2024-21626}
+GHSA-9493-h29p-rfm2: {duplicate_of: CVE-2025-31133}
+GHSA-qw9x-cqr3-wc7r: {duplicate_of: CVE-2025-31133}
+GHSA-cgrx-mc8f-2prm: {duplicate_of: CVE-2025-31133}

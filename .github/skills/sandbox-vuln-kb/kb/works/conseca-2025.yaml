@@ -1,0 +1,30 @@
+id: conseca-2025
+type: work
+kind: system
+role: defends
+title: Conseca
+year: 2025
+venue: HotOS, Google, [arXiv 2501.17070](https://arxiv.org/abs/2501.17070
+status: curated
+summary: Generates just-in-time, task-specific policies from trusted context and enforces them deterministically
+unique: Policies are human-readable, and the idea has already moved into a shipping CLI
+interface_text: LLM-written policy; brittle regex constraints; trusted-context boundary set by hand
+layer:
+- agent-harness
+primitive:
+- ext-harness
+code:
+  repos:
+  - google-gemini/gemini-cli
+  license: []
+  project_status: []
+  text: No research repo; a Conseca module ships inside google-gemini/gemini-cli (packages/core/src/safety/conseca)
+    ❓
+links:
+- https://arxiv.org/abs/2501.17070
+- https://github.com/google-gemini/gemini-cli
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Isolating AI agents: academic architectures'
+updated: '2026-11-26'

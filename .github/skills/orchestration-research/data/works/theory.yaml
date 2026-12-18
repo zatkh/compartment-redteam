@@ -1,0 +1,834 @@
+- id: shapley-1953
+  title: A value for n-person games (with Banzhaf 1965, weighted voting)
+  who: L. S. Shapley; J. F. Banzhaf III
+  year: 1953
+  venue: Contributions to the Theory of Games II (Annals of Mathematics Studies 28)
+  url: https://doi.org/10.1515/9781400881970-018
+  topic: theory-coop
+  finding: Credits each member with its average marginal contribution over all orders in which the group could form;
+    Banzhaf averages over all subsets instead.
+  unique: The only split that is efficient, symmetric, ignores null players and is additive. In a bug-coverage game
+    each confirmed bug's value splits equally among the agents that found it, so exact credit is cheap; Banzhaf
+    gives each of k duplicate finders 2^-(k-1).
+  maps: Credit agents with the exact Shapley split of confirmed bugs (orch_metrics credit); use Banzhaf to reward
+    unique finds harder.
+  verified: false
+- id: sandholm-1999
+  title: Coalition structure generation with worst case guarantees
+  who: Sandholm, Larson, Andersson, Shehory, Tohme
+  year: 1999
+  venue: Artificial Intelligence 111
+  url: https://doi.org/10.1016/S0004-3702(99)00036-3
+  topic: theory-coop
+  finding: Splitting agents into subgroups to maximise total value is NP-complete; gives an anytime search with
+    a worst-case bound.
+  unique: Proves a minimum amount of search is needed before any bound holds, and reaches a tight bound exactly
+    there; each extra searched node halves it.
+  maps: If you search over who teams with whom, use anytime search that reports its bound.
+  verified: true
+- id: rahwan-2015
+  title: 'Coalition structure generation: A survey'
+  who: Rahwan, Michalak, Wooldridge, Jennings
+  year: 2015
+  venue: Artificial Intelligence 229
+  url: https://doi.org/10.1016/j.artint.2015.08.004
+  topic: theory-coop
+  finding: Surveys exact, anytime, compact-representation and constrained algorithms for partitioning agents, including
+    externalities between coalitions.
+  unique: One map from algorithm family to setting; the number of partitions grows faster than exponentially (Bell
+    numbers).
+  maps: Exact methods for small pools only; treat duplicated work between subgroups as an externality.
+  verified: true
+- id: michalak-2016
+  title: A hybrid exact algorithm for complete set partitioning (ODP-IP)
+  who: Michalak, Rahwan, Elkind, Wooldridge, Jennings
+  year: 2016
+  venue: Artificial Intelligence 230
+  url: https://doi.org/10.1016/j.artint.2015.09.006
+  topic: theory-coop
+  finding: Removes redundant steps from the standard dynamic program and merges it with tree search; also solves
+    combinatorial-auction winner determination.
+  unique: The O(3^n) hybrid beat an O(2^n) algorithm by orders of magnitude on every instance tested.
+  maps: Exact optimal subgrouping of a small pool of agent configurations once subgroup values can be estimated.
+  verified: true
+- id: shehory-kraus-1998
+  title: Methods for task allocation via agent coalition formation
+  who: Shehory, Kraus
+  year: 1998
+  venue: Artificial Intelligence 101
+  url: https://doi.org/10.1016/S0004-3702(98)00045-9
+  topic: theory-coop
+  finding: Distributed anytime algorithms form coalitions for tasks no single agent can do, including overlapping
+    coalitions and task precedence.
+  unique: Low ratio bounds from set-cover approximation; an influential-paper award in 2014.
+  maps: Describe each trust-boundary task as a required skill set and greedily form small pipelines that cover it.
+  verified: true
+- id: bogomolnaia-jackson-2002
+  title: The stability of hedonic coalition structures
+  who: Bogomolnaia, Jackson
+  year: 2002
+  venue: Games and Economic Behavior 38
+  url: https://ideas.repec.org/a/eee/gamebe/v38y2002i2p201-230.html
+  topic: theory-coop
+  finding: When each player's payoff depends only on its own coalition, gives conditions for stable partitions (core,
+    Nash, individual stability).
+  unique: Symmetric additive preferences guarantee a Nash-stable partition (unverified); top-coalition and common-ranking
+    conditions give core stability.
+  maps: With a symmetric pairwise complementarity matrix, local moves of single agents between subgroups always
+    converge.
+  verified: false
+- id: castro-2009
+  title: Polynomial calculation of the Shapley value based on sampling
+  who: Castro, Gomez, Tejada
+  year: 2009
+  venue: Computers and Operations Research 36
+  url: https://www.sciencedirect.com/science/article/pii/S0305054808000804
+  topic: theory-coop
+  finding: Estimates Shapley values by sampling random join orders and averaging marginal contributions.
+  unique: Polynomial-time estimation with error control; the standard baseline estimator.
+  maps: Estimate role credit from sampled ablation runs when value has synergies beyond coverage.
+  verified: true
+- id: rozemberczki-sarkar-2021
+  title: The Shapley value of classifiers in ensemble games
+  who: Rozemberczki, Sarkar
+  year: 2021
+  venue: CIKM 2021
+  url: https://arxiv.org/abs/2101.02153
+  repo: benedekrozemberczki/shapley
+  repo_status: verified
+  topic: theory-coop
+  finding: Treats an ensemble of classifiers as a weighted voting game and estimates each member's Shapley value.
+  unique: Shapley values support pruning the ensemble and give adversarial members low value.
+  maps: Value each critic in the acceptance vote; drop low or negative ones.
+  verified: true
+- id: agentshap-2025
+  title: 'AgentSHAP: Interpreting LLM agent tool importance with Monte Carlo Shapley value estimation'
+  who: Horovicz
+  year: 2025
+  venue: arXiv 2512.12597
+  url: https://arxiv.org/abs/2512.12597
+  repo: GenAISHAP/TokenSHAP
+  repo_status: verified (contains AgentSHAP)
+  topic: theory-coop
+  finding: Black-box attribution of an agent's tools by rerunning it with tool subsets and comparing responses.
+  unique: Presented as the first tool-level Shapley attribution; Monte Carlo sampling avoids the 2^n cost.
+  maps: Value skills per target class, scoring verified progress rather than response similarity.
+  verified: true
+- id: shapleyflow-2025
+  title: Understanding and optimizing agentic workflows via Shapley value
+  who: Yang et al.
+  year: 2025
+  venue: arXiv 2502.00510
+  url: https://arxiv.org/abs/2502.00510
+  topic: theory-coop
+  finding: Shapley values over workflow components (planning, reasoning, action, reflection) attribute credit and
+    pick configurations.
+  unique: Across 7 scenarios the Shapley-chosen mix beat the best single model on two (shopping 43.31 vs 37.50;
+    ticket ordering 67.18 vs 62.85), lost on maths (83.80 vs 86.60) and tied on two; the reflection module contributed
+    about nothing.
+  maps: Shapley over role slots x model choices to pick a configuration per target class.
+  verified: true
+- id: dylan-2024
+  title: A Dynamic LLM-Powered Agent Network for Task-Oriented Agent Collaboration (DyLAN)
+  who: Liu, Zhang, Li, Liu, Yang
+  year: 2024
+  venue: COLM 2024
+  url: https://arxiv.org/abs/2310.02170
+  repo: SALT-NLP/DyLAN
+  repo_status: verified
+  topic: theory-coop
+  finding: Picks a team with an unsupervised agent-importance score from a pilot run (peer ratings passed backwards),
+    then lets the agents collaborate per query.
+  unique: Team selection raised accuracy by up to 25.0% on some MMLU subjects and cut a coding team from 12 to 8
+    agents while pass rate rose from 76.2 to 82.9.
+  maps: A cheap pilot screen for team members, cross-checked by leave-one-out because peers can collude.
+  verified: true
+  caveat: Token-heavy (about 2.2x10^7 tokens on one benchmark); candidate pool is still hand-chosen.
+- id: lappas-2009
+  title: Finding a team of experts in social networks
+  who: Lappas, Liu, Terzi
+  year: 2009
+  venue: KDD 2009
+  url: https://doi.org/10.1145/1557019.1557074
+  topic: theory-teams
+  finding: Chooses a team that covers the required skills while keeping communication cost in a network low.
+  unique: NP-hard; approximation algorithms for diameter and spanning-tree cost (unverified).
+  maps: Add a hand-off cost between agents (context transfer, format conversion) to the team objective.
+  verified: false
+- id: kleinberg-raghu-2015
+  title: Team performance with test scores
+  who: Kleinberg, Raghu
+  year: 2015
+  venue: EC 2015
+  url: https://arxiv.org/abs/1506.00147
+  topic: theory-teams
+  finding: Asks when scoring candidates one by one is enough to assemble a near-optimal team.
+  unique: When team value is the best member's outcome, average-performance tests fail but tests of upper-tail "potential"
+    give a constant-factor approximation; for some team functions no individual test works.
+  maps: Rank hunters by best-of-k on hard planted bugs, not by mean score; judge critics and pipelines as teams.
+  verified: true
+- id: gerkey-mataric-2004
+  title: A formal analysis and taxonomy of task allocation in multi-robot systems
+  who: Gerkey, Mataric
+  year: 2004
+  venue: International Journal of Robotics Research 23
+  url: https://doi.org/10.1177/0278364904045564
+  topic: theory-teams
+  finding: Classifies allocation by single- or multi-task agents, single- or multi-agent tasks, and instant vs time-extended
+    assignment.
+  unique: Only the simplest class is a polynomial assignment problem; most others are NP-hard (unverified).
+  maps: Our case (one target per agent at a time, multi-agent pipelines, scheduled over time) is NP-hard, so use
+    greedy or auction heuristics with guarantees.
+  verified: false
+- id: korsah-2013
+  title: A comprehensive taxonomy for multi-robot task allocation
+  who: Korsah, Stentz, Dias
+  year: 2013
+  venue: International Journal of Robotics Research 32
+  url: https://doi.org/10.1177/0278364913496484
+  topic: theory-teams
+  finding: Adds dependency types between tasks (within one schedule, across schedules, alternative decompositions).
+  unique: Makes task interdependence a first-class part of the problem (unverified).
+  maps: Hunter to PoC builder to verifier is a cross-schedule dependency, so allocate whole pipelines.
+  verified: false
+- id: smith-1980
+  title: 'The Contract Net Protocol: high-level communication and control in a distributed problem solver'
+  who: R. G. Smith
+  year: 1980
+  venue: IEEE Transactions on Computers C-29
+  url: https://doi.org/10.1109/TC.1980.1675516
+  topic: theory-teams
+  finding: A manager announces a task, contractors bid and the manager awards it.
+  unique: The classic protocol for dynamic distributed task allocation.
+  maps: Planner announcements to hunters, with bids replaced by measured capability rather than self-reported confidence.
+  verified: false
+- id: sandholm-2002
+  title: Algorithm for optimal winner determination in combinatorial auctions
+  who: Sandholm
+  year: 2002
+  venue: Artificial Intelligence 135
+  url: https://www.sciencedirect.com/science/article/pii/S000437020100159X
+  topic: theory-teams
+  finding: Exact search for allocating bundles of items when bidders value combinations.
+  unique: Winner determination is NP-complete and hard to approximate (unverified).
+  maps: Assigning bundles of related surfaces (queue + device model + host helper) to subgroups is set partitioning.
+  verified: false
+- id: cbba-2009
+  title: Consensus-based decentralized auctions for robust task allocation (CBBA)
+  who: Choi, Brunet, How
+  year: 2009
+  venue: IEEE Transactions on Robotics 25
+  url: https://doi.org/10.1109/TRO.2009.2022423
+  topic: theory-teams
+  finding: Agents bid on tasks and agree without a central planner, producing a conflict-free assignment.
+  unique: At least 50% of optimal when marginal gains diminish (unverified).
+  maps: Lets hunters claim surfaces without a central planner; coverage scores meet the diminishing-gains condition.
+  verified: false
+- id: kuhn-1955
+  title: The Hungarian method for the assignment problem
+  who: H. W. Kuhn
+  year: 1955
+  venue: Naval Research Logistics Quarterly 2
+  url: https://doi.org/10.1002/nav.3800020109
+  topic: theory-teams
+  finding: Optimal one-to-one assignment in polynomial time.
+  unique: Cubic time in modern versions.
+  maps: Assign models to roles optimally from a measured model x role fit matrix.
+  verified: false
+- id: gale-shapley-1962
+  title: College admissions and the stability of marriage
+  who: Gale, Shapley
+  year: 1962
+  venue: American Mathematical Monthly 69
+  url: https://www.jstor.org/stable/2312726
+  topic: theory-teams
+  finding: Defines stable matching and gives the deferred-acceptance procedure.
+  unique: A stable matching always exists; the proposing side gets its best stable outcome.
+  maps: Only relevant when both sides have their own preferences; with one designer objective, optimise directly.
+  verified: true
+- id: nemhauser-1978
+  title: An analysis of approximations for maximizing submodular set functions I
+  who: Nemhauser, Wolsey, Fisher
+  year: 1978
+  venue: Mathematical Programming 14
+  url: https://link.springer.com/article/10.1007/BF01588971
+  topic: theory-submodular
+  finding: Greedy selection for objectives with diminishing returns (submodular) under a size limit.
+  unique: Greedy reaches at least 1-1/e (about 63%) of the optimum; Feige (1998) showed coverage cannot be approximated
+    better unless P = NP.
+  maps: Expected distinct confirmed bugs is a coverage function, so greedy team building is near-optimal (orch_metrics
+    select).
+  verified: true
+- id: khuller-1999
+  title: The budgeted maximum coverage problem (with Sviridenko 2004; CELF, Leskovec et al. 2007)
+  who: Khuller, Moss, Naor
+  year: 1999
+  venue: Information Processing Letters 70
+  url: https://www.sciencedirect.com/science/article/pii/S0020019099000319
+  topic: theory-submodular
+  finding: Coverage maximisation when each member has a cost and the total budget is fixed.
+  unique: 1-1/e with partial enumeration; the better of cost-benefit greedy and plain greedy gives (1-1/e)/2; lazy
+    evaluation (CELF) makes it fast (bounds unverified).
+  maps: Choose agents by marginal confirmed-bug gain per unit cost and always compare with the best single agent.
+  verified: false
+- id: calinescu-2011
+  title: Maximizing a monotone submodular function subject to a matroid constraint
+  who: Calinescu, Chekuri, Pal, Vondrak
+  year: 2011
+  venue: SIAM Journal on Computing 40
+  url: https://doi.org/10.1137/080733991
+  topic: theory-submodular
+  finding: Continuous greedy with rounding for selection under structured constraints such as per-category quotas.
+  unique: Reaches 1-1/e where plain greedy gets 1/2 (unverified).
+  maps: Role quotas (one planner, at most k hunters per surface, a verifier per pipeline) are such a constraint.
+  verified: false
+- id: harshaw-2019
+  title: 'Submodular maximization beyond non-negativity: guarantees, fast algorithms, and applications'
+  who: Harshaw, Feldman, Ward, Karbasi
+  year: 2019
+  venue: ICML 2019
+  url: https://arxiv.org/abs/1904.09354
+  topic: theory-submodular
+  finding: Maximises value minus cost directly with a "distorted greedy" algorithm.
+  unique: A guarantee that cannot be improved, with run time independent of team size.
+  maps: Optimise "value of confirmed bugs minus compute cost", the right objective for a fixed lab budget.
+  verified: true
+- id: kulesza-taskar-2012
+  title: Determinantal point processes for machine learning
+  who: Kulesza, Taskar
+  year: 2012
+  venue: Foundations and Trends in Machine Learning 5
+  url: https://arxiv.org/abs/1207.6083
+  topic: theory-submodular
+  finding: Probability models that prefer diverse, high-quality subsets, with exact sampling and conditioning.
+  unique: Separates quality from similarity, so diversity is tunable rather than ad hoc.
+  maps: Sample diverse sets of hunters or hypotheses using measured yield as quality and finding overlap as similarity.
+  verified: true
+- id: llm-topla-2024
+  title: 'LLM-TOPLA: Efficient LLM ensemble by maximising diversity'
+  who: Tekin, Ilhan, Huang, Hu, Liu
+  year: 2024
+  venue: Findings of EMNLP 2024
+  url: https://aclanthology.org/2024.findings-emnlp.698/
+  repo: git-disl/llm-topla
+  repo_status: stated in paper
+  topic: theory-submodular
+  finding: Builds LLM ensembles with a focal-diversity metric, prunes to small sub-ensembles and learns how to combine
+    them.
+  unique: +2.2% on MMLU and +2.1% on GSM8k over the best ensembles; the chosen sub-ensembles are often much smaller
+    than the pool.
+  maps: Pick model mixes by diversity of failures on planted bugs, not by number of vendors.
+  verified: true
+- id: streeter-golovin-2008
+  title: An online algorithm for maximizing submodular functions
+  who: Streeter, Golovin
+  year: 2008
+  venue: NeurIPS 2008
+  url: https://papers.nips.cc/paper/3459-an-online-algorithm-for-maximizing-submodular-functions
+  topic: theory-submodular
+  finding: Online selection of time-sliced schedules of heuristics with near-greedy guarantees, applied to algorithm
+    portfolios.
+  unique: Learns a schedule across a stream of problem instances (details unverified).
+  maps: Learn which agent configurations to run, and for how long, across a stream of targets.
+  verified: false
+- id: ladha-1992
+  title: The Condorcet jury theorem, free speech, and correlated votes
+  who: Ladha
+  year: 1992
+  venue: American Journal of Political Science 36
+  url: https://www.jstor.org/stable/2111584
+  topic: theory-choice
+  finding: Extends the jury theorem (a majority of independent, better-than-chance voters is right more often than
+    one voter) to correlated votes.
+  unique: Holds for large groups under fairly general conditions, but small groups need severe conditions; majority
+    accuracy falls as average correlation rises.
+  maps: Small critic panels are dominated by correlation; pick weakly correlated critics measured on planted bugs.
+  verified: true
+- id: boland-1989
+  title: Majority systems and the Condorcet jury theorem
+  who: Boland
+  year: 1989
+  venue: Journal of the Royal Statistical Society D 38
+  url: https://doi.org/10.2307/2348873
+  topic: theory-choice
+  finding: Majority rule with voters of different competence and with an opinion leader others follow.
+  unique: Majority beats the average voter if mean competence exceeds 1/2 + 1/(2n); an opinion leader reduces the
+    gain (unverified).
+  maps: Hide the lead critic's verdict until every critic has voted.
+  verified: false
+- id: nitzan-paroush-1982
+  title: Optimal decision rules in uncertain dichotomous choice situations
+  who: Nitzan, Paroush
+  year: 1982
+  venue: International Economic Review 23
+  url: https://doi.org/10.2307/2526438
+  topic: theory-choice
+  finding: For a yes/no decision by members of different reliability, the best rule is a weighted majority.
+  unique: Weights equal the log-odds of each member being right; simple majority is generally not optimal.
+  maps: Weight each critic by log(p / (1 - p)) of its measured precision per bug class.
+  verified: true
+- id: sah-stiglitz-1986
+  title: 'The architecture of economic systems: hierarchies and polyarchies'
+  who: Sah, Stiglitz
+  year: 1986
+  venue: American Economic Review 76
+  url: https://www.jstor.org/stable/1806069
+  topic: theory-choice
+  finding: Compares polyarchies (any unit can accept) with hierarchies (every screen must approve).
+  unique: Polyarchies accept more bad projects; hierarchies reject more good ones.
+  maps: Polyarchy for discovery (any hunter can escalate), hierarchy for acceptance (PoC plus independent judge).
+  verified: true
+- id: clemen-winkler-1985
+  title: Limits for the precision and value of information from dependent sources
+  who: Clemen, Winkler
+  year: 1985
+  venue: Operations Research 33
+  url: https://doi.org/10.1287/opre.33.2.427
+  topic: theory-choice
+  finding: Dependent experts add bounded information.
+  unique: With common correlation r, n sources are worth n / (1 + (n - 1) r) independent ones, never more than 1/r
+    (formula standard; attribution unverified).
+  maps: At r = 0.3, five critics are worth about 2.3; cap panels and spend the rest on verification.
+  verified: false
+- id: prelec-2004
+  title: A Bayesian truth serum for subjective data
+  who: Prelec
+  year: 2004
+  venue: Science 306
+  url: https://doi.org/10.1126/science.1102081
+  topic: theory-choice
+  finding: Scores each answer together with the respondent's prediction of others' answers, without ground truth.
+  unique: Answers more common than predicted score highly; truth-telling is an equilibrium in large populations
+    (unverified).
+  maps: A heuristic triage signal for critic panels only.
+  verified: false
+- id: prelec-2017
+  title: A solution to the single-question crowd wisdom problem
+  who: Prelec, Seung, McCoy
+  year: 2017
+  venue: Nature 541
+  url: https://www.nature.com/articles/nature21054
+  topic: theory-choice
+  finding: Picks the answer that is more popular than people predicted ("surprisingly popular").
+  unique: Recovers correct minority answers that majority voting misses.
+  maps: Ask critics for a vote and a forecast of others' votes; verify candidates judged real more often than forecast
+    first.
+  verified: true
+- id: miller-2005
+  title: 'Eliciting informative feedback: the peer-prediction method'
+  who: Miller, Resnick, Zeckhauser
+  year: 2005
+  venue: Management Science 51
+  url: https://doi.org/10.1287/mnsc.1050.0379
+  topic: theory-choice
+  finding: Scores a report by how well it predicts a peer's report, using a proper scoring rule.
+  unique: Honest reporting is an equilibrium under a common prior (unverified).
+  maps: Score triage reports before ground truth exists; never for acceptance.
+  verified: false
+- id: lu-gppm-2024
+  title: Eliciting informative text evaluations with large language models
+  who: Lu, Xu, Zhang, Kong, Schoenebeck
+  year: 2024
+  venue: EC 2024
+  url: https://arxiv.org/abs/2405.15077
+  topic: theory-choice
+  finding: Extends peer prediction to free text by having an LLM predict a peer's report.
+  unique: If the predictor is good enough, truthful high-effort reporting is an approximate equilibrium; on conference
+    reviews it ranks human above model-written reviews.
+  maps: Score bug write-ups for informativeness during triage.
+  verified: true
+- id: krogh-vedelsby-1995
+  title: Neural network ensembles, cross validation, and active learning (with Ueda and Nakano 1996)
+  who: Krogh, Vedelsby
+  year: 1995
+  venue: NeurIPS 7
+  url: https://papers.nips.cc/paper/1001-neural-network-ensembles-cross-validation-and-active-learning
+  topic: theory-ensemble
+  finding: Ensemble squared error equals the members' average error minus their disagreement ("ambiguity").
+  unique: Disagreement can be measured without labels; a later bias-variance-covariance form shows negatively correlated
+    members cut error.
+  maps: Track critics' disagreement on unlabelled candidates as a cheap diversity signal.
+  verified: false
+- id: brown-kuncheva-2010
+  title: Good and bad diversity in majority vote ensembles
+  who: Brown, Kuncheva
+  year: 2010
+  venue: MCS 2010 (LNCS 5997)
+  url: https://link.springer.com/chapter/10.1007/978-3-642-12127-2_13
+  topic: theory-ensemble
+  finding: Majority-vote error = average error - good diversity + bad diversity.
+  unique: Disagreement helps when the majority is right and hurts when it is wrong.
+  maps: Track good and bad disagreement per critic against verified outcomes; drop critics whose disagreement is
+    mostly bad.
+  verified: true
+- id: wood-2023
+  title: A unified theory of diversity in ensemble learning
+  who: Wood, Mu, Webb, Reeve, Lujan, Brown
+  year: 2023
+  venue: JMLR 24
+  url: https://arxiv.org/abs/2301.03962
+  topic: theory-ensemble
+  finding: Exact bias-variance-diversity decompositions for several losses.
+  unique: Shows diversity is a quantity to trade off against bias and variance, not to maximise.
+  maps: Optimise the team objective directly; treat diversity as one measured term.
+  verified: true
+- id: liu-yao-1999
+  title: Ensemble learning via negative correlation
+  who: Liu, Yao
+  year: 1999
+  venue: Neural Networks 12
+  url: https://www.sciencedirect.com/science/article/pii/S0893608099000738
+  topic: theory-ensemble
+  finding: Trains ensemble members together with a penalty that pushes their errors to be negatively correlated.
+  unique: Diversity by design rather than by chance.
+  maps: Give later hunters "do not repeat" notes listing what earlier hunters already covered.
+  verified: true
+- id: hong-page-2004
+  title: Groups of diverse problem solvers can outperform groups of high-ability problem solvers
+  who: Hong, Page
+  year: 2004
+  venue: PNAS 101
+  url: https://doi.org/10.1073/pnas.0403723101
+  topic: theory-ensemble
+  finding: In an agent-based model, randomly chosen diverse solvers beat a group of the best individual solvers.
+  unique: The origin of the "diversity trumps ability" claim.
+  maps: Motivates diversity, but read with its critiques; diverse members must still be strong.
+  verified: true
+- id: thompson-2014
+  title: Does diversity trump ability? An example of the misuse of mathematics in the social sciences
+  who: Abigail Thompson
+  year: 2014
+  venue: Notices of the AMS 61
+  url: https://www.ams.org/notices/201409/rnoti-p1024.pdf
+  topic: theory-ensemble
+  finding: Argues the Hong-Page theorem is trivial given its assumptions and that the simulations do not support
+    the slogan.
+  unique: The best-known mathematical critique (later replies exist).
+  maps: Do not adopt "diversity beats ability"; require comparable strength before mixing.
+  verified: true
+- id: lorenz-2011
+  title: How social influence can undermine the wisdom of crowd effect
+  who: Lorenz, Rauhut, Schweitzer, Helbing
+  year: 2011
+  venue: PNAS 108
+  url: https://doi.org/10.1073/pnas.1008636108
+  topic: theory-ensemble
+  finding: Seeing others' estimates narrows the spread of opinions without making the group more accurate.
+  unique: Social influence, range reduction and overconfidence effects measured experimentally.
+  maps: Hunters and critics commit before they see each other's outputs.
+  verified: true
+- id: marschak-radner-1972
+  title: Economic Theory of Teams
+  who: Marschak, Radner
+  year: 1972
+  venue: Yale University Press (Cowles Monograph 22)
+  url: https://cowles.yale.edu/sites/default/files/2022-09/m22-all.pdf
+  topic: theory-ensemble
+  finding: Theory of teams that share one goal but hold different information; values information structures and
+    communication.
+  unique: Treats who-knows-what as a design variable.
+  maps: Choose each agent's view (code slice, traces, specs) deliberately to maximise team value.
+  verified: false
+- id: huberman-1997
+  title: An economics approach to hard computational problems
+  who: Huberman, Lukose, Hogg
+  year: 1997
+  venue: Science 275
+  url: https://doi.org/10.1126/science.275.5296.51
+  topic: theory-portfolio
+  finding: Treats a set of randomised algorithms as a financial portfolio, trading mean run time against its variance.
+  unique: Portfolios can beat every single algorithm; small CPU shares for a high-variance strategy can pay off.
+  maps: Give a small share of budget to high-variance, unconventional hunters.
+  verified: false
+- id: gomes-selman-2001
+  title: Algorithm portfolios
+  who: Gomes, Selman
+  year: 2001
+  venue: Artificial Intelligence 126
+  url: https://doi.org/10.1016/S0004-3702(00)00081-3
+  topic: theory-portfolio
+  finding: Heavy-tailed run times make portfolios, interleaving and restarts of randomised solvers effective.
+  unique: With 20 processors, copies of one randomised heuristic were the best portfolio; with 5 processors, mixtures
+    were best.
+  maps: With many slots, prefer independent restarts of the best hunter; with few, mix; always test k seeds of the
+    best.
+  verified: true
+- id: rice-1976
+  title: The algorithm selection problem
+  who: J. R. Rice
+  year: 1976
+  venue: Advances in Computers 15
+  url: https://doi.org/10.1016/S0065-2458(08)60520-3
+  topic: theory-portfolio
+  finding: Formalises choosing an algorithm per problem instance from the instance's features.
+  unique: The founding formulation of per-instance selection.
+  maps: Predict the best configuration per target type and report the gap to the single best configuration.
+  verified: true
+- id: markowitz-1952
+  title: Portfolio selection
+  who: H. Markowitz
+  year: 1952
+  venue: Journal of Finance 7
+  url: https://www.jstor.org/stable/2975974
+  topic: theory-portfolio
+  finding: The mean-variance rule for choosing a portfolio.
+  unique: Diversification needs low covariance, not many holdings.
+  maps: Diversify by low covariance of per-target bug yield; similar models are like stocks in one industry.
+  verified: true
+- id: lazear-rosen-1981
+  title: Rank-order tournaments as optimum labor contracts (with Tullock 1980)
+  who: Lazear, Rosen
+  year: 1981
+  venue: Journal of Political Economy 89
+  url: https://doi.org/10.1086/261010
+  topic: theory-contest
+  finding: Prize gaps drive effort in rank-order contests; Tullock's rule gives win probability proportional to
+    effort to a power r.
+  unique: The basic theory of contests.
+  maps: Agents do not choose effort, so use it only as a selection rule (softmax over scores with greediness r).
+  verified: false
+- id: moldovanu-sela-2001
+  title: The optimal allocation of prizes in contests
+  who: Moldovanu, Sela
+  year: 2001
+  venue: American Economic Review 91
+  url: https://doi.org/10.1257/aer.91.3.542
+  topic: theory-contest
+  finding: The best prize structure depends on the shape of contestants' costs.
+  unique: With linear or concave costs one prize is optimal; with convex costs several prizes can be.
+  maps: Keep the top k configurations, not only the winner, when returns per agent diminish.
+  verified: true
+- id: fullerton-mcafee-1999
+  title: Auctioning entry into tournaments
+  who: Fullerton, McAfee
+  year: 1999
+  venue: Journal of Political Economy 107
+  url: https://doi.org/10.1086/250072
+  topic: theory-contest
+  finding: Research tournaments with contestants of different ability.
+  unique: For a large class of contests the best number of competitors is two; entry auctions pick the most able.
+  maps: Run about two strong competing subgroups when each needs deep context and a large budget.
+  verified: true
+- id: terwiesch-xu-2008
+  title: Innovation contests, open innovation, and multiagent problem solving
+  who: Terwiesch, Xu
+  year: 2008
+  venue: Management Science 54
+  url: https://doi.org/10.1287/mnsc.1080.0884
+  topic: theory-contest
+  finding: More solvers lower each one's effort but raise the chance of an exceptional solution.
+  unique: The second effect dominates for uncertain, trial-and-error problems (unverified).
+  maps: Scale the number of competing subgroups with how uncertain the target is.
+  verified: false
+- id: boudreau-2011
+  title: 'Incentives and problem uncertainty in innovation contests: an empirical analysis'
+  who: Boudreau, Lacetera, Lakhani
+  year: 2011
+  venue: Management Science 57
+  url: https://doi.org/10.1287/mnsc.1110.1322
+  topic: theory-contest
+  finding: Programming-contest data on number of competitors and problem uncertainty.
+  unique: More competitors lower average performance but raise the best outcome when uncertainty is high (unverified).
+  maps: Many cheap, diverse attempts on novel boundaries; fewer, deeper ones on known bug classes.
+  verified: false
+- id: gneiting-raftery-2007
+  title: Strictly proper scoring rules, prediction, and estimation
+  who: Gneiting, Raftery
+  year: 2007
+  venue: Journal of the American Statistical Association 102
+  url: https://doi.org/10.1198/016214506000001437
+  topic: theory-contest
+  finding: Characterises scoring rules under which reporting your true probability is optimal.
+  unique: Log and Brier scores are the standard strictly proper rules.
+  maps: Ask hunters and critics for probabilities that a candidate is real; score them with log or Brier loss.
+  verified: false
+- id: maillart-2017
+  title: Given enough eyeballs, all bugs are shallow? Revisiting Eric Raymond with bug bounty programs
+  who: Maillart, Zhao, Grossklags, Chuang
+  year: 2017
+  venue: Journal of Cybersecurity 3
+  url: https://doi.org/10.1093/cybsec/tyx008
+  topic: theory-contest
+  finding: Empirical dynamics of bug-bounty programmes.
+  unique: Each researcher finds a bounded number of bugs per programme, different researchers find different bugs,
+    and discovery decays roughly as 1/t^0.4 after launch.
+  maps: Rotate agents across surfaces and spend heavily on new surfaces early.
+  verified: true
+- id: kiekintveld-2009
+  title: Computing optimal randomized resource allocations for massive security games
+  who: Kiekintveld, Jain, Tsai, Pita, Ordonez, Tambe
+  year: 2009
+  venue: AAMAS 2009
+  url: https://dl.acm.org/doi/10.5555/1558013.1558108
+  topic: theory-search
+  finding: Stackelberg security games, where a defender commits to randomised coverage and an attacker best-responds,
+    solved at large scale.
+  unique: Compact algorithms for very large games, with real deployments (unverified).
+  maps: Choose hunting coverage robust to the vendor's hardening, or let a defender agent compute worst-case coverage.
+  verified: false
+- id: koopman-1957
+  title: The theory of search III. The optimum distribution of searching effort
+  who: B. O. Koopman
+  year: 1957
+  venue: Operations Research 5
+  url: https://doi.org/10.1287/opre.5.5.613
+  topic: theory-search
+  finding: Optimal allocation of search effort over cells when the target has a prior and detection follows an exponential
+    law.
+  unique: Equalise prior-weighted marginal detection across searched cells ("water-filling").
+  maps: Allocate hunting effort across surfaces by prior x detectability (orch_metrics allocate).
+  verified: false
+- id: stone-1975
+  title: Theory of Optimal Search
+  who: L. D. Stone
+  year: 1975
+  venue: Academic Press (Mathematics in Science and Engineering 118)
+  url: https://www.sciencedirect.com/bookseries/mathematics-in-science-and-engineering/vol/118/suppl/C
+  topic: theory-search
+  finding: Search plans that are optimal at every budget, Bayesian updating after unsuccessful search, and when
+    to stop.
+  unique: The standard reference for optimal search and stopping.
+  maps: After a dry run lower that surface's prior by Bayes; stop when marginal value falls below cost.
+  verified: true
+- id: stads-2018
+  title: 'STADS: Software testing as species discovery (with Bohme and Falk 2020)'
+  who: M. Bohme
+  year: 2018
+  venue: ACM TOSEM 27
+  url: https://doi.org/10.1145/3210309
+  topic: theory-search
+  finding: Ecology's species-richness estimators predict how many behaviours remain undiscovered and how much effort
+    finds more.
+  unique: Works even for an adaptive fuzzer; the companion paper shows linearly more bugs need exponentially more
+    machines.
+  maps: Keep counts of bug classes seen once and twice per surface to decide when to stop or move budget.
+  verified: true
+- id: monkeys-2024
+  title: 'Large language monkeys: scaling inference compute with repeated sampling'
+  who: Brown, Juravsky, Ehrlich, Clark, Le, Re, Mirhoseini
+  year: 2024
+  venue: arXiv 2407.21787
+  url: https://arxiv.org/abs/2407.21787
+  topic: theory-search
+  finding: The share of problems solved by any of k samples grows log-linearly with k over four orders of magnitude.
+  unique: SWE-bench Lite went from 15.9% (1 sample) to 56% (250 samples); without an automatic verifier, voting
+    and reward models plateau.
+  maps: Repeated sampling pays only with an executable verifier; model each agent's yield as flattening with budget.
+  verified: true
+- id: cmab-2013
+  title: 'Combinatorial multi-armed bandit: general framework and applications'
+  who: Chen, Wang, Yuan
+  year: 2013
+  venue: ICML 2013
+  url: https://proceedings.mlr.press/v28/chen13a.html
+  topic: theory-bandit
+  finding: Bandits that choose sets of arms using an approximate optimisation oracle.
+  unique: Logarithmic regret with an approximate oracle; probabilistic maximum coverage is one application.
+  maps: Learn which team to deploy per target, with greedy coverage as the oracle.
+  verified: true
+- id: seq-halving-2013
+  title: Almost optimal exploration in multi-armed bandits (sequential halving)
+  who: Karnin, Koren, Somekh
+  year: 2013
+  venue: ICML 2013
+  url: https://proceedings.mlr.press/v28/karnin13.html
+  topic: theory-bandit
+  finding: Finds the best option under a fixed budget by repeatedly halving the candidate set.
+  unique: Near the lower bound; a non-stochastic version matched uniform allocation about 10x faster (Jamieson and
+    Talwalkar 2016).
+  maps: Screen many agent configurations under a fixed pilot budget.
+  verified: true
+- id: hyperband-2018
+  title: 'Hyperband: a novel bandit-based approach to hyperparameter optimization'
+  who: Li, Jamieson, DeSalvo, Rostamizadeh, Talwalkar
+  year: 2018
+  venue: JMLR 18
+  url: https://arxiv.org/abs/1603.06560
+  topic: theory-bandit
+  finding: Early stopping that hedges across several halving schedules of different aggressiveness.
+  unique: More than 10x faster than Bayesian optimisation on several problems.
+  maps: Tune model x skill x role x prompt on cheap proxies, then score finalists on confirmed bugs.
+  verified: true
+- id: thompson-tutorial-2018
+  title: A tutorial on Thompson sampling
+  who: Russo, Van Roy, Kazerouni, Osband, Wen
+  year: 2018
+  venue: Foundations and Trends in Machine Learning 11
+  url: https://arxiv.org/abs/1707.02038
+  topic: theory-bandit
+  finding: Posterior sampling to balance exploration and exploitation, including when actions inform each other.
+  unique: Also explains when the method performs poorly.
+  maps: Beta posteriors on each configuration's confirmed-bug rate, seeded from search-theory priors.
+  verified: true
+- id: frugalgpt-2023
+  title: 'FrugalGPT: how to use large language models while reducing cost and improving performance'
+  who: Chen, Zaharia, Zou
+  year: 2023
+  venue: TMLR 2024; arXiv 2305.05176
+  url: https://arxiv.org/abs/2305.05176
+  topic: theory-bandit
+  finding: A learned cascade decides which models to call for each query.
+  unique: Matched the best single model at up to 98% lower cost, or gained 4% accuracy at equal cost.
+  maps: Cheap models triage and deduplicate; escalate to strong models only when needed.
+  verified: true
+  repo: stanford-futuredata/FrugalGPT
+  repo_status: verified
+- id: routellm-2024
+  title: 'RouteLLM: learning to route LLMs with preference data'
+  who: Ong, Almahairi, Wu, Chiang, Wu, Gonzalez, Kadous, Stoica
+  year: 2024
+  venue: ICLR 2025; arXiv 2406.18665
+  url: https://arxiv.org/abs/2406.18665
+  repo: lm-sys/RouteLLM
+  repo_status: verified
+  topic: theory-bandit
+  finding: Routers trained on preference data choose between a strong and a weak model per query.
+  unique: The best router closed 50% of the quality gap with 13.4% of calls going to the strong model (a random
+    router needs 49.0%); routers trained only on chat preferences did no better than random on maths and knowledge
+    benchmarks.
+  maps: Train a strong/weak router for critic and judge calls on verified outcomes.
+  verified: true
+- id: ab-mcts-2025
+  title: Wider or deeper? Scaling LLM inference-time compute with adaptive branching tree search (AB-MCTS)
+  who: Inoue, Misaki, Imajuku, Kuroki, Nakamura, Akiba (Sakana AI)
+  year: 2025
+  venue: NeurIPS 2025 (spotlight); arXiv 2503.04412
+  url: https://arxiv.org/abs/2503.04412
+  repo: SakanaAI/treequest
+  repo_status: verified
+  topic: theory-bandit
+  finding: At each step decides from external feedback whether to try a new candidate or refine an existing one;
+    the library supports choosing among several models per node.
+  unique: Beat repeated sampling and standard tree search.
+  maps: Grow PoCs by tree search on sanitizer, crash and invariant feedback, choosing which model expands each node.
+  verified: true
+- id: sviridenko-2004
+  title: A note on maximizing a submodular set function subject to a knapsack constraint
+  who: M. Sviridenko
+  year: 2004
+  venue: Operations Research Letters 32(1)
+  url: https://doi.org/10.1016/S0167-6377(03)00062-2
+  topic: theory-submodular
+  finding: Extends the budgeted-coverage algorithm of Khuller et al. (enumerate small seed sets, then complete each
+    by cost-benefit greedy) to any non-decreasing submodular function under a budget, with guarantee 1-1/e.
+  unique: Keeps the best feasible set of one or two items, then completes every feasible three-item seed greedily,
+    at a cost of O(n^5) function evaluations; 1-1/e is the best possible in polynomial time unless P = NP.
+  caveat: Seed enumeration is only practical for small candidate pools; large pools fall back to cost-ratio greedy
+    with the weaker guarantee.
+  maps: team_opt compose --enumerate 3 carries the 1-1/e guarantee for small pools of configurations under a budget.
+  verified: true
+- id: monkeys-power-2025
+  title: How do large language monkeys get their power (laws)?
+  who: Schaeffer, Kazdan, Hughes, Juravsky, Price, Lynch, Jones, Kirk, Mirhoseini, Koyejo
+  year: 2025
+  venue: arXiv 2502.17578
+  url: https://arxiv.org/abs/2502.17578
+  topic: theory-search
+  finding: On each single problem the failure rate falls exponentially with the number of attempts; the aggregate
+    power law appears because single-attempt success rates are heavy-tailed, so a few very hard problems dominate.
+  unique: The power-law exponent is set by the left tail of the per-problem success distribution (Beta and
+    Kumaraswamy fits); a distributional estimator forecasts it with about 2-4 orders of magnitude less compute.
+  caveat: Measured on maths, proof and jailbreak benchmarks, not on bug finding.
+  maps: Fit a Beta to per-bug detection rates on planted bugs (team_opt attempts) to decide how many repeats of one
+    configuration pay before diversifying.
+  verified: true

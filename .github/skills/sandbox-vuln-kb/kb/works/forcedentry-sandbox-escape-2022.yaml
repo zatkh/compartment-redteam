@@ -1,0 +1,25 @@
+id: forcedentry-sandbox-escape-2022
+type: work
+kind: attack
+role: attacks
+title: FORCEDENTRY sandbox escape
+year: 2022
+venue: Project Zero
+status: curated
+summary: iOS escape built only from logic bugs in serialised expressions
+unique: PAC and MTE are irrelevant to pure logic chains
+interface_text: Serialised NSExpression/NSPredicate
+layer:
+- os-process
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: P0
+links:
+- https://googleprojectzero.blogspot.com/2022/03/
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): VM, container and browser escapes'
+updated: '2026-11-26'

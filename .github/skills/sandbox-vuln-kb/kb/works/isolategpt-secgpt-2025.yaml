@@ -1,0 +1,31 @@
+id: isolategpt-secgpt-2025
+type: work
+kind: system
+role: defends
+title: IsolateGPT / SecGPT
+year: 2025
+venue: '[NDSS](https://www.ndss-symposium.org/ndss-paper/isolategpt-an-execution-isolation-architecture-for-llm-based-agentic-systems/'
+status: curated
+summary: Runs each LLM app in an isolated "spoke"; a central hub mediates all interaction
+unique: Hub-and-spoke model, mirroring OS processes for LLM apps
+interface_text: ACE later showed attacks on its planning and execution integrity
+layer:
+- language-runtime
+- agent-harness
+primitive:
+- ext-harness
+code:
+  repos:
+  - llm-platform-security/SecGPT
+  license: []
+  project_status:
+  - dormant
+  text: llm-platform-security/SecGPT · licence ❓ · dormant
+links:
+- https://www.ndss-symposium.org/ndss-paper/isolategpt-an-execution-isolation-architecture-for-llm-based-agentic-systems/
+- https://github.com/llm-platform-security/SecGPT
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Isolating AI agents: academic architectures'
+updated: '2026-11-26'

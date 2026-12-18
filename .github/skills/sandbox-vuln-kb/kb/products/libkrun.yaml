@@ -1,0 +1,34 @@
+id: libkrun
+type: product
+kind: substrate
+name: libkrun/libkrun
+owner: libkrun
+internal: false
+status: curated
+repo: https://github.com/libkrun/libkrun
+license: Apache-2.0
+primitive:
+- P3
+layer:
+- vmm
+attack_surface:
+- virtio-device
+- virtio-fs
+- vsock-guest-agent
+- mmio-pio-dma
+isolation:
+  mechanism: VMM as a dynamic library; the microVM runs inside the calling process on KVM, HVF or WHP
+  network_and_secrets: Transparent Socket Impersonation (TSI) proxies guest sockets through the VMM process, so it is not a network boundary
+  boundary_class: Hardware VM; the README states the VMM and guest share a security context and the embedder must confine the process
+unique: Embeds VM isolation inside an ordinary process (used by microsandbox via the msb_krun fork, crun and krunkit)
+identifiers:
+  github:
+  - libkrun/libkrun
+  keywords:
+  - libkrun
+  - msb_krun
+tags_source: agent
+unverified: false
+sources:
+- https://github.com/libkrun/libkrun
+updated: '2026-11-26'

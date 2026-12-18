@@ -1,0 +1,8 @@
+{"schema_version": "1.6.0", "id": "GHSA-test-0001-aaaa", "aliases": ["CVE-2099-0001"],
+ "summary": "Fictional test record: virtio-fs helper follows guest-controlled symlink (TOCTOU)",
+ "details": "TEST FIXTURE ONLY. A race between path check and open in the host-side virtio-fs daemon lets a guest reach host files.",
+ "published": "2099-01-01T00:00:00Z", "modified": "2099-01-02T00:00:00Z",
+ "affected": [{"package": {"ecosystem": "Go", "name": "github.com/opencontainers/runc"},
+               "ranges": [{"type": "SEMVER", "events": [{"introduced": "0"}, {"fixed": "9.9.9"}]}]}],
+ "references": [{"type": "ADVISORY", "url": "https://example.invalid/advisory"}],
+ "database_specific": {"cwe_ids": ["CWE-367"]}}

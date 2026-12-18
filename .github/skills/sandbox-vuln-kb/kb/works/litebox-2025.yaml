@@ -1,0 +1,27 @@
+id: litebox-2025
+type: work
+kind: system
+role: isolates
+title: LiteBox
+year: 2025
+venue: Microsoft
+status: curated
+summary: Sandboxing library OS with narrow "North" shims over "South" platforms
+unique: Same narrow interface on Linux/Windows userland, SEV-SNP, OP-TEE and LVBS (VTL1)
+interface_text: The South platform interface is the trust seam
+layer:
+- vmm
+code:
+  repos:
+  - microsoft/litebox
+  license:
+  - MIT
+  project_status: []
+  text: microsoft/litebox · MIT
+links:
+- https://github.com/microsoft/litebox
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Unikernels and library OSes'
+updated: '2026-11-26'

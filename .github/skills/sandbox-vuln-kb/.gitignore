@@ -1,0 +1,9 @@
+build/
+.state/
+__pycache__/
+# hunts are embargoed: keep them in a private overlay (SVKB_PRIVATE_DIR), never in this tree
+kb/findings/*
+!kb/findings/.gitkeep
+# compartment module: harvested full text is never redistributed
+compartment/cache/
+compartment/labels/fewshot_ids.json

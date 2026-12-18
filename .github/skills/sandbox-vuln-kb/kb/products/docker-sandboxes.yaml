@@ -1,0 +1,28 @@
+id: docker-sandboxes
+type: product
+kind: industry-local
+name: Docker Sandboxes (sbx)
+internal: false
+status: curated
+docs:
+- https://docs.docker.com/ai/sandboxes/security/
+layer:
+- vmm
+- agent-harness
+attack_surface:
+- egress-proxy
+- virtio-device
+- virtio-fs
+isolation:
+  mechanism: microVM with its own kernel and Docker Engine; workspace over virtio-fs
+  network_and_secrets: Deny-by-default host proxy injects API keys; SSH agent forwarded by default
+unique: Clone mode mounts the repo read-only and works on a copy
+identifiers:
+  github: []
+  keywords:
+  - docker sandboxes
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Local and developer-side sandboxes'
+updated: '2026-11-26'

@@ -1,0 +1,37 @@
+id: nyx-hyper-cube-2020
+type: work
+kind: tool
+role: finds-bugs
+title: Nyx / HYPER-CUBE
+year: 2020
+venue: USENIX Security, NDSS, RUB
+status: curated
+summary: Snapshot fuzzing of hypervisors with thousands of VM resets per second
+unique: libnyx is an embeddable snapshot/restore library
+interface_text: MMIO, PIO, hypercalls from a nested guest
+layer:
+- hypervisor
+- vmm
+interface:
+- mmio-pio-dma
+- hypercall
+discovery_method:
+- snapshot-fuzzing
+code:
+  repos:
+  - RUB-SysSec/nyx
+  license:
+  - MIT
+  - GPL-2.0
+  project_status:
+  - unmaintained
+  text: 'RUB-SysSec/nyx · GPL-2.0 (paper prototype, unmaintained); maintained: nyx-lite (Nyx on Firecracker,
+    MIT), QEMU-Nyx, libnyx (GPL-2.0)'
+links:
+- https://github.com/RUB-SysSec/nyx
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: 'yes'

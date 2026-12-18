@@ -1,0 +1,169 @@
+# Controlled vocabulary for the sandbox vulnerability knowledge base.
+# Every tag on a record MUST come from this file. `keywords` drive the
+# offline tag suggester (scripts/kb_common.py: suggest_tags); they are hints,
+# not ground truth. Extend by PR; never invent tags inline.
+version: 2
+
+# Core idea: a trusted component consumes structured input from a
+# less-trusted side and trusts something about it that the attacker controls.
+violated_assumption:
+  shape:      {core: true,  desc: "Trusts pointers, lengths, types or structure of the input", keywords: [out-of-bounds, overflow, oob, length, pointer, type confusion, use-after-free, uaf, deserializ*, parse, parser, parsing, malformed, integer, double free, heap, memory corruption]}
+  order:      {core: true,  desc: "Trusts the sequence of messages, calls or events", keywords: [ordering, sequence, state machine, reentran*, ipc order, message order, state confusion, nested]}
+  timing:     {core: true,  desc: "Trusts that what it checked is what it uses (TOCTOU, races, double fetch)", keywords: [toctou, race, double fetch, double-fetch, time-of-check, symlink race, concurrent, reconnect]}
+  provenance: {core: true,  desc: "Trusts who wrote the input (tool description, config file, quote, metadata)", keywords: [prompt injection, injection, tool poisoning, config file, config-file, rule file, mcp.json, .env, metadata, readme, issue, forged, quote, attestation, workspace trust, hooks, settings.json, tool description]}
+  identity:   {core: false, desc: "Extension: trusts caller identity/ownership (authz, tenant, sandbox-id checks)", keywords: [tenant, cross-tenant, authorization, authz, ownership, unauthenticated, idor, shared storage, shared file, role credentials, imds, metadata service]}
+  completeness: {core: false, desc: "Extension: trusts that a filter/allow-list/deny-list covers every path (alternate entry paths)", keywords: [allow-list, allowlist, deny-list, denylist, bypass, argument injection, command chaining, io_uring, egress, wildcard, dns, unenforced, filter gap]}
+  uniqueness: {core: false, desc: "Extension: trusts that cloned/snapshotted state is fresh (RNG, secrets, keys)", keywords: [snapshot, vm clone, clone-from-template, fork, reseed, rng, template vm, warm pool, reuse]}
+
+layer:
+  agent-harness:     {desc: "Planner LLM, policy engine, tool loop", keywords: [prompt injection, planner, agent*, llm*, tool output, ifc, policy]}
+  protocol-edge:     {desc: "MCP host/client, browser agent, OAuth scopes, credential/egress proxy", keywords: [mcp, oauth, scope, proxy, gateway, egress, connector, browser agent]}
+  language-runtime:  {desc: "Wasm, V8 isolates, interpreters, SFI", keywords: [wasm*, wasi, v8, isolate*, interpreter*, pyodide, vm2, smolagents, sfi, deno, javascript sandbox, python sandbox]}
+  browser:           {desc: "Browser process, renderer, Mojo IPC, V8 sandbox", keywords: [chromium, chrome, edge browser, renderer, mojo, ipc message, v8 sandbox, site isolation]}
+  os-process:        {desc: "Same-kernel containment: containers, runc, seccomp, Landlock, AppContainer, Seatbelt, bubblewrap, gVisor", keywords: [container*, runc, docker, seccomp, landlock, appcontainer, seatbelt, bubblewrap, bwrap, namespace, gvisor, procfs, mount, cgroup, mxc, processcontainer, nvidia container toolkit, kubernetes, pod]}
+  vmm:               {desc: "Host VMM process, virtual devices and host-side helpers", keywords: [vmm, virtio*, firecracker, cloud hypervisor, qemu, openvmm, crosvm, vsock, virtiofsd, virtio-fs, device emulation, jailer, microvm, kata, libkrun]}
+  hypervisor:        {desc: "Hypervisor, root partition, nested virtualisation", keywords: [hypervisor*, kvm, hyper-v, xen, vmcs, vmcb, hypercall, nested, vmbus, mshv, svm, vmx]}
+  # One TEE layer for every TEE form (enclave, secure world, confidential VM/realm, coprocessor, accelerator).
+  # Form and implementation are separate facets (tee_form, tee_impl); physical adversaries and attestation are
+  # threat-model and lifecycle aspects of a TEE, not separate layers. (v1 split this into three layers; see deprecated_aliases.)
+  tee:               {desc: "Trusted execution environments in every form: enclaves (SGX, Keystone, VBS enclaves), secure worlds (TrustZone TEE OSes and TAs, VTL1 Secure Kernel and trustlets), confidential VMs/realms (TDX, SEV-SNP, CCA) and their paravisors, coprocessor/accelerator TEEs, plus their monitors, SDKs/libOSes and attestation", keywords: [tee, trusted execution, enclave*, sgx, keystone, vbs, vtl1, secure kernel, securecall*, vsm, trustzone, op-tee, optee, trusted app*, secure world, tdx, sev, snp, cca, realm*, confidential*, paravisor, openhcl, svsm, "#vc", "#ve", rmp, gpu tee, h100, attestation, quote, verifier*, collateral, dram, interposer*, badram, tee.fail, sealing]}
+  control-plane:     {desc: "Sandbox lifecycle, pools, routing, sandbox-ID ownership, metering", keywords: [control plane, pool, lifecycle, check-in, session id, sandbox id, routing, tenant isolation, scheduler]}
+
+boundary:
+  content->planner:    {desc: "Untrusted text/data into the agent's planning context"}
+  server->client:      {desc: "MCP or tool server into the client/host process"}
+  agent->host-user:    {desc: "Agent/sandboxed command into the user's host account (same kernel)"}
+  sandbox->network:    {desc: "Sandbox to attacker-controlled network/exfiltration"}
+  tenant->tenant:      {desc: "One customer/user into another's data or sandbox"}
+  sandbox->runtime-host: {desc: "Language sandbox (Wasm/JS/Python) into its host runtime process"}
+  renderer->browser:   {desc: "Renderer/utility process into browser process"}
+  container->host:     {desc: "Container or same-kernel sandbox into host kernel/root"}
+  guest->host:         {desc: "VM guest into host VMM or host helpers"}
+  guest->hypervisor:   {desc: "Guest (or nested guest) into hypervisor/root partition"}
+  host->tee:           {desc: "Untrusted resource manager (host OS, VTL0 kernel, normal-world OS, hypervisor) into a TEE of any form"}
+  tee->host:           {desc: "TEE side (enclave, TA, secure-world OS, CVM) acting against its host, e.g. as a deputy (Boomerang) or enclave malware"}
+  tee->tee:            {desc: "Between TEEs or between clients of a shared TEE service (shared TA, shared enclave, co-resident CVMs)"}
+  physical->tee:       {desc: "Physical attacker into TEE memory or attestation"}
+  user->control-plane: {desc: "Caller into the sandbox service's management plane"}
+
+interface:
+  prompt-context:      {layer: agent-harness, keywords: [tool output, web page, retrieved, document, email, issue, readme, prompt injection]}
+  tool-metadata:       {layer: agent-harness, keywords: [tool description, manifest, tool poisoning, image metadata, tool metadata]}
+  config-file:         {layer: os-process, keywords: [mcp.json, .vscode, settings.json, .env, config file, config-file, rule file, .git/hooks, hooks, workspace trust, codex_home]}
+  command-allowlist:   {layer: os-process, keywords: [allow-list, allowlist, deny-list, denylist, auto-run, auto-approve, argument injection, command chaining, pre-approved]}
+  writable-root:       {layer: os-process, keywords: [working directory, writable root, path in path, writable directory, path case]}
+  mcp-protocol:        {layer: protocol-edge, keywords: [mcp, authorization_endpoint, mcp server, mcp gateway]}
+  oauth-scopes:        {layer: protocol-edge, keywords: [oauth, scope, connector, token scope]}
+  egress-proxy:        {layer: protocol-edge, keywords: [egress, proxy, allow-list domain, dns, exfil, envoy, tproxy, mitm, ca certificate, network policy]}
+  credential-broker:   {layer: protocol-edge, keywords: [credential, secret injection, secret broker, role credentials, token broker]}
+  identity-endpoint:   {layer: control-plane, keywords: [imds, metadata service, token endpoint, managed identity]}
+  output-channel:      {layer: agent-harness, keywords: [output channel, exfiltrat*, markdown image, rendered link]}
+  shared-storage:      {layer: control-plane, keywords: [shared file, shared storage, file store, blob, shared infrastructure]}
+  host-function:       {layer: language-runtime, keywords: [host function, wasm import, wasi, wit, hyperlight, imports]}
+  interpreter-object:  {layer: language-runtime, keywords: [dunder, prototype, reference, interpreter escape, isolated-vm, vm2, pyodide, sandbox escape js]}
+  v8-pointer-table:    {layer: browser, keywords: [v8 sandbox, pointer table, trusted space, external pointer]}
+  mojo-ipc:            {layer: browser, keywords: [mojo, ipc message, mojo handle, handle duplication, broker]}
+  syscall:             {layer: os-process, keywords: [syscall, seccomp, ioctl]}
+  procfs-mount:        {layer: os-process, keywords: [procfs, /proc, mount, symlink, rootfs, leaked fd, cwd]}
+  io-uring:            {layer: os-process, keywords: [io_uring]}
+  container-hooks:     {layer: os-process, keywords: [hook, ld_preload, oci hook, createcontainer]}
+  device-cgroup:       {layer: os-process, keywords: [device cgroup, cgroup]}
+  privileged-local-service: {layer: os-process, keywords: [engine api, docker socket, model runner, local endpoint, privileged container, docker desktop]}
+  gpu-ioctl:           {layer: os-process, keywords: [gpu ioctl, nvproxy, gpu driver]}
+  virtio-device:       {layer: vmm, keywords: [virtio-blk, virtio-net, virtio, virtqueue]}
+  virtio-fs:           {layer: vmm, keywords: [virtio-fs, virtiofs, virtiofsd, 9p, file sharing]}
+  vsock-guest-agent:   {layer: vmm, keywords: [vsock, guest agent, kata-agent, ttrpc, socket relay, relay]}
+  vmm-api:             {layer: vmm, keywords: [vmm api, rest api, api socket, jailer]}
+  mmio-pio-dma:        {layer: vmm, keywords: [mmio, pio, dma, pci config, device emulation]}
+  hypercall:           {layer: hypervisor, keywords: [hypercall, vmcall]}
+  vmcs-vmcb-state:     {layer: hypervisor, keywords: [vmcs, vmcb, nested svm, nested vmx, nested state, init ipi]}
+  vmbus:               {layer: hypervisor, keywords: [vmbus, vmswitch, synthetic device]}
+  msr:                 {layer: hypervisor, keywords: [msr]}
+  securecall:          {layer: tee, keywords: [securecall, iuminvokesecureservice]}
+  enclave-export:      {layer: tee, keywords: [enclave export, host pointer, ocall, ecall, iago]}
+  vc-ve-handler:       {layer: tee, keywords: ["#vc", "#ve", exception injection]}
+  interrupt-injection: {layer: tee, keywords: [interrupt, injected interrupt, heckler, wesee]}
+  page-management:     {layer: tee, keywords: [page-move, page move, rmp, page table, cachewarp, heracles]}
+  tee-client-call:     {layer: tee, keywords: [smc, smccc, tee client api, teec_, invokecommand, ta command, ta param*, param_types, tee-supplicant, rpc]}
+  cvm-host-call:       {layer: tee, keywords: [ghcb, vmgexit, tdvmcall, tdg.vp.vmcall, ghci, rsi, rmi, hypercall from guest, shared gpa, bounce buffer, swiotlb]}
+  tee-shared-memory:   {layer: tee, keywords: [shared memory, world shared memory, untrusted buffer, user_check, nested pointer, host pointer]}
+  tee-monitor-call:    {layer: tee, keywords: [seamcall, tdx module, rmm, spm, secure monitor, el3, asp firmware, psp firmware, sev firmware, ultravisor]}
+  attestation-evidence: {layer: tee, keywords: [attestation report, quote, evidence, collateral, tcb info, verifier, relying party, measurement, vcek, vlek, dcap]}
+  sealing-storage:     {layer: tee, keywords: [sealing, sealed, secure storage, rpmb, ree fs, rollback, monotonic counter, anti-rollback]}
+  dram-bus:            {layer: physical-attestation, keywords: [dram, interposer, memory bus, aliasing]}
+  attestation-quote:   {layer: physical-attestation, keywords: [attestation, quote, collateral, verifier, measurement]}
+  snapshot-restore:    {layer: vmm, keywords: [snapshot, restore, vm clone, clone-from-template, fork, template vm]}
+  pool-lifecycle:      {layer: control-plane, keywords: [pool, check-in, reuse, reset, warm]}
+
+root_cause:
+  memory-safety:      {keywords: [overflow*, out-of-bounds, use-after-free, memory corruption, 4-byte write, heap]}
+  path-symlink:       {keywords: [symlink, path traversal, path case, rootfs, writable directory]}
+  toctou-race:        {keywords: [toctou, race, double fetch, reconnect*]}
+  injection:          {keywords: [command injection, argument injection, ld_preload, environment injection, command chaining]}
+  deserialization:    {keywords: [deserial*, pickle]}
+  allowlist-bypass:   {keywords: [allow-list, allowlist, deny-list, denylist, bypass]}
+  config-trust:       {keywords: [config-file trust, mcp.json, .env, workspace trust, hooks, settings.json]}
+  overbroad-policy:   {keywords: [too broad, over-privileged, unrestricted egress, wildcard, egress]}
+  policy-not-enforced: {keywords: [unenforced, not enforced, does not stop]}
+  handle-leak:        {keywords: [leaked fd, leaked handle, handle leak, leaked reference, handle confusion]}
+  interpreter-escape: {keywords: [interpreter escape, dunder, prototype]}
+  exposed-service:    {keywords: [engine api, reachable from containers, unauthenticated, exposed socket]}
+  shared-state:       {keywords: [shared file, shared storage, shared infrastructure, cross-tenant]}
+  prompt-injection:   {keywords: [prompt injection, tool poisoning, toxic agent flow, injection through]}
+  side-channel:       {keywords: [side channel, cache, timing leak, spectre]}
+  attestation-forgery: {keywords: [forged, forge quote]}
+  physical:           {keywords: [interposer, dram, voltage]}
+  logic:              {keywords: [logic bug, state]}
+  undisclosed:        {keywords: [not published]}
+
+discovery_method:
+  snapshot-fuzzing:    {keywords: [snapshot fuzz*, nyx, hyperpill, kafl]}
+  coverage-fuzzing:    {keywords: [coverage-guided, fuzzing, fuzzer, fuzzes, fuzzed]}
+  differential-fuzzing: {keywords: [differential]}
+  syzkaller:           {keywords: [syzkaller, syzbot, kernelgpt]}
+  interface-enumeration: {keywords: [enumerat*, host-input]}
+  formal-model-checking: {keywords: [tla+, model check, specular, formal]}
+  static-analysis:     {keywords: [static analysis, codeql, taint]}
+  manual-review:       {keywords: [manual review, manual]}
+  llm-assisted:        {keywords: [llm*, agentic, gpt]}
+  benchmark:           {keywords: [benchmark]}
+  physical-interposer: {keywords: [interposer]}
+
+primitive:
+  P1: "Microsoft Hypervisor partitions (Hyper-V VMs, HCS utility VMs)"
+  P2: "Linux VMMs on MSHV (Cloud Hypervisor, OpenVMM)"
+  P3: "KVM micro-VMs (Firecracker, Cloud Hypervisor)"
+  P4: "Hyperlight (no guest kernel)"
+  P5: "OS process containment (AppContainer/BaseContainer+WFP, bubblewrap, Seatbelt, agent sessions)"
+  P6: "Wasm software fault isolation (Wasmtime)"
+  ext-gvisor: "User-space kernel (gVisor)"
+  ext-runc: "Plain containers (runc)"
+  ext-tee: "TEE in any form: enclave (SGX, Keystone, VBS enclave), secure world (TrustZone), confidential VM/realm (TDX, SEV-SNP, CCA), coprocessor or accelerator TEE"
+  ext-harness: "Agent-harness policy / IFC (no OS boundary)"
+
+work_kind: [paper, system, tool, benchmark, attack, writeup, advisory-feed, guidance]
+work_role: [isolates, defends, attacks, evaluates, finds-bugs, surveys]
+relation: [affects, discloses, attacks, defends, evaluates, finds, variant_of, built_on, used_by, inspired]
+exploit_status: [none-known, poc-public, exploited-in-wild, kev-listed]
+record_status: [stub, candidate, curated, disputed, withdrawn]
+
+# TEE facets (used only when layer includes tee). Form = granularity; impl = the concrete technology.
+# Implementation security models (isolation root, reach, untrusted set, memory protection, attestation) are in
+# compartment/taxonomy/compartment_model.yaml -> tee.implementations.
+tee_form:
+  enclave:         "Protected region inside an untrusted host process (SGX, Keystone, VBS enclaves)"
+  secure-world:    "Separate world/partition hosting a TEE OS and trusted apps (TrustZone, VTL1 trustlets)"
+  confidential-vm: "Whole VM or realm protected from the hypervisor/host (TDX, SEV-SNP, CCA, Nitro Enclaves, pKVM)"
+  coprocessor:     "Separate security processor behind a mailbox (Apple SEP, Titan, Pluton)"
+  accelerator:     "Device whose execution and memory are part of a TEE (GPU confidential computing, TDISP devices)"
+tee_impl: [intel-sgx, riscv-keystone, riscv-penglai, windows-vbs-enclave, arm-trustzone-a, windows-vtl1-trustlets, intel-tdx, amd-sev-snp, amd-sev, arm-cca, ibm-secure-execution, android-pkvm, aws-nitro-enclaves, apple-sep, nvidia-gpu-cc, generic]
+
+# v1 values that are still accepted on load and rewritten to their v2 value (validate.py warns).
+deprecated_aliases:
+  layer:
+    vbs-enclave:          {to: tee}
+    confidential-vm:      {to: tee, adds: {tee_form: confidential-vm}}
+    physical-attestation: {to: tee}
+  boundary:
+    vtl0->vtl1:           {to: host->tee}
+    host->guest:          {to: host->tee}

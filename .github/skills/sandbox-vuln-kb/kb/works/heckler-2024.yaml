@@ -1,0 +1,36 @@
+id: heckler-2024
+type: work
+kind: attack
+role: attacks
+title: Heckler
+year: 2024
+venue: USENIX Security, ETH
+status: curated
+summary: Injects interrupts to change application state, e.g. bypass sshd/sudo authentication
+unique: Works on both TDX and SEV-SNP (CVE-2024-25743/-25744)
+interface_text: Interrupt injection
+layer:
+- tee
+tee_form:
+- confidential-vm
+tee_impl:
+- amd-sev-snp
+- intel-tdx
+interface:
+- interrupt-injection
+primitive:
+- ext-tee
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: Code ❓; site
+links:
+- https://ahoi-attacks.github.io/heckler/
+related_cves:
+- CVE-2024-25743
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Confidential VMs, TEEs and VBS: attacks across the host → guest interface'
+updated: '2026-11-26'

@@ -1,0 +1,35 @@
+id: ms-aca-sandboxes
+type: product
+kind: platform
+name: ACA Sandboxes
+owner: Microsoft
+internal: false
+status: curated
+primitive: []
+layer:
+- vmm
+attack_surface:
+- credential-broker
+- egress-proxy
+- identity-endpoint
+- pool-lifecycle
+- snapshot-restore
+- virtio-device
+- vmm-api
+isolation:
+  unit: Isolated micro-VM per sandbox with its own kernel; prewarmed pools; suspend/resume and clone from
+    memory + disk snapshots
+  mechanism: VMM not publicly named. Managed ingress and egress proxies sit outside the sandbox; the egress
+    proxy applies host allow-lists and injects credentials; managed identities act as a token broker
+  hypervisor: Not publicly documented
+evidence: 'Pub: Microsoft Learn "Azure Container Apps Sandboxes overview" and the sandboxes.azure.com
+  docs. virtio-device / vmm-api are inferred from the public "microVM" description, not from implementation
+  knowledge'
+identifiers:
+  keywords:
+  - aca sandboxes
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Stack Map: What Each Platform Runs On'
+updated: '2026-11-26'

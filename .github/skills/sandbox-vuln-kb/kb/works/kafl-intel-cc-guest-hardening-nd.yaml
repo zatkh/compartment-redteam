@@ -1,0 +1,41 @@
+id: kafl-intel-cc-guest-hardening-nd
+type: work
+kind: tool
+role: finds-bugs
+title: kAFL + Intel CC guest hardening
+status: curated
+summary: Smatch lists every host-input site, kAFL fuzzes each, coverage is checked against the list
+unique: The most agent-ready pattern in this review
+interface_text: TDX guest consuming host input (#VE, MMIO/PIO, virtio)
+layer:
+- tee
+- vmm
+tee_form:
+- confidential-vm
+tee_impl:
+- intel-tdx
+interface:
+- vc-ve-handler
+- mmio-pio-dma
+- virtio-device
+discovery_method:
+- snapshot-fuzzing
+- interface-enumeration
+code:
+  repos:
+  - IntelLabs/kAFL
+  - intel/ccc-linux-guest-hardening
+  license:
+  - MIT
+  project_status:
+  - archived
+  text: IntelLabs/kAFL · MIT; intel/ccc-linux-guest-hardening · archived Sep 2024
+links:
+- https://github.com/IntelLabs/kAFL
+- https://github.com/intel/ccc-linux-guest-hardening
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: 'yes'

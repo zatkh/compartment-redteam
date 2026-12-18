@@ -1,0 +1,30 @@
+id: ms-foundry-code-interpreter
+type: product
+kind: platform
+name: Foundry code interpreter
+owner: Microsoft
+internal: false
+status: curated
+primitive:
+- P1
+layer:
+- hypervisor
+attack_surface:
+- egress-proxy
+- hypercall
+- identity-endpoint
+- pool-lifecycle
+- vmbus
+isolation:
+  unit: ACA dynamic session (code-interpreter type); up to 1 h, 30-min idle
+  mechanism: Runs on ACA dynamic sessions (code-interpreter session type)
+  hypervisor: Microsoft Hypervisor (Hyper-V isolation)
+evidence: 'Pub: "Each session is isolated by a Hyper-V boundary." Not isolated per user within a project'
+identifiers:
+  keywords:
+  - foundry code interpreter
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Stack Map: What Each Platform Runs On'
+updated: '2026-11-26'

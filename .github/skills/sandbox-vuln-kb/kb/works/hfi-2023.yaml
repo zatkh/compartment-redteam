@@ -1,0 +1,25 @@
+id: hfi-2023
+type: work
+kind: system
+role: isolates
+title: HFI
+year: 2023
+venue: ASPLOS, UCSD + Intel + Fastly
+status: curated
+summary: ISA extension for in-process isolation
+unique: Sandboxes Wasm or unmodified native code; designed to be Spectre-safe
+interface_text: Region registers; sandbox enter/exit
+layer:
+- language-runtime
+primitive:
+- P6
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: No public code found (gem5 evaluation) ❓
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Wasm, language-level and software fault isolation'
+updated: '2026-11-26'

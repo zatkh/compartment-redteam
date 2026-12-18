@@ -1,0 +1,25 @@
+id: macos-seatbelt-windows-appcontainer-lpac-nd
+type: work
+kind: system
+role: isolates
+title: macOS Seatbelt, Windows AppContainer/LPAC
+status: curated
+summary: Profile-based (SBPL) and token-based process sandboxes
+unique: Default local sandboxes for coding-agent CLIs and MXC
+interface_text: Mediated syscalls, Mach services, brokered Win32 calls
+layer:
+- os-process
+interface:
+- syscall
+primitive:
+- ext-gvisor
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: Closed source
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): User-space kernels and syscall-surface reduction'
+updated: '2026-11-26'

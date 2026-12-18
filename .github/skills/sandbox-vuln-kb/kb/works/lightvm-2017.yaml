@@ -1,0 +1,26 @@
+id: lightvm-2017
+type: work
+kind: system
+role: isolates
+title: LightVM
+year: 2017
+venue: SOSP, NEC Labs Europe
+status: curated
+summary: Redesigns the Xen control plane for tiny guests
+unique: 2.3 ms boot; thousands of guests per host
+interface_text: Xen hypercalls and split drivers
+layer:
+- control-plane
+- hypervisor
+interface:
+- hypercall
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: No public code found ❓
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Unikernels and library OSes'
+updated: '2026-11-26'

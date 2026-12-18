@@ -1,0 +1,28 @@
+id: daytona
+type: product
+kind: industry-hosted
+name: Daytona
+internal: false
+status: curated
+docs:
+- https://daytona.io/docs/en/isolation/
+repo: https://github.com/daytonaio/daytona
+layer:
+- os-process
+- protocol-edge
+attack_surface:
+- egress-proxy
+isolation:
+  mechanism: Container class (shared kernel) or VM class with its own kernel (vendor)
+  network_and_secrets: Egress controls depend on plan tier
+unique: Fork and hot snapshots only on the VM class; Windows VMs
+identifiers:
+  github:
+  - daytonaio/daytona
+  keywords:
+  - daytona
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

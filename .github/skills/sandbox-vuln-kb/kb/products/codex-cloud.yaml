@@ -1,0 +1,15 @@
+id: codex-cloud
+type: product
+kind: component
+name: Codex cloud
+status: stub
+internal: false
+layer:
+- protocol-edge
+identifiers:
+  keywords:
+  - codex cloud
+tags_source: auto
+sources:
+- stub from INC-2025-codex-cloud-azure-com-in-default-dependency
+updated: '2026-11-26'

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One run (one JSONL line); plan_ablation.py writes the planned fields, your runner adds cost_usd",
+  "type": "object",
+  "required": ["run_id", "config"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "config": {"type": "string"},
+    "round": {"type": "string", "description": "tournament round, e.g. the date"},
+    "seed": {"type": "integer"},
+    "target": {"type": "string"},
+    "budget_usd": {"type": "number"},
+    "cost_usd": {"type": "number", "description": "measured spend"},
+    "status": {"enum": ["ok", "crash", "oom", "timeout", "error"], "description": "how the run ended"},
+    "planted": {"type": "array", "items": {"type": "string"}, "description": "planted bug ids present in the build"},
+    "skills": {"type": "array", "items": {"type": "string"}, "description": "skills switched on in this run (swarm arms)"},
+    "members": {"type": "array", "items": {"type": "object", "properties": {
+      "agent": {"type": "string"}, "role": {"type": "string"}, "team": {"type": "string"},
+      "model_family": {"type": "string"}, "model": {"type": "string"},
+      "method": {"type": "string", "description": "hunting method, same labels as the team plan: fuzzing, static-analysis, model-checking, spec-reading, differential, symbolic, manual-review, invariant-monitoring"},
+      "tier": {"type": "integer", "description": "model size or cost tier"},
+      "skills": {"type": "array", "items": {"type": "string"}}, "budget_usd": {"type": "number"}}}}
+  }
+}

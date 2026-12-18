@@ -1,0 +1,36 @@
+id: tinfoil-2025
+type: work
+kind: system
+role: isolates
+title: Tinfoil
+year: 2025
+venue: 2025–
+status: curated
+summary: Client-side verifier for SNP/TDX inference enclaves
+unique: 'No external attestation service: TLS pinning, Sigstore golden values, attested HPKE keys'
+interface_text: Correctness of the client verifier is the whole trust anchor
+layer:
+- tee
+tee_form:
+- confidential-vm
+- accelerator
+tee_impl:
+- nvidia-gpu-cc
+interface:
+- attestation-quote
+primitive:
+- ext-tee
+code:
+  repos:
+  - tinfoilsh/verifier
+  license:
+  - AGPL-3.0
+  project_status: []
+  text: tinfoilsh/verifier · AGPL-3.0
+links:
+- https://github.com/tinfoilsh/verifier
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): GPU TEEs and confidential AI inference systems'
+updated: '2026-11-26'

@@ -1,0 +1,26 @@
+id: container-escape-studies-2024
+type: work
+kind: attack
+role: attacks
+title: Container-escape studies
+year: 2024
+venue: 2024–25
+status: curated
+summary: 9 escape CVEs reproduced with root causes; a taxonomy built from 129 studies
+unique: Seed corpus and coverage checklist for regression testing
+interface_text: Kernel, engine, images
+layer:
+- os-process
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: Empirical study; systematic mapping, arXiv 2512.11940
+links:
+- http://www.cic-chinacommunications.cn/CN/10.23919/JCC.ja.2023-0560
+- https://arxiv.org/abs/2512.11940
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): VM, container and browser escapes'
+updated: '2026-11-26'

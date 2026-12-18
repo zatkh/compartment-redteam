@@ -1,0 +1,31 @@
+id: faasnap-2022
+type: work
+kind: system
+role: isolates
+title: FaaSnap
+year: 2022
+venue: EuroSys, UCSD
+status: curated
+summary: Compact loading sets, per-region mapping and concurrent paging for instant snapshot start
+unique: Up to 3.5× faster than prior work; shows REAP's stable-working-set assumption fails when inputs
+  change
+interface_text: Modified Firecracker
+layer:
+- vmm
+interface:
+- snapshot-restore
+code:
+  repos:
+  - ucsdsysnet/faasnap
+  license:
+  - MIT
+  project_status:
+  - dormant
+  text: ucsdsysnet/faasnap · MIT · dormant
+links:
+- https://github.com/ucsdsysnet/faasnap
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): MicroVMs, VMMs and fast start'
+updated: '2026-11-26'

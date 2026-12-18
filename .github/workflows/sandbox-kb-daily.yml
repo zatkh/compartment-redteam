@@ -1,0 +1,33 @@
+# .github/workflows/sandbox-kb-daily.yml
+# Public build by default. For a private build, check out your private overlay repo, set
+# SVKB_PRIVATE_DIR to it and add --include-internal; run that only in a private repository,
+# because the daily brief then contains private records.
+name: sandbox-kb-daily
+on:
+  schedule: [{cron: "30 5 * * *"}]   # 05:30 UTC daily
+  workflow_dispatch: {}
+permissions: {contents: write, pull-requests: write}
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    env:
+      KB: .github/skills/sandbox-vuln-kb
+      NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      S2_API_KEY: ${{ secrets.S2_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pyyaml
+      - run: git clone --depth 1 https://github.com/CVEProject/cvelistV5 ~/data/cvelistV5
+      - uses: actions/cache@v4
+        with: {path: "${{ env.KB }}/.state", key: "svkb-state-${{ github.run_id }}", restore-keys: "svkb-state-"}
+      - run: python $KB/scripts/run_daily.py
+      - run: |
+          git checkout -b kb/daily-$(date +%Y%m%d)
+          git add $KB/kb
+          git commit -m "sandbox-kb: daily candidates $(date +%F)" || exit 0
+          git push -u origin HEAD
+          gh pr create --title "sandbox-kb daily $(date +%F)" --body-file $KB/build/DAILY_BRIEF.md
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}

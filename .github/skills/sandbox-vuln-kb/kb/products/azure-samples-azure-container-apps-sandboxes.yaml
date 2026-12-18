@@ -1,0 +1,34 @@
+id: azure-samples-azure-container-apps-sandboxes
+type: product
+kind: substrate
+name: Azure-Samples/azure-container-apps-sandboxes
+owner: Azure-Samples
+internal: false
+status: curated
+repo: https://github.com/Azure-Samples/azure-container-apps-sandboxes
+license: Not verified
+project_status: —
+primitive: []
+layer:
+- vmm
+attack_surface:
+- credential-broker
+- egress-proxy
+- identity-endpoint
+- snapshot-restore
+- virtio-device
+- virtio-fs
+- vmm-api
+- vsock-guest-agent
+isolation:
+  mechanism: Client samples for Azure Container Apps Sandboxes
+role: —
+identifiers:
+  github:
+  - Azure-Samples/azure-container-apps-sandboxes
+  keywords:
+  - azure-container-apps-sandboxes
+tags_source: auto
+sources:
+- 'seed review (Nov 2026): GitHub Repository Catalogue'
+updated: '2026-11-26'

@@ -1,0 +1,553 @@
+- id: scaling-agents-2025
+  title: Towards a Science of Scaling Agent Systems
+  who: Kim, Gu, Park et al. (Google Research, Google DeepMind, MIT)
+  year: 2025
+  venue: arXiv 2512.08296 (v3, Apr 2026)
+  url: https://arxiv.org/abs/2512.08296
+  repo: null
+  repo_status: none found
+  topic: orch-structure
+  finding: 260 configurations over 6 agentic benchmarks, 5 architectures and 3 model families with tools, prompts
+    and compute standardised. Change vs a single agent ranged from +80.8% (decomposable financial reasoning) to
+    -70% (sequential planning, where every multi-agent variant lost 39-70%). Trace-level error amplification was
+    17.2x for independent agents vs 4.4x with central coordination. Adding agents had negative returns once a single
+    agent scored above about 45%. Across 13 mixed-model configurations, centralised mixes scored 12.6 points below
+    the strong model's own team on average; in centralised teams the sub-agents' capability mattered more than the
+    orchestrator's.
+  caveat: The v3 Figure 4 caption claims a mixed-capability team beat the strong model's team by 31%, but Table
+    12 and the main text (v3, section 5) show centralised mixed teams 12.6 points below the strong team on average
+    and decentralised ones about 2 points above, credited to the stronger model; use the main text.
+  maps: Fan out only over decomposable hunt units; keep verification central; keep partners equally strong.
+  verified: true
+- id: tran-kiela-2026
+  title: Single-Agent LLMs Outperform Multi-Agent Systems on Multi-Hop Reasoning Under Equal Thinking Token Budgets
+  who: Dat Tran, Douwe Kiela (Stanford)
+  year: 2026
+  venue: arXiv 2604.02460
+  url: https://arxiv.org/abs/2604.02460
+  repo: null
+  repo_status: no official code
+  topic: orch-structure
+  finding: With reasoning-token budgets matched, a single agent consistently matched or beat several multi-agent
+    architectures on multi-hop reasoning across three model families. The authors attribute reported multi-agent
+    gains to uncounted compute and context effects, and predict teams become competitive only when the single agent's
+    use of its context degrades.
+  caveat: Multi-hop QA only; one vendor's API budget controls were unreliable.
+  maps: Every evaluation includes the budget-matched single-model arm (redteam-eval arm A).
+  verified: true
+- id: oneflow-2026
+  title: 'Rethinking the Value of Multi-Agent Workflow: A Strong Single Agent Baseline'
+  who: Xu, Koesdwiady, ..., Ding (UT Austin, Amazon)
+  year: 2026
+  venue: arXiv 2601.12307
+  url: https://arxiv.org/abs/2601.12307
+  repo: null
+  repo_status: no official code
+  topic: orch-structure
+  finding: One LLM role-plays an entire single-model workflow over turns, reusing its KV cache. Across 7 benchmarks
+    (coding, maths, QA, planning, tool use) it matched multi-agent workflows built from one model, and even an automatically
+    optimised heterogeneous workflow, at lower cost.
+  caveat: By design it cannot reproduce workflows that use genuinely different models.
+  maps: A multi-model team must beat one strong model playing every role.
+  verified: true
+- id: why-not-both-2025
+  title: Single-agent or Multi-agent Systems? Why Not Both
+  who: Gao, Li, Liu, ..., Lai
+  year: 2025
+  venue: arXiv 2505.18286
+  url: https://arxiv.org/abs/2505.18286
+  repo: null
+  repo_status: not checked
+  topic: orch-structure
+  finding: The multi-agent advantage over a single agent shrinks as base models improve. Routing each request to
+    a single-agent or multi-agent path improved accuracy by 1.1-12% and cut cost by up to 20%.
+  caveat: Systems paper; benchmark mix not standardised; affiliations unverified.
+  maps: Route easy hunt units to one agent and hard, decomposable ones to a team.
+  verified: true
+- id: skills-vs-mas-2026
+  title: When Single-Agent with Skills Replace Multi-Agent Systems and When They Fail
+  who: Xiaoxiao Li (UBC, Vector Institute)
+  year: 2026
+  venue: arXiv 2601.04748
+  url: https://arxiv.org/abs/2601.04748
+  repo: null
+  repo_status: no official code
+  topic: orch-structure
+  finding: Compiling a multi-agent system into one agent that picks from a skill library cut tokens and latency
+    with competitive accuracy. Skill-selection accuracy collapsed sharply beyond a critical library size, driven
+    by semantically similar skills; hierarchical routing restored it.
+  caveat: Preliminary experiments; thresholds not given in the abstract.
+  maps: Give each agent a few distinct skills; route hierarchically when the library grows.
+  verified: true
+- id: moa-2024
+  title: Mixture-of-Agents Enhances Large Language Model Capabilities
+  who: Wang, Wang, Athiwaratkun, Zhang, Zou (Together AI, Stanford)
+  year: 2024
+  venue: ICLR 2025; arXiv 2406.04692
+  url: https://arxiv.org/abs/2406.04692
+  repo: togethercomputer/MoA
+  repo_status: verified
+  topic: orch-mixing
+  finding: Layers of agents each read every output of the previous layer. Using only open models from several vendors,
+    it scored 65.1% on AlpacaEval 2.0 vs 57.5% for GPT-4o.
+  caveat: AlpacaEval measures a model judge's preference, not correctness; Self-MoA challenges it.
+  maps: Aggregation suits write-ups; for discovery prefer union of candidates, then verification.
+  verified: true
+- id: self-moa-2025
+  title: 'Rethinking Mixture-of-Agents: Is Mixing Different Large Language Models Beneficial?'
+  who: Li, Lin, Xia, Jin (Princeton)
+  year: 2025
+  venue: TMLR 2026; arXiv 2502.00674
+  url: https://arxiv.org/abs/2502.00674
+  repo: null
+  repo_status: no official code (author repo is README-only)
+  topic: orch-mixing
+  finding: 'Sampling only the best model repeatedly (Self-MoA) beat mixing different models: 65.7 vs 59.1 for a
+    six-model mixture on AlpacaEval 2.0, and +3.8% on average across MMLU, CRUX and MATH. Mixing usually lowers
+    the average quality of the inputs, and the mixture is sensitive to it.'
+  caveat: Mixing can still help when models are comparably strong and complementary.
+  maps: Default to N runs of the best model; add a vendor only if it is as strong and misses different bugs.
+  verified: true
+- id: reconcile-2024
+  title: 'ReConcile: Round-Table Conference Improves Reasoning via Consensus among Diverse LLMs'
+  who: Chen, Saha, Bansal (UNC)
+  year: 2024
+  venue: ACL 2024; arXiv 2309.13007
+  url: https://arxiv.org/abs/2309.13007
+  repo: dinobby/ReConcile
+  repo_status: confirmed (MIT)
+  topic: orch-mixing
+  finding: A round table of three vendors' models with confidence-weighted voting beat single- and multi-agent baselines
+    by up to 11.4% and outperformed GPT-4 on three datasets; the diversity from different models was critical.
+  caveat: 2023-era models; samples of about 100 questions.
+  maps: Confidence-weighted aggregation across vendors, after checking error correlation.
+  verified: true
+- id: diversity-of-thought-2024
+  title: Diversity of Thought Elicits Stronger Reasoning in Multi-Agent Debate
+  who: Mahmood Hegazy
+  year: 2024
+  venue: JRAR 2024; arXiv 2410.12853
+  url: https://arxiv.org/abs/2410.12853
+  repo: null
+  repo_status: none found
+  topic: orch-mixing
+  finding: After 4 debate rounds, a diverse set of medium-capacity models from three vendors reached 91% on GSM-8K,
+    above GPT-4, while three copies of one model reached 82%.
+  caveat: Low-tier venue, single author, no compute control.
+  maps: Weak support for vendor diversity; check it on your own data.
+  verified: true
+- id: x-mas-2025
+  title: 'X-MAS: Towards Building Multi-Agent Systems with Heterogeneous LLMs'
+  who: Ye, Liu, ..., Chen (Shanghai Jiao Tong University, Shanghai AI Lab)
+  year: 2025
+  venue: arXiv 2505.16997
+  url: https://arxiv.org/abs/2505.16997
+  repo: MASWorks/X-MAS
+  repo_status: verified
+  topic: orch-mixing
+  finding: 'Benchmarked 27 LLMs on 5 agent functions in 5 domains, then built teams from one instruction-tuned 72B
+    model and one 32B reasoning model. On AIME-2024 one framework scored 20% with instruction-only agents, 0% with
+    reasoner-only agents and 50% mixed; another scored 40% reasoner-only (20% instruction-only) and 63.3% mixed.
+    The authors'' prototype reached 70.0% vs 23.3% for the best homogeneous team (+46.67 points absolute; the abstract
+    calls this a 47% boost). Best assignment: instruction-tuned models as role-assigner, ranker or aggregator; reasoners
+    as solver, critic or evaluator.'
+  caveat: Benchmark runs capped generation at 8,192 tokens, which may explain the reasoner-only 0%; arbitrary mixes
+    sometimes hurt.
+  maps: Assign models by role, not by kind.
+  verified: true
+- id: heterogeneous-swarms-2025
+  title: Heterogeneous Swarms (jointly optimising model roles and weights)
+  who: Feng, Wang, ..., Tsvetkov, Lee, Pfister
+  year: 2025
+  venue: NeurIPS 2025; arXiv 2502.04510
+  url: https://arxiv.org/abs/2502.04510
+  repo: BunsenFeng/heterogeneous_swarm
+  repo_status: confirmed (no licence file)
+  topic: orch-mixing
+  finding: Learns a graph of which model feeds which (roles) and fine-tunes model weights with particle-swarm optimisation;
+    +18.5% on average over 15 role- or weight-based baselines across 12 tasks, helped by the diversity of the models.
+  caveat: Needs model weights and a utility score per task.
+  maps: Offline joint search over roles and open-weight models on a planted-bug benchmark.
+  verified: true
+- id: masrouter-2025
+  title: 'MasRouter: Learning to Route LLMs for Multi-Agent Systems'
+  who: Yue, Zhang, ..., Qi
+  year: 2025
+  venue: ACL 2025; arXiv 2502.11133
+  url: https://arxiv.org/abs/2502.11133
+  repo: yanweiyue/masrouter
+  repo_status: confirmed (Apache-2.0)
+  topic: orch-mixing
+  finding: 'A learned cascade chooses the collaboration mode, assigns roles and routes each role to a model: +1.8-8.2%
+    over the previous best on MBPP and up to 52.07% lower overhead on HumanEval.'
+  caveat: Short coding and reasoning benchmarks only.
+  maps: Learn role-to-model routing once enough verified findings exist.
+  verified: true
+- id: xbow-alloy-2025
+  title: Alloy agents (industry blog)
+  who: Albert Ziegler (XBOW)
+  year: 2025
+  venue: XBOW blog, Jul 2025
+  url: https://xbow.com/blog/alloy-agents
+  repo: null
+  repo_status: none (data in the post)
+  topic: orch-mixing
+  finding: One agent thread calls one of two vendors' models at random at each step (80 iterations per solver);
+    the models are unaware of each other. The post reports success rising from 25% to 40% to 55% on fixed benchmarks
+    without attributing each step. In a combined-success table (a challenge counts if either of two agents solves
+    it), two alloy agents scored 68.8% vs 57.5% for two agents of the best single model and 46.4% for two agents
+    of another vendor's model; only cross-provider mixes gave a boost, and the least correlated pair (Spearman 0.46)
+    gained most.
+  caveat: Proprietary benchmark, not peer reviewed, web exploitation only.
+  maps: Alloy two comparably strong, weakly correlated vendors in the hunter role.
+  verified: true
+- id: correlated-errors-2025
+  title: Correlated Errors in Large Language Models
+  who: Kim, Garg, Peng, Garg (Cornell)
+  year: 2025
+  venue: ICML 2025; arXiv 2506.07962
+  url: https://arxiv.org/abs/2506.07962
+  repo: null
+  repo_status: none found
+  topic: orch-mixing
+  finding: Across more than 350 LLMs on HELM, when two models are both wrong they give the same wrong answer about
+    60% of the time (one third by chance). Errors correlate more within a provider or architecture, and larger,
+    more accurate models have highly correlated errors even across providers.
+  caveat: Multiple-choice data plus one case study.
+  maps: Measure miss correlation on planted bugs before counting on vendor diversity.
+  verified: true
+- id: capa-2025
+  title: Great Models Think Alike and this Undermines AI Oversight
+  who: Goel, ..., Kiela, Geiping
+  year: 2025
+  venue: ICML 2025 (spotlight); arXiv 2502.04313
+  url: https://arxiv.org/abs/2502.04313
+  repo: model-similarity/lm-similarity
+  repo_status: confirmed (MIT per README and PyPI)
+  topic: orch-mixing
+  finding: Introduces a model-similarity metric (CAPA). Model judges favour models similar to themselves, and models'
+    mistakes become more similar as capability rises.
+  caveat: The metric needs labelled data; venue unverified.
+  maps: The jury comes from a family that did not produce the candidate.
+  verified: true
+- id: agent-scaling-diversity-2026
+  title: Understanding Agent Scaling in LLM-Based Multi-Agent Systems via Diversity
+  who: Yang et al. (SJTU, Caltech, JHU, UC Berkeley)
+  year: 2026
+  venue: arXiv 2602.03794
+  url: https://arxiv.org/abs/2602.03794
+  repo: SAIL-Research-Lab/Agent-Scaling
+  repo_status: confirmed (MIT; moved from SafeRL-Lab)
+  topic: orch-mixing
+  finding: Two diverse agents matched or beat sixteen homogeneous agents, because homogeneous agents' outputs are
+    correlated.
+  caveat: Reasoning and QA tasks.
+  maps: Once extra copies stop adding finds, spend on a different method or model.
+  verified: true
+- id: beyond-symmetric-2026
+  title: 'Beyond Symmetric Agents: Cognitive Diversity and Multi-Agent Debate in Small Language Models'
+  who: Ferreira, Liu, Zheng (Harvard)
+  year: 2026
+  venue: arXiv 2609.35875 (submitted to ICLR 2027)
+  url: https://arxiv.org/abs/2609.35875
+  repo: null
+  repo_status: not checked
+  topic: orch-mixing
+  finding: 23 models from 11 vendor families, more than 5,500 runs, each against a majority-vote control with the
+    same budget. Debate beat a single agent by 3-7 points but tied or lost to self-consistency at equal budget;
+    mixed-model teams lost by 1.04 points to majority votes over their own members; almost all benefit came in the
+    first exchange.
+  caveat: Small models, reasoning and QA tasks.
+  maps: At most one exchange; always compare with self-consistency at the same budget.
+  verified: true
+- id: du-debate-2024
+  title: Improving Factuality and Reasoning in Language Models through Multiagent Debate
+  who: Du, Li, Torralba, Tenenbaum, Mordatch (MIT, Google Brain)
+  year: 2024
+  venue: ICML 2024; arXiv 2305.14325
+  url: https://arxiv.org/abs/2305.14325
+  repo: composable-models/llm_multiagent_debate
+  repo_status: verified
+  topic: orch-debate
+  finding: 'Three copies of one model debating for two rounds: arithmetic 67.0 to 81.8; GSM8K single agent 77.0,
+    three-agent majority vote 81.0, debate 85.0. Two vendors'' models debating solved 17 of 20 GSM8K problems vs
+    14 and 11 alone.'
+  caveat: About 100 problems per task; the vote baseline used fewer calls.
+  maps: Early evidence; later work attributes most of the gain to voting.
+  verified: true
+- id: mad-2024
+  title: Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate
+  who: Liang et al.
+  year: 2024
+  venue: EMNLP 2024; arXiv 2305.19118
+  url: https://arxiv.org/abs/2305.19118
+  repo: Skytliang/Multi-Agents-Debate
+  repo_status: verified
+  topic: orch-debate
+  finding: 'Self-reflection suffers degeneration of thought: once confident, a model stops producing new ideas even
+    when wrong. Opposed debaters with a judge fix this; only a modest level of opposition and adaptive stopping
+    work; a judge may be unfair when the debaters are other models.'
+  caveat: Translation and counter-intuitive arithmetic only.
+  maps: Use a separate opponent, not self-reflection; keep the exchange short.
+  verified: true
+- id: smit-mad-2024
+  title: Should we be going MAD? A Look at Multi-Agent Debate Strategies for LLMs
+  who: Smit et al. (InstaDeep)
+  year: 2024
+  venue: ICML 2024 (poster); arXiv 2311.17371
+  url: https://arxiv.org/abs/2311.17371
+  repo: instadeepai/DebateLLM
+  repo_status: verified
+  topic: orch-debate
+  finding: Multi-agent debate did not reliably beat self-consistency or ensembling over reasoning paths, and was
+    more sensitive to hyperparameters.
+  caveat: Mostly one 2023 model on medical QA.
+  maps: Treat debate as a fragile, tunable component, not a default.
+  verified: true
+- id: debate-or-vote-2025
+  title: 'Debate or Vote: Which Yields Better Decisions in Multi-Agent Large Language Models?'
+  who: Choi, Zhu, Li (UW-Madison)
+  year: 2025
+  venue: NeurIPS 2025 (spotlight); arXiv 2508.17536
+  url: https://arxiv.org/abs/2508.17536
+  repo: deeplearning-wisc/debate-or-vote
+  repo_status: confirmed (README says MIT; no licence file)
+  topic: orch-debate
+  finding: 'Majority voting accounts for most of the gains attributed to multi-agent debate. Theory: debate makes
+    agents'' beliefs a martingale, so debate alone does not raise expected correctness. With 5 agents over 7 benchmarks,
+    one open 7B model scored 0.769 with voting, 0.738 with the best debate variant and 0.721 alone.'
+  caveat: Small open models on closed-form QA; nudging agents toward the majority recovers about 3 points.
+  maps: Do not debate to decide; take the union of candidates and verify them.
+  verified: true
+- id: debate-khan-2024
+  title: Debating with More Persuasive LLMs Leads to More Truthful Answers
+  who: Khan, Hughes, Valentine, Ruis, Sachan, Radhakrishnan, Grefenstette, Bowman, Rocktaschel, Perez (UCL et al.)
+  year: 2024
+  venue: ICML 2024 (oral, best paper); arXiv 2402.06782
+  url: https://arxiv.org/abs/2402.06782
+  repo: ucl-dark/llm_debate
+  repo_status: confirmed (MIT)
+  topic: orch-debate
+  finding: Two expert debaters who can read the source argue opposite answers before a judge who cannot. Accuracy
+    reached 76% for model judges and 88% for humans vs naive baselines of 48% and 60%. Optimising debaters for persuasiveness
+    made judges better at finding the truth.
+  caveat: Reading comprehension with a built-in information gap.
+  maps: Debate only where the sides hold different evidence (defence has the invariants, prosecutor the PoC).
+  verified: true
+- id: kenton-oversight-2024
+  title: On Scalable Oversight with Weak LLMs Judging Strong LLMs
+  who: Kenton, Siegel, Kramar, Brown-Cohen, Albanie, Bulian, Agarwal, Lindner, Tang, Goodman, Shah
+  year: 2024
+  venue: NeurIPS 2024; arXiv 2407.04622
+  url: https://arxiv.org/abs/2407.04622
+  repo: null
+  repo_status: none found
+  topic: orch-debate
+  finding: Debate beat consultancy (one model arguing to the judge) on every task. Against the judge answering directly,
+    debate won only on reading tasks with an information gap and was mixed on maths, coding and logic. Stronger
+    debaters improved judge accuracy only modestly.
+  caveat: Advantage depends on information asymmetry.
+  maps: Same as debate-khan-2024; do not expect debate to help on symmetric questions.
+  verified: true
+- id: self-correct-2024
+  title: Large Language Models Cannot Self-Correct Reasoning Yet
+  who: Huang et al. (Google DeepMind)
+  year: 2024
+  venue: ICLR 2024; arXiv 2310.01798
+  url: https://arxiv.org/abs/2310.01798
+  repo: null
+  repo_status: none found
+  topic: orch-debate
+  finding: Without external feedback, models struggle to correct their own reasoning, and performance sometimes
+    drops after self-correction.
+  caveat: Models of that era.
+  maps: Ground checks in execution and tools, not self-review.
+  verified: true
+- id: talk-isnt-cheap-2025
+  title: 'Talk Isn''t Always Cheap: Understanding Failure Modes in Multi-Agent Debate'
+  who: Wynn, Satija, Hadfield (Johns Hopkins, Vector Institute)
+  year: 2025
+  venue: ICML 2025 MAS Workshop; arXiv 2509.05396
+  url: https://arxiv.org/abs/2509.05396
+  repo: null
+  repo_status: not checked
+  topic: orch-debate
+  finding: Debate accuracy can fall over rounds even when stronger models are the majority. Models often switch
+    from correct to incorrect answers under peer reasoning, and a weaker agent can drag down a stronger one.
+  caveat: Workshop paper; numbers not in the abstract.
+  maps: One exchange, then evidence decides.
+  verified: true
+- id: more-agents-2024
+  title: More Agents Is All You Need
+  who: Li et al.
+  year: 2024
+  venue: TMLR (unverified); arXiv 2402.05120
+  url: https://arxiv.org/abs/2402.05120
+  repo: null
+  repo_status: unverified
+  topic: orch-debate
+  finding: Performance scales with the number of sampled agents under simple sampling and voting.
+  caveat: Venue and repo unverified.
+  maps: Sampling plus aggregation is a strong, cheap baseline.
+  verified: false
+- id: more-calls-2024
+  title: Are More LLM Calls All You Need? Towards Scaling Laws of Compound Inference Systems
+  who: Chen, Davis, Hanin, Bailis, Stoica, Zaharia, Zou
+  year: 2024
+  venue: arXiv 2403.02419
+  url: https://arxiv.org/abs/2403.02419
+  repo: null
+  repo_status: none found
+  topic: orch-debate
+  finding: 'Voting accuracy can first rise and then fall as the number of calls grows: more calls help easy queries
+    and hurt hard ones. The best number of calls can be predicted from a small sample.'
+  caveat: Benchmark tasks with known answers.
+  maps: Never vote candidates out on hard or novel bug classes; set vote counts per class from pilot data.
+  verified: true
+- id: adas-2025
+  title: Automated Design of Agentic Systems
+  who: Hu, Lu, Clune
+  year: 2025
+  venue: ICLR 2025; arXiv 2408.08435
+  url: https://arxiv.org/abs/2408.08435
+  repo: ShengranHu/ADAS
+  repo_status: verified
+  topic: orch-learned
+  finding: 'A meta-agent writes new agent designs as code, conditioned on an archive of evaluated designs. Against
+    the best hand-designed agents: +13.6 F1 on DROP (79.4 vs 65.8) and +14.4 points on MGSM; transferred designs
+    gained +25.9 points on GSM8K and +13.2 on GSM-Hard.'
+  caveat: Expensive search; specific deltas not extracted.
+  maps: Offline search over red-team scaffolds on a planted-bug benchmark.
+  verified: true
+- id: aflow-2025
+  title: 'AFlow: Automating Agentic Workflow Generation'
+  who: Zhang, Xiang, ..., Wu (MetaGPT, DeepWisdom)
+  year: 2025
+  venue: ICLR 2025 (oral); arXiv 2410.10762
+  url: https://arxiv.org/abs/2410.10762
+  repo: FoundationAgents/AFlow
+  repo_status: confirmed (MIT)
+  topic: orch-learned
+  finding: 'Monte Carlo tree search over workflows written as code: +5.7% on average over the best baselines on
+    6 benchmarks, and smaller models beat GPT-4o on some tasks at 4.55% of its cost.'
+  caveat: Workflows are tuned per benchmark.
+  maps: Tree search over triage and PoC pipelines, scored on confirmed bugs.
+  verified: true
+- id: maas-2025
+  title: Multi-agent Architecture Search via Agentic Supernet
+  who: Zhang, Niu, ..., Wang
+  year: 2025
+  venue: ICML 2025 (oral, per repo); arXiv 2502.04180
+  url: https://arxiv.org/abs/2502.04180
+  repo: bingreeky/MaAS
+  repo_status: verified
+  topic: orch-learned
+  finding: Samples a different multi-agent architecture per query; 6-45% of the inference cost of existing systems
+    with scores 0.54-11.82% higher.
+  caveat: One small model on short tasks.
+  maps: Per-hunt-unit architecture choice once there is enough data.
+  verified: true
+- id: gptswarm-2024
+  title: 'GPTSwarm: Language Agents as Optimizable Graphs'
+  who: Zhuge, Wang, ..., Schmidhuber (KAUST, IDSIA)
+  year: 2024
+  venue: ICML 2024 (oral); arXiv 2402.16823
+  url: https://arxiv.org/abs/2402.16823
+  repo: metauto-ai/GPTSwarm
+  repo_status: verified
+  topic: orch-learned
+  finding: Optimises node prompts and the connections between agents in an agent graph. HumanEval 0.76 to 0.88 after
+    optimisation; Mini Crosswords 0.800 vs 0.675 for Tree-of-Thought. Its headline 90.2% GAIA gain is relative and
+    came from an unoptimised ensemble.
+  caveat: Numbers not extracted; fixed agent pool.
+  maps: Prune communication edges that do not raise confirmed finds.
+  verified: true
+- id: puppeteer-2025
+  title: Multi-Agent Collaboration via Evolving Orchestration
+  who: Dang, Qian, ..., Sun (Tsinghua, OpenBMB, Tencent)
+  year: 2025
+  venue: NeurIPS 2025; arXiv 2505.19591
+  url: https://arxiv.org/abs/2505.19591
+  repo: OpenBMB/ChatDev (branch puppeteer)
+  repo_status: confirmed via README (branch, not main)
+  topic: orch-learned
+  finding: A central orchestrator trained with reinforcement learning decides which agent acts next. Average over
+    4 tasks rose from 0.6893 to 0.7731 with a larger model pool (best baseline 0.6899); compact, cyclic collaboration
+    structures emerged.
+  caveat: Token and cost savings are shown only as trend plots, without numbers.
+  maps: Learned dispatch once daily logs exist.
+  verified: true
+- id: mass-2026
+  title: 'Multi-Agent Design: Optimizing Agents with Better Prompts and Topologies'
+  who: Zhou, Wan, ..., Arik (Google, Cambridge)
+  year: 2026
+  venue: ICLR 2026; arXiv 2502.02533
+  url: https://arxiv.org/abs/2502.02533
+  repo: null
+  repo_status: not checked
+  topic: orch-learned
+  finding: 'Optimises prompts per block, then the topology, then prompts across the workflow. Average over 8 tasks
+    78.8 and 74.3 with two model sizes vs 70.26 and 65.91 for the best baseline (multi-agent debate): about +8.5
+    points.'
+  caveat: Not best on every task.
+  maps: Tune role prompts before adding agents.
+  verified: true
+- id: toolorchestra-2025
+  title: 'ToolOrchestra: an RL-trained orchestrator over tools and models'
+  who: Su, Diao, ..., Molchanov (NVIDIA, HKU)
+  year: 2025
+  venue: arXiv 2511.21689
+  url: https://arxiv.org/abs/2511.21689
+  repo: NVlabs/ToolOrchestra
+  repo_status: verified
+  topic: orch-learned
+  finding: 'An 8B orchestrator trained with rewards for outcome, efficiency and user preference routes to tools,
+    specialist models and frontier models: 37.1% on Humanity''s Last Exam vs 35.1% for GPT-5 at 2.5x better efficiency,
+    and ahead of GPT-5 on two other benchmarks at about 30% of the cost.'
+  caveat: Results depend on the pool of tools and models it can call.
+  maps: A small trained router can decide which model or tool each step uses.
+  verified: true
+- id: mast-2025
+  title: Why Do Multi-Agent LLM Systems Fail?
+  who: Cemri, Pan, ..., Gonzalez, Stoica (UC Berkeley)
+  year: 2025
+  venue: NeurIPS 2025 Datasets and Benchmarks (spotlight); arXiv 2503.13657
+  url: https://arxiv.org/abs/2503.13657
+  repo: multi-agent-systems-failure-taxonomy/MAST
+  repo_status: verified
+  topic: orch-failures
+  finding: '14 failure modes in 3 categories (system design, inter-agent misalignment, task verification) from 1,642
+    traces over 7 open-source frameworks (annotator agreement 0.88). Failure rates were 41-86.7%. Largest modes:
+    step repetition 15.7%, reasoning-action mismatch 13.2%, not knowing when to stop 12.4%, incorrect verification
+    9.1%. Adding a high-level verification step to one framework raised task success by 15.6%.'
+  caveat: Traces mostly from two frontier models; the full set was labelled by a model.
+  maps: Monitor these modes in daily logs; add a central verifier.
+  verified: true
+- id: who-when-2025
+  title: Which Agent Causes Task Failures and When?
+  who: Zhang, Yin, ..., Wu (Penn State, Duke et al.)
+  year: 2025
+  venue: ICML 2025 (spotlight); arXiv 2505.00212
+  url: https://arxiv.org/abs/2505.00212
+  repo: ag2ai/Agents_Failure_Attribution
+  repo_status: confirmed via search
+  topic: orch-failures
+  finding: The best automated method named the agent responsible for a failure 53.5% of the time and the step 14.2%;
+    some methods did worse than random, and reasoning models were not practically usable.
+  caveat: Built on general-assistant benchmark logs.
+  maps: Log every step; do not rely on automated blame to tune teams.
+  verified: true
+- id: secret-collusion-2024
+  title: 'Secret Collusion among AI Agents: Multi-Agent Deception via Steganography'
+  who: Motwani, Baranchuk, Strohmeier, Bolina, Torr, Hammond, Schroeder de Witt
+  year: 2024
+  venue: NeurIPS 2024; arXiv 2402.07510
+  url: https://arxiv.org/abs/2402.07510
+  repo: null
+  repo_status: none found
+  topic: orch-failures
+  finding: Current models' steganography is limited, but one frontier model showed a clear capability jump; the
+    authors recommend continuous monitoring of the channels agents share.
+  caveat: Measures capability, not collusion inside a working pipeline.
+  maps: Redact or paraphrase dossiers before review; rotate model families between roles.
+  verified: true

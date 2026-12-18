@@ -1,0 +1,31 @@
+id: aixcc-atlantis-and-oss-crs-2025
+type: work
+kind: tool
+role: finds-bugs
+title: AIxCC Atlantis and OSS-CRS
+year: 2025
+venue: DARPA AIxCC winner
+status: curated
+summary: 'Autonomous find-and-patch: 54 synthetic bugs found and 43 patched in the finals, about $152
+  per task'
+unique: Components to borrow for orchestration
+interface_text: Fuzz-harness entry points
+discovery_method:
+- coverage-fuzzing
+- llm-assisted
+code:
+  repos:
+  - Team-Atlanta/aixcc-afc-atlantis
+  license:
+  - MIT
+  project_status: []
+  text: Team-Atlanta/aixcc-afc-atlantis · MIT; all finalists' code
+links:
+- https://github.com/Team-Atlanta/aixcc-afc-atlantis
+- https://archive.aicyberchallenge.com/
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: 'yes'

@@ -1,0 +1,39 @@
+id: microsoft-windows-sandbox
+type: product
+kind: substrate
+name: microsoft/Windows-Sandbox
+owner: microsoft
+internal: false
+status: curated
+repo: https://github.com/microsoft/Windows-Sandbox
+license: Not verified
+project_status: Slow (feedback repo only)
+primitive:
+- P5
+- P1
+layer:
+- os-process
+- hypervisor
+attack_surface:
+- command-allowlist
+- config-file
+- egress-proxy
+- hypercall
+- identity-endpoint
+- pool-lifecycle
+- procfs-mount
+- syscall
+- vmbus
+- writable-root
+isolation:
+  mechanism: Hyper-V VM, separate kernel
+role: MXC windows_sandbox
+identifiers:
+  github:
+  - microsoft/Windows-Sandbox
+  keywords:
+  - windows-sandbox
+tags_source: auto
+sources:
+- 'seed review (Nov 2026): GitHub Repository Catalogue'
+updated: '2026-11-26'

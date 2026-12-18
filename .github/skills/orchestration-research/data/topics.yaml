@@ -1,0 +1,51 @@
+# Topic codes used in works/*.yaml. Prefix: orch = general orchestration science, sec = security agent
+# systems, adv = adversarial and competing set-ups, theory/fields/coevo/llmteam = team-composition review.
+orch-structure: Single agent vs teams; how to split the work
+orch-mixing: Mixing models and vendors; correlated errors
+orch-debate: Debate, voting, self-correction and judges
+orch-learned: Automatically designed or learned orchestration
+orch-failures: Failure modes, failure attribution and collusion
+sec-offence: Exploitation, pentest and CTF agent teams
+sec-aixcc: DARPA AIxCC cyber reasoning systems
+sec-fuzzing: LLM agents combined with fuzzers
+sec-analysis: LLM plus static analysis and formal methods
+sec-detection: Multi-role and multi-model vulnerability detection
+sec-poc-patch: PoC and CVE reproduction, patching
+sec-industry: Industry systems (public posts)
+adv-review: Adversarial review of findings (courts, refutation gates)
+adv-redblue: Red vs blue co-evolution for LLM safety and secure code
+adv-selfplay: Coder vs tester; bug injector vs bug solver
+adv-cyber: Cyber exercises with LLM agents on one or both sides
+adv-theory: Debate theory, prover-verifier games, AI control, leagues
+theory-coop: "Team-composition theory: cooperative game theory, coalitions and credit (Shapley)"
+theory-teams: "Team-composition theory: team formation and task allocation"
+theory-submodular: "Team-composition theory: submodular selection and diverse subsets"
+theory-choice: "Team-composition theory: social choice, aggregation and scoring without ground truth"
+theory-ensemble: "Team-composition theory: ensemble and diversity mathematics"
+theory-portfolio: "Team-composition theory: algorithm portfolios and selection"
+theory-contest: "Team-composition theory: contests, tournaments and mechanism design"
+theory-search: "Team-composition theory: security games and optimal search"
+theory-bandit: "Team-composition theory: bandits, routing and online budget allocation"
+coevo-marl: "Co-evolution and learning: team theory in multi-agent reinforcement learning"
+coevo-population: "Co-evolution and learning: populations, leagues and game-theoretic evaluation"
+coevo-competitive: "Co-evolution and learning: competitive and cooperative co-evolution"
+coevo-qd: "Co-evolution and learning: quality-diversity and open-ended search"
+coevo-fuzz: "Co-evolution and learning: parallel solvers and ensemble fuzzing"
+llmteam-build: "LLM agent teams: choosing members and building teams dynamically"
+llmteam-topology: "LLM agent teams: communication topology and pruning"
+llmteam-design: "LLM agent teams: generating and searching whole multi-agent systems"
+llmteam-routing: "LLM agent teams: combining and routing models under a budget"
+llmteam-game: "LLM agent teams: equilibrium and game-theoretic coordination"
+llmteam-training: "LLM agent teams: training specialised roles"
+llmteam-credit: "LLM agent teams: credit and failure attribution"
+llmteam-skills: "LLM agent teams: skills, skill libraries and tool scaling"
+llmteam-social: "LLM agent teams: conformity, personas and debate topology"
+llmteam-promptopt: "LLM agent teams: prompt and pipeline optimisers"
+llmteam-security: "LLM agent teams: security harness search and scaffold portfolios"
+fields-org: "Other fields: organisation and network science"
+fields-epistemology: "Other fields: philosophy of science and social epistemology"
+fields-psych: "Other fields: group psychology and decision science"
+fields-reliability: "Other fields: software reliability, inspection and testing"
+fields-sececo: "Other fields: security economics of many independent hunters"
+fields-ecology: "Other fields: ecology and collective animal behaviour"
+fields-intel: "Other fields: intelligence analysis and red-team doctrine"

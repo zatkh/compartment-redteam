@@ -1,0 +1,31 @@
+id: browserbase
+type: product
+kind: industry-hosted
+name: Browserbase
+internal: false
+status: curated
+docs:
+- https://docs.browserbase.com/account/enterprise/security
+repo: https://github.com/browserbase/stagehand
+license: MIT
+layer:
+- agent-harness
+- os-process
+attack_surface:
+- command-allowlist
+- credential-broker
+isolation:
+  mechanism: One browser per dedicated VM, destroyed after the session (vendor)
+  network_and_secrets: Own subnet and firewall; domain allow-lists; password-manager autofill without
+    exposing credentials to the agent
+unique: Saved browser contexts
+identifiers:
+  github:
+  - browserbase/stagehand
+  keywords:
+  - browserbase
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

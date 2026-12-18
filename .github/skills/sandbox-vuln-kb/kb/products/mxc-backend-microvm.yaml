@@ -1,0 +1,31 @@
+id: mxc-backend-microvm
+type: product
+kind: backend
+name: MXC backend microvm
+owner: Microsoft
+internal: false
+status: curated
+parent: microsoft-mxc
+primitive:
+- P2
+attack_surface:
+- virtio-device
+- virtio-fs
+- vsock-guest-agent
+- snapshot-restore
+- hypercall
+- pool-lifecycle
+isolation:
+  platform: Windows x64 (also listed for Linux)
+  mechanism: Now NVX (OpenVMM fork, Linux guest; KVM/MSHV/WHP). Originally Nanvix microkernel on WHP
+  boundary_class: VM
+identifiers:
+  keywords:
+  - mxc microvm
+tags_source: auto
+layer:
+- vmm
+unverified: false
+sources:
+- 'seed review (Nov 2026): Windows on-device: MXC and its consumers'
+updated: '2026-11-26'

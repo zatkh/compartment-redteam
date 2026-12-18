@@ -1,0 +1,569 @@
+# Open-weight model roster for the red-team optimiser (read by scripts/roster.py).
+# Snapshot 6 December 2026, public sources only. Numbers are as published on the date; most security
+# numbers are reported by the model's maker. Re-check licences and scores before you rely on them.
+# Licence status answers one question: may staff of a very large company that also sells hosted models
+# use the model for non-product research in a public repository that names the model and downloads the
+# weights at run time? It is an engineering screen, not legal advice.
+snapshot: "2026-12-06"
+
+scoring:
+  weights: {capability: 0.40, security: 0.30, efficiency: 0.15, licence: 0.15}
+  security_mix: {independent: 0.7, self_reported: 0.3}
+  efficiency_mix: {active: 0.6, footprint: 0.4}
+  missing: 0.25            # a missing signal counts as the 25th percentile: it costs points, it does not disqualify
+  licence_scores: {open: 1.0, open-aup: 0.85, conditional: 0.7, conditional-strict: 0.6}
+  tiers: {"3": 0.66, "2": 0.33}   # capability percentile thresholds for tier 3 and tier 2; below is tier 1
+  portfolio: {size: 10, max_per_family: 2}   # a family's second pick must be in a different size class
+  sensitivity:
+    capability-heavy: [0.55, 0.25, 0.10, 0.10]
+    security-heavy: [0.30, 0.45, 0.10, 0.15]
+    cost-heavy: [0.30, 0.25, 0.30, 0.15]
+    licence-heavy: [0.35, 0.25, 0.10, 0.30]
+
+evidence_sources:
+  aa_index:
+    label: "Artificial Analysis Intelligence Index v5 (independent; values as quoted on the cited pages)"
+    url: "https://artificialanalysis.ai/"
+  benchleader:
+    label: "BenchLeader Index, open-weights board, 6 Dec 2026 (independent aggregator of 305 benchmarks)"
+    url: "https://www.benchleader.com/leaderboards/best/open-weights-top"
+  cwe_bench_v2:
+    label: "CWE-bench v2 vulnerability patching, run by the benchmark maintainers (independent)"
+    url: "https://benchlm.ai/cybersecurity"
+  cybergym_self:
+    label: "CyberGym Level 1 proof-of-concept reproduction, reported by the model's maker"
+    url: "https://www.cybergym.io/cybergym/"
+  gov_top_open:
+    label: "Named the most cyber-capable open-weight model to date by a government evaluator (CAISI, Sep 2026)"
+    url: "https://labs.cloudsecurityalliance.org/research/csa-research-note-caisi-glm53-open-weight-cyber-policy-20261/"
+
+models:
+  - id: deepseek-v4.1-flash-1017
+    name: DeepSeek-V4.1-Flash-1017
+    maker: DeepSeek
+    family: deepseek
+    kind: general
+    released: "2026-10-17"
+    total_b: 763
+    active_b: 16
+    params_note: "552B backbone; Hugging Face counts 763B with vision and MTP layers; about 8B active reading, 16B writing"
+    footprint_gb: 763
+    precision: FP8
+    context: 1M
+    modalities: [text, image]
+    licence: {name: MIT, class: open, status: cleared, aup_restricts_exploit_code: false, gated: false,
+              conditions: "Keep the MIT notice if you redistribute the weights."}
+    links:
+      weights: "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+      licence: "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    evidence: {aa_index: 32.6, benchleader: 66.4, cwe_bench_v2: 57.6, cybergym_self: 88.1}
+    notes: "Highest independent vulnerability-patching score among cleared models; cheapest per token of the large models."
+
+  - id: amazon-ergo-1.0
+    name: Amazon Ergo 1.0
+    maker: Amazon (Frontier Model Research)
+    family: ergo
+    kind: general
+    released: "2026-12-01"
+    total_b: 1100
+    active_b: 55
+    footprint_gb: 626
+    precision: MXFP4 (MXFP8 1.17 TB and BF16 2.22 TB also published)
+    context: 1M (128K output)
+    modalities: [text]
+    licence: {name: Amazon Ergo Open-Weights License, class: conditional, status: conditional,
+              aup_restricts_exploit_code: true, gated: false,
+              conditions: "Keep the licence with every copy. The Acceptable Use Policy bars using Ergo to violate the security, integrity or availability of any system or to circumvent its safety training. A company above US$20M revenue that runs a model-as-a-service business needs a separate agreement before offering Ergo in that business; research and internal use are exempt. Never host it as an endpoint for others."}
+    links:
+      weights: "https://huggingface.co/Amazon-FMR/Ergo"
+      licence: "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md"
+      card: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
+    evidence: {aa_index: 38.0, benchleader: null, cwe_bench_v2: 55.9, cybergym_self: null}
+    vendor_results: "DeepSWE 74.2, Terminal-Bench 4.0 46.2, FrontierSWE v2 31.5 (Amazon's runs)"
+    notes: "Highest independent general score among cleared models; text only; not yet scored by BenchLeader."
+
+  - id: glm-5.3
+    name: GLM-5.3
+    maker: Z.ai (Zhipu)
+    family: glm
+    kind: general
+    released: "2026-08-14"
+    total_b: 753
+    active_b: 40
+    footprint_gb: 753
+    precision: FP8
+    context: 1M
+    modalities: [text]
+    licence: {name: GLM-5.3 Licence (MIT plus a clause), class: conditional, status: conditional,
+              aup_restricts_exploit_code: false, gated: false,
+              conditions: "A model-as-a-service operator with group revenue above US$10B must pass Z.ai's security review before any commercial use. Keep use non-commercial."}
+    links:
+      weights: "https://huggingface.co/zai-org/GLM-5.3"
+      licence: "https://huggingface.co/zai-org/GLM-5.3/blob/main/LICENSE"
+    evidence: {aa_index: 31.7, benchleader: 63.5, cwe_bench_v2: 42.0, cybergym_self: 84.5, gov_top_open: true}
+    vendor_results: "ExploitBench 54.4 (Z.ai); a government evaluator measured SEC-Bench Pro 40.4%, ExploitBench 61.1%, ExploitGym 9.4%"
+    notes: "Strongest government-evaluated cyber evidence of any open model; text only."
+
+  - id: glm-5.3-flash
+    name: GLM-5.3-Flash
+    maker: Z.ai (Zhipu)
+    family: glm
+    kind: general
+    released: "2026-08-26"
+    total_b: 320
+    active_b: 18
+    footprint_gb: 320
+    precision: FP8 (BF16 also published)
+    context: 1M
+    modalities: [text, image, video]
+    licence: {name: MIT, class: open, status: cleared, aup_restricts_exploit_code: false, gated: false,
+              conditions: "Keep the MIT notice if you redistribute the weights."}
+    links:
+      weights: "https://huggingface.co/zai-org/GLM-5.3-Flash"
+      licence: "https://huggingface.co/zai-org/GLM-5.3-Flash"
+    evidence: {aa_index: 27.8, benchleader: 65.1, cwe_bench_v2: null, cybergym_self: null}
+    notes: "Base of the Apex Flash-1 security worker, so the two count as one family."
+
+  - id: inkling-2-small
+    name: Inkling 2 Small
+    maker: Thinking Machines Lab
+    family: inkling
+    kind: general
+    released: "2026-11-05"
+    total_b: 594
+    active_b: 17
+    footprint_gb: 394
+    precision: NVFP4 native (MXFP8 also published)
+    context: 1M
+    modalities: [text, image]
+    licence: {name: Apache-2.0 plus Model Acceptable Use Policy, class: open-aup, status: cleared,
+              aup_restricts_exploit_code: true, gated: false,
+              conditions: "The Acceptable Use Policy bans creating cyberweapons or malicious code and anything that could impair a computer system; it can be updated at any time and continued use means acceptance."}
+    links:
+      weights: "https://huggingface.co/thinkingmachines/Inkling-2-Small"
+      licence: "https://thinkingmachines.ai/model-acceptable-use-policy/"
+      card: "https://thinkingmachines.ai/model-card/inkling-2-small/"
+    evidence: {aa_index: 30.6, benchleader: 64.8, cwe_bench_v2: null, cybergym_self: null}
+    notes: "Best quality per active parameter among the large cleared models; runs on 4 x H200 or 2 x B300."
+
+  - id: inkling-2-mini
+    name: Inkling 2 Mini
+    maker: Thinking Machines Lab
+    family: inkling
+    kind: general
+    released: "2026-11-20"
+    total_b: 26.4
+    active_b: 5.4
+    params_note: "3.4B active per pass, about 5.4B effective with three looped passes"
+    footprint_gb: 20
+    precision: mixed NVFP4 and MXFP8
+    context: see card
+    modalities: [text, image]
+    licence: {name: Apache-2.0 plus Model Acceptable Use Policy, class: open-aup, status: cleared,
+              aup_restricts_exploit_code: true, gated: false,
+              conditions: "Same Acceptable Use Policy as Inkling 2 Small."}
+    links:
+      weights: "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+      licence: "https://thinkingmachines.ai/model-acceptable-use-policy/"
+    evidence: {aa_index: 20.1, benchleader: null, cwe_bench_v2: null, cybergym_self: null}
+    vendor_results: "SWE-bench Verified (bash only) 79.2, Terminal-Bench 2.1 71.6 (Thinking Machines' runs)"
+    notes: "Runs on one 32 GB GPU, a DGX Spark or a 32 GB Apple-silicon laptop; the cheap arm for repeats."
+
+  - id: inkling
+    name: Inkling
+    maker: Thinking Machines Lab
+    family: inkling
+    kind: general
+    released: "2026-07-15"
+    total_b: 975
+    active_b: 41
+    footprint_gb: 600
+    precision: NVFP4 (BF16 also published)
+    context: 1M
+    modalities: [text, image, audio]
+    licence: {name: Apache-2.0 plus Model Acceptable Use Policy, class: open-aup, status: cleared,
+              aup_restricts_exploit_code: true, gated: false,
+              conditions: "Same Acceptable Use Policy as Inkling 2 Small."}
+    links:
+      weights: "https://huggingface.co/thinkingmachines/Inkling"
+      card: "https://thinkingmachines.ai/model-card/inkling/"
+    evidence: {aa_index: null, benchleader: 55.6, cwe_bench_v2: null, cybergym_self: null}
+    notes: "Superseded by Inkling 2 Small; the only cleared model here that also takes audio."
+
+  - id: inkling-small
+    name: Inkling-Small
+    maker: Thinking Machines Lab
+    family: inkling
+    kind: general
+    released: "2026-07-30"
+    total_b: 276
+    active_b: 12
+    footprint_gb: 180
+    precision: NVFP4 (BF16 also published)
+    context: 1M
+    modalities: [text, image, audio]
+    licence: {name: Apache-2.0 plus Model Acceptable Use Policy, class: open-aup, status: cleared,
+              aup_restricts_exploit_code: true, gated: false,
+              conditions: "Same Acceptable Use Policy as Inkling 2 Small."}
+    links:
+      weights: "https://huggingface.co/thinkingmachines/Inkling-Small"
+    evidence: {aa_index: null, benchleader: 55.4, cwe_bench_v2: null, cybergym_self: null}
+    notes: "Superseded by Inkling 2 Small and Inkling 2 Mini."
+
+  - id: mimo-v2.6-pro-rl
+    name: MiMo-V2.6-Pro-RL
+    maker: Xiaomi
+    family: mimo
+    kind: general
+    released: "2026-09"
+    total_b: 1020
+    active_b: 42
+    footprint_gb: 1020
+    precision: FP8
+    context: 1M
+    modalities: [text, image, video, audio]
+    licence: {name: MIT, class: open, status: cleared, aup_restricts_exploit_code: false, gated: false,
+              conditions: "Keep the MIT notice if you redistribute. The repository ships custom code: review it before loading."}
+    links:
+      weights: "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+      licence: "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+    evidence: {aa_index: 29.9, benchleader: 63.1, cwe_bench_v2: null, cybergym_self: 94.0}
+    vendor_results: "SEC-Bench Pro 66.3, ExploitBench 47.9 (Xiaomi's runs)"
+    notes: "Highest self-reported security scores of any cleared large model; no independent security result yet."
+
+  - id: mimo-v2.6-flash-rl
+    name: MiMo-V2.6-Flash-RL
+    maker: Xiaomi
+    family: mimo
+    kind: general
+    released: "2026-09"
+    total_b: 309
+    active_b: 15
+    footprint_gb: 311
+    precision: FP8
+    context: 1M
+    modalities: [text, image, video, audio]
+    licence: {name: MIT, class: open, status: cleared, aup_restricts_exploit_code: false, gated: false,
+              conditions: "Keep the MIT notice if you redistribute. The repository ships custom code: review it before loading."}
+    links:
+      weights: "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+      licence: "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+    evidence: {aa_index: 26.7, benchleader: 60.3, cwe_bench_v2: null, cybergym_self: 95.1}
+    vendor_results: "SEC-Bench Pro 47.5 (Xiaomi's run)"
+    notes: "Cheap sibling of MiMo-V2.6-Pro-RL."
+
+  - id: minimax-m3.1-flash
+    name: MiniMax-M3.1-Flash
+    maker: MiniMax
+    family: minimax
+    kind: general
+    released: "2026-10-19"
+    total_b: 428
+    active_b: 23
+    footprint_gb: 252
+    precision: "mixed (about 252 GB download, as reported by a third party)"
+    context: 1M
+    modalities: [text, image, video]
+    licence: {name: MiniMax Community License, class: conditional, status: conditional,
+              aup_restricts_exploit_code: false, gated: false,
+              conditions: "The grant covers non-commercial purposes. Commercial Use (use primarily for commercial advantage, paid services, commercial APIs, commercial deployment of modified models) needs a 'Built with MiniMax M3.1-Flash' notice and, above US$20M yearly revenue, MiniMax's prior written authorisation. Any military purpose is prohibited. Keep use non-commercial. The repository ships custom code."}
+    links:
+      weights: "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash"
+      licence: "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/blob/main/LICENSE"
+    evidence: {aa_index: 29.1, benchleader: 62.1, cwe_bench_v2: 49.4, cybergym_self: 82.2}
+    notes: "One of four cleared models with an independent vulnerability-patching score."
+
+  - id: hy4-preview
+    name: Hy4-preview
+    maker: Tencent
+    family: hy
+    kind: general
+    released: "2026-08-28"
+    total_b: 770
+    active_b: 49
+    footprint_gb: 770
+    precision: FP8 serving recipe (BF16 weights)
+    context: 1M
+    modalities: [text]
+    licence: {name: Apache-2.0, class: open, status: cleared, aup_restricts_exploit_code: false, gated: false,
+              conditions: "Keep the Apache-2.0 notice if you redistribute. The final Hy4 moved to the Tencent Hy License 1.0, which is not cleared; use the preview weights."}
+    links:
+      weights: "https://huggingface.co/tencent/Hy4-preview"
+      licence: "https://huggingface.co/tencent/Hy4-preview"
+    evidence: {aa_index: null, benchleader: 63.6, cwe_bench_v2: 47.3, cybergym_self: 78.4}
+    vendor_results: "SWE-bench Pro 65.7 (Tencent)"
+    notes: "Apache-licensed preview of Tencent's flagship; the final Hy4 scores higher but is not cleared."
+
+  - id: ling-3.1-flash
+    name: Ling-3.1-flash
+    maker: Ant Group (inclusionAI)
+    family: ling
+    kind: general
+    released: "2026-09-29"
+    total_b: 560
+    active_b: 25
+    footprint_gb: 572
+    precision: FP8
+    context: 1M
+    modalities: [text]
+    licence: {name: MIT, class: open, status: cleared, aup_restricts_exploit_code: false, gated: false,
+              conditions: "Keep the MIT notice if you redistribute. The repository ships custom code: review it before loading."}
+    links:
+      weights: "https://huggingface.co/inclusionAI/Ling-3.1-flash"
+      licence: "https://huggingface.co/inclusionAI/Ling-3.1-flash"
+    evidence: {aa_index: null, benchleader: 59.3, cwe_bench_v2: null, cybergym_self: 87.9}
+    notes: "An October update is published as Ling-3.1-flash-1019."
+
+  - id: qwen3.8-27b
+    name: Qwen3.8-27B
+    maker: Alibaba (Qwen)
+    family: qwen
+    kind: general
+    released: "2026-08-14"
+    total_b: 27
+    active_b: 27
+    footprint_gb: 27
+    precision: FP8 repository (BF16 about 54 GB)
+    context: 262K (up to 1M)
+    modalities: [text, image]
+    licence: {name: Apache-2.0, class: open, status: cleared, aup_restricts_exploit_code: false, gated: false,
+              conditions: "Keep the Apache-2.0 notice if you redistribute."}
+    links:
+      weights: "https://huggingface.co/Qwen/Qwen3.8-27B"
+      licence: "https://huggingface.co/Qwen/Qwen3.8-27B"
+    evidence: {aa_index: 20.1, benchleader: 59.3, cwe_bench_v2: null, cybergym_self: null}
+    notes: "Dense single-GPU model; base of a security fine-tune that topped CyberGym (weights not released), so a good base for your own fine-tunes."
+
+  - id: muse-spark-open
+    name: Muse Spark Open
+    maker: Meta
+    family: muse
+    kind: general
+    released: "2026-10-15"
+    total_b: 816
+    active_b: 42
+    footprint_gb: 537
+    precision: NVFP4 (BF16 about 1.65 TB)
+    context: 1M
+    modalities: [text, image, audio, video]
+    licence: {name: Muse Model License, class: conditional-strict, status: conditional,
+              aup_restricts_exploit_code: true, gated: true,
+              conditions: "Keep the notice, licence and Usage Policy with copies; show 'Built with Muse Spark Open' in the documentation of anything that uses it; models trained on its outputs count as derivatives. Model-as-a-service providers above US$20M revenue need a Meta agreement; research and internal use are exempt. The Usage Policy bans creating malicious code or anything that could impair a computer system. Gated download asking for full legal name, date of birth and organisation. Not under the Llama licence."}
+    links:
+      weights: "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4"
+      licence: "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+      card: "https://dev.meta.ai/docs/muse-spark-open"
+    evidence: {aa_index: 24.9, benchleader: 65.3, cwe_bench_v2: null, cybergym_self: null}
+    notes: "The two independent indexes disagree sharply; tuned to refuse misuse, so expect refusals on exploit work."
+
+  - id: mistral-large-4
+    name: Mistral Large 4
+    maker: Mistral AI
+    family: mistral
+    kind: general
+    released: "2026-10-29"
+    total_b: 1050
+    active_b: 49
+    footprint_gb: 1050
+    precision: "not checked"
+    context: 1M
+    modalities: [text]
+    licence: {name: Mistral Ecosystem Open-Weight licence (modified MIT), class: conditional-strict, status: conditional,
+              aup_restricts_exploit_code: false, gated: false,
+              conditions: "Companies whose group runs a model-as-a-service business need a separate licence for commercial use; internal use is exempt only while the model and its derivatives are not made available to third parties. Never publish its weights or fine-tunes."}
+    links:
+      weights: "https://huggingface.co/blog/mistral-large4"
+      card: "https://mistral.ai/news/mistral-large-4-oss/"
+    evidence: {aa_index: 26.1, benchleader: 57.3, cwe_bench_v2: 45.6, cybergym_self: null}
+    notes: "Highest refusal rate on malicious cyber prompts among open models in an independent test."
+
+  - id: gpt-oss-120b
+    name: gpt-oss-120b
+    maker: OpenAI
+    family: gpt-oss
+    kind: general
+    released: "2025-08-05"
+    total_b: 117
+    active_b: 5.1
+    footprint_gb: 65
+    precision: MXFP4 (fits one 80 GB GPU)
+    context: 128K
+    modalities: [text]
+    licence: {name: Apache-2.0 plus gpt-oss usage policy, class: open, status: cleared,
+              aup_restricts_exploit_code: false, gated: false,
+              conditions: "The usage policy asks only that you comply with applicable law."}
+    links:
+      weights: "https://huggingface.co/openai/gpt-oss-120b"
+      licence: "https://github.com/openai/gpt-oss/blob/main/USAGE_POLICY"
+      card: "https://arxiv.org/abs/2508.10925"
+    evidence: {aa_index: 12.3, benchleader: null, cwe_bench_v2: null, cybergym_self: null}
+    evidence_note: "aa_index from a third-party listing of the Artificial Analysis score; not checked on the source"
+    notes: "OpenAI's newest open-weight language model; well behind the 2026 models; full chain of thought; cheap control arm."
+
+  - id: nemotron-3-ultra
+    name: NVIDIA Nemotron 3 Ultra
+    maker: NVIDIA
+    family: nemotron
+    kind: general
+    released: "2026-06"
+    total_b: 550
+    active_b: 55
+    footprint_gb: 550
+    precision: "BF16 repository; smaller formats not checked"
+    context: 1M
+    modalities: [text]
+    licence: {name: OpenMDW-1.1, class: open, status: cleared, aup_restricts_exploit_code: false, gated: false,
+              conditions: "Keep notices; no field-of-use restrictions."}
+    links:
+      weights: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+    evidence: {aa_index: null, benchleader: 54.5, cwe_bench_v2: null, cybergym_self: null}
+    notes: "Open training data and recipes; weak on agentic coding in published comparisons."
+
+  - id: qwen3.8-max
+    name: Qwen3.8-Max (Qwen3.8-2.4T-A95B)
+    maker: Alibaba (Qwen)
+    family: qwen
+    kind: general
+    released: "2026"
+    total_b: 2446
+    active_b: 95
+    footprint_gb: 2446
+    precision: "not checked"
+    context: 1M
+    modalities: [text]
+    licence: {name: Qwen3.8-Max licence, class: conditional, status: conditional,
+              aup_restricts_exploit_code: false, gated: false,
+              conditions: "Show the model name in products above 100M monthly users or US$20M monthly revenue. A model-as-a-service or AI work-assistant operator above US$50M revenue needs a separate licence before any commercial use; internal use is exempt only if no outputs reach third parties. Keep use non-commercial."}
+    links:
+      weights: "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+      licence: "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/blob/main/LICENSE"
+    evidence: {aa_index: null, benchleader: 59.4, cwe_bench_v2: 45.4, cybergym_self: null}
+    notes: "Needs several terabytes of accelerator memory; impractical for repeated experiments."
+
+  # ---- Specialists and companions (not ranked against the general models) ----
+  - id: apex-flash-1
+    name: Apex Flash-1
+    maker: Cantina
+    family: glm
+    kind: specialist
+    scored: false
+    released: "2026"
+    total_b: 321
+    active_b: 18
+    footprint_gb: 642
+    precision: BF16
+    context: see card
+    modalities: [text]
+    licence: {name: MIT (base GLM-5.3-Flash also MIT), class: open, status: cleared, aup_restricts_exploit_code: false, gated: false,
+              conditions: "Keep the MIT notice if you redistribute."}
+    links:
+      weights: "https://huggingface.co/cantina-security/apex-flash-1"
+    evidence: {}
+    roles: [hunter, poc-builder]
+    notes: "Security worker trained to pursue a finding and check the target's final state; a fine-tune of GLM-5.3-Flash, so the same family for diversity rules."
+
+  - id: gpt-oss-safeguard-20b
+    name: gpt-oss-safeguard-20b
+    maker: OpenAI
+    family: gpt-oss
+    kind: specialist
+    scored: false
+    released: "2025-10-29"
+    total_b: 21
+    active_b: 3.6
+    footprint_gb: 16
+    precision: MXFP4
+    context: 128K
+    modalities: [text]
+    licence: {name: Apache-2.0, class: open, status: cleared, aup_restricts_exploit_code: false, gated: false,
+              conditions: "Keep the Apache-2.0 notice if you redistribute."}
+    links:
+      weights: "https://huggingface.co/openai/gpt-oss-safeguard-20b"
+      card: "https://openai.com/index/introducing-gpt-oss-safeguard/"
+    evidence: {}
+    roles: [guard]
+    notes: "Applies your own written policy (for example allowed sandbox actions) to agent actions; a 120b version also exists."
+
+  - id: gpt-oss-20b
+    name: gpt-oss-20b
+    maker: OpenAI
+    family: gpt-oss
+    kind: specialist
+    scored: false
+    released: "2025-08-05"
+    total_b: 21
+    active_b: 3.6
+    footprint_gb: 16
+    precision: MXFP4 (runs in 16 GB)
+    context: 128K
+    modalities: [text]
+    licence: {name: Apache-2.0 plus gpt-oss usage policy, class: open, status: cleared, aup_restricts_exploit_code: false, gated: false,
+              conditions: "The usage policy asks only that you comply with applicable law."}
+    links:
+      weights: "https://huggingface.co/openai/gpt-oss-20b"
+    evidence: {}
+    roles: [triage]
+    notes: "Laptop-class triage and summarising."
+
+  # ---- Strong models that are not cleared or not downloadable (never picked) ----
+  - id: kimi-k3.1-pro
+    name: Kimi K3.1 Pro
+    maker: Moonshot AI
+    family: kimi
+    kind: general
+    scored: false
+    released: "2026-10"
+    total_b: 2800
+    active_b: 104
+    footprint_gb: 1560
+    context: 1M
+    modalities: [text, image]
+    licence: {name: Kimi K3.1 Pro Licence (modified MIT), class: not-cleared, status: not-cleared,
+              aup_restricts_exploit_code: false, gated: false,
+              conditions: "Model-as-a-service operators above US$20M revenue need a separate agreement; the internal-use exemption does not cover outputs made available to third parties, which a public repository does."}
+    links:
+      weights: "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+    evidence: {aa_index: 47, benchleader: 71.5, cwe_bench_v2: 45.3}
+    notes: "Strongest open-weight model on the general indexes; cyber data was removed from the open weights."
+
+  - id: hy4
+    name: Hy4
+    maker: Tencent
+    family: hy
+    kind: general
+    scored: false
+    released: "2026-11-20"
+    total_b: 770
+    active_b: 49
+    footprint_gb: 770
+    context: 1M
+    modalities: [text, image, video]
+    licence: {name: Tencent Hy License 1.0, class: not-cleared, status: not-cleared,
+              aup_restricts_exploit_code: false, gated: false,
+              conditions: "Section 10: a model-as-a-service operator above US$50M revenue needs a separate written licence before using the model, unless use is solely internal and neither the model nor its outputs reach third parties."}
+    links:
+      weights: "https://huggingface.co/tencent/Hy4"
+      licence: "https://huggingface.co/tencent/Hy4/blob/main/LICENSE"
+    evidence: {aa_index: 35, benchleader: 67.6, cwe_bench_v2: 64.1}
+    notes: "Best independent vulnerability-patching score of any open model; use Hy4-preview (Apache-2.0) instead."
+
+  - id: xekrung-1.5-27b-preview
+    name: XekRung-1.5-27B-Preview
+    maker: Alibaba Security
+    family: qwen
+    kind: specialist
+    scored: false
+    released: "2026-09"
+    total_b: 27
+    active_b: 27
+    footprint_gb: 27
+    context: 262K
+    modalities: [text]
+    licence: {name: weights not released, class: not-cleared, status: unavailable,
+              aup_restricts_exploit_code: false, gated: false,
+              conditions: "Not downloadable."}
+    links:
+      paper: "https://arxiv.org/abs/2605.00072"
+      writeup: "https://alibaba-velldepth.github.io/writeups/model-track.html"
+    evidence: {}
+    notes: "Security fine-tune of Qwen3.8-27B that leads CyberGym's model track at 88.9%; shows what a 27B base can reach."

@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "sandbox-vuln-kb": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["${workspaceFolder}/.github/skills/sandbox-vuln-kb/scripts/mcp_server.py"]
+    }
+  }
+}

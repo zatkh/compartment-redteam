@@ -1,0 +1,35 @@
+id: prompt-flow-integrity-2025
+type: work
+kind: system
+role: defends
+title: Prompt Flow Integrity (PFI)
+year: 2025
+venue: SNU, [arXiv 2503.15547](https://arxiv.org/abs/2503.15547
+status: curated
+summary: Splits trusted and untrusted agents, with plugin allow-lists and data-flow alerts against privilege
+  escalation
+unique: Applies OS-style privilege separation to agents
+interface_text: Hand-written policies; alerts need human triage
+layer:
+- agent-harness
+- os-process
+interface:
+- command-allowlist
+primitive:
+- ext-harness
+code:
+  repos:
+  - compsec-snu/pfi
+  license:
+  - none-found
+  project_status:
+  - single commit
+  text: compsec-snu/pfi · no LICENSE seen ❓ · single commit
+links:
+- https://arxiv.org/abs/2503.15547
+- https://github.com/compsec-snu/pfi
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Isolating AI agents: academic architectures'
+updated: '2026-11-26'

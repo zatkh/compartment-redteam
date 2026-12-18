@@ -1,0 +1,29 @@
+id: hyperlight-dev-hyperlight-js
+type: product
+kind: substrate
+name: hyperlight-dev/hyperlight-js
+owner: hyperlight-dev
+internal: false
+status: curated
+repo: https://github.com/hyperlight-dev/hyperlight-js
+license: Apache-2.0
+project_status: Active
+primitive:
+- P4
+layer:
+- vmm
+attack_surface:
+- host-function
+- snapshot-restore
+isolation:
+  mechanism: QuickJS inside Hyperlight
+role: hyperlight-sandbox
+identifiers:
+  github:
+  - hyperlight-dev/hyperlight-js
+  keywords:
+  - hyperlight-js
+tags_source: auto
+sources:
+- 'seed review (Nov 2026): GitHub Repository Catalogue'
+updated: '2026-11-26'

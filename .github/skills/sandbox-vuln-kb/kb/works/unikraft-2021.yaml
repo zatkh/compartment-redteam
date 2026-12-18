@@ -1,0 +1,31 @@
+id: unikraft-2021
+type: work
+kind: system
+role: isolates
+title: Unikraft
+year: 2021
+venue: EuroSys
+status: curated
+summary: Modular unikernel builder
+unique: Per-application specialisation; dense scale-to-zero microVMs (Unikraft Cloud)
+interface_text: Hypervisor virtio; Linux-syscall compatibility layer
+layer:
+- hypervisor
+- vmm
+interface:
+- syscall
+- virtio-device
+code:
+  repos:
+  - unikraft/unikraft
+  license:
+  - BSD-3-Clause
+  project_status: []
+  text: unikraft/unikraft · BSD-3-Clause
+links:
+- https://github.com/unikraft/unikraft
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Unikernels and library OSes'
+updated: '2026-11-26'

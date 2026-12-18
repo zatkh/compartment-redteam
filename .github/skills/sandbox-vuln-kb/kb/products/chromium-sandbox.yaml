@@ -1,0 +1,24 @@
+type: product
+status: curated
+internal: false
+tags_source: curated
+sources:
+- seed review (Nov 2026): curated identifiers
+updated: '2026-11-26'
+id: chromium-sandbox
+name: Chromium / Edge browser sandbox
+kind: substrate
+layer:
+- browser
+attack_surface:
+- mojo-ipc
+- v8-pointer-table
+- syscall
+identifiers:
+  keywords:
+  - chromium
+  - google chrome
+  - mojo
+  - v8 sandbox
+  msrc:
+  - Microsoft Edge (Chromium-based)

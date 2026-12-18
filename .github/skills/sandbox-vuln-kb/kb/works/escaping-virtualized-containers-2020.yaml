@@ -1,0 +1,31 @@
+id: escaping-virtualized-containers-2020
+type: work
+kind: attack
+role: attacks
+title: Escaping Virtualized Containers
+year: 2020
+venue: Black Hat, Unit 42
+status: curated
+summary: Kata escape chaining container → guest (unenforced device cgroup) → host (rootfs symlink)
+unique: Config translation between layers defeated both (CVE-2020-2023/2025/2026)
+interface_text: Device cgroup; host rootfs
+layer:
+- os-process
+- vmm
+interface:
+- device-cgroup
+- procfs-mount
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: Slides
+links:
+- https://i.blackhat.com/asia-20/Friday/asia-20-Yuval-Avrahami-Escaping-Virtualized-Containers.pdf
+related_cves:
+- CVE-2020-2023
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): VM, container and browser escapes'
+updated: '2026-11-26'

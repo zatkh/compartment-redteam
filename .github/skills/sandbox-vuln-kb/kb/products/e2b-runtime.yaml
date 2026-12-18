@@ -1,0 +1,40 @@
+id: e2b-runtime
+type: product
+kind: industry-hosted
+name: e2b-dev/runtime
+owner: E2B
+internal: false
+status: curated
+parent: e2b
+repo: https://github.com/e2b-dev/runtime
+license: Apache-2.0
+primitive:
+- P3
+layer:
+- vmm
+- control-plane
+- protocol-edge
+attack_surface:
+- virtio-device
+- vsock-guest-agent
+- vmm-api
+- snapshot-restore
+- egress-proxy
+- credential-broker
+- identity-endpoint
+- pool-lifecycle
+isolation:
+  mechanism: Firecracker microVM per sandbox driven by an orchestrator, with an in-VM daemon (envd), per-sandbox network namespace and nftables egress rules
+  network_and_secrets: Egress-time secret resolution and a client proxy that routes traffic to sandboxes
+unique: Self-hostable control plane and data plane behind the E2B SDKs, including snapshot pause, resume and fork
+identifiers:
+  github:
+  - e2b-dev/runtime
+  keywords:
+  - e2b runtime
+  - envd
+tags_source: agent
+unverified: false
+sources:
+- https://github.com/e2b-dev/runtime
+updated: '2026-11-26'

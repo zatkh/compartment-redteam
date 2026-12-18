@@ -1,0 +1,35 @@
+id: amd-sev-snp-2020
+type: work
+kind: system
+role: isolates
+title: AMD SEV-SNP
+year: 2020
+venue: 2020–
+status: curated
+summary: Encrypted-memory CVMs with Reverse Map Table (RMP) integrity and AMD Secure Processor firmware
+unique: RMP enforces one owner per page; VMPL privilege levels allow an in-guest SVSM
+interface_text: 'Host still controls #VC/GHCB, page moves and RMP initialisation'
+layer:
+- tee
+tee_form:
+- confidential-vm
+tee_impl:
+- amd-sev-snp
+interface:
+- page-management
+- vc-ve-handler
+primitive:
+- ext-tee
+code:
+  repos:
+  - AMDESE/AMDSEV
+  license: []
+  project_status: []
+  text: AMDESE/AMDSEV · licence ❓
+links:
+- https://github.com/AMDESE/AMDSEV
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): CPU TEE stacks, paravisors and attestation'
+updated: '2026-11-26'

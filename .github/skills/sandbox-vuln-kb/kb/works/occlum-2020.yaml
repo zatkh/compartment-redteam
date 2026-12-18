@@ -1,0 +1,33 @@
+id: occlum-2020
+type: work
+kind: system
+role: isolates
+title: Occlum
+year: 2020
+venue: ASPLOS
+status: curated
+summary: Rust multi-process library OS inside a single SGX enclave
+unique: Processes share one enclave, giving up to ~1000× faster start-up
+interface_text: ECALL/OCALL; untrusted host filesystem
+layer:
+- tee
+tee_form:
+- enclave
+tee_impl:
+- intel-sgx
+interface:
+- enclave-export
+code:
+  repos:
+  - occlum/occlum
+  license:
+  - BSD
+  project_status: []
+  text: occlum/occlum · BSD ❓ · last commit 2025
+links:
+- https://github.com/occlum/occlum
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Unikernels and library OSes'
+updated: '2026-11-26'

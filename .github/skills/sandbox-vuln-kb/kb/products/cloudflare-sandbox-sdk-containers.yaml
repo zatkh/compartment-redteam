@@ -1,0 +1,30 @@
+id: cloudflare-sandbox-sdk-containers
+type: product
+kind: industry-hosted
+name: Cloudflare Sandbox SDK + Containers
+internal: false
+status: curated
+docs:
+- https://developers.cloudflare.com/sandbox/concepts/security/
+repo: https://github.com/cloudflare/sandbox-sdk
+license: Apache-2.0
+layer:
+- hypervisor
+- protocol-edge
+attack_surface:
+- credential-broker
+isolation:
+  mechanism: One VM per sandbox, started by a Durable Object (vendor); hypervisor ❓
+  network_and_secrets: No internet by default. Worker outbound handlers allow or deny hosts and inject
+    credentials, with TLS interception by a per-instance CA. Storage requests are signed outside the sandbox
+unique: Your own Durable Object controls the container; R2 directory backup
+identifiers:
+  github:
+  - cloudflare/sandbox-sdk
+  keywords:
+  - cloudflare sandbox sdk + containers
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

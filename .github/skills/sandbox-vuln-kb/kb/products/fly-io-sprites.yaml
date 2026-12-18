@@ -1,0 +1,35 @@
+id: fly-io-sprites
+type: product
+kind: industry-hosted
+name: Fly.io Sprites
+internal: false
+status: curated
+docs:
+- https://docs.fly.io/sprites/concepts/networking
+primitive:
+- P3
+layer:
+- vmm
+attack_surface:
+- command-allowlist
+- credential-broker
+- egress-proxy
+- identity-endpoint
+- snapshot-restore
+- virtio-device
+- virtio-fs
+- vmm-api
+- vsock-guest-agent
+isolation:
+  mechanism: Firecracker (vendor)
+  network_and_secrets: Egress open by default; DNS allow-list not editable from inside; private IPs blocked
+unique: Persistent VM with its own URL; copy-on-write checkpoints in ~300 ms (no memory)
+identifiers:
+  github: []
+  keywords:
+  - fly.io sprites
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

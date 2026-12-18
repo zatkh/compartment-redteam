@@ -1,0 +1,31 @@
+id: wave-2023
+type: work
+kind: system
+role: isolates
+title: WaVe
+year: 2023
+venue: IEEE S&P
+status: curated
+summary: Machine-verified WASI runtime
+unique: Proves filesystem and network isolation, removing the runtime from the TCB
+interface_text: WASI calls
+layer:
+- language-runtime
+interface:
+- host-function
+primitive:
+- P6
+code:
+  repos:
+  - PLSysSec/wave
+  license: []
+  project_status:
+  - dormant
+  text: PLSysSec/wave · licence ❓ · dormant
+links:
+- https://github.com/PLSysSec/wave
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Wasm, language-level and software fault isolation'
+updated: '2026-11-26'

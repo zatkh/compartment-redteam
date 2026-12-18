@@ -1,0 +1,13 @@
+id: sap-ai-core
+type: product
+kind: component
+name: SAP AI Core
+status: stub
+internal: false
+identifiers:
+  keywords:
+  - sap ai core
+tags_source: auto
+sources:
+- stub from INC-2024-sap-ai-core-sapwned
+updated: '2026-11-26'

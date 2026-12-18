@@ -1,0 +1,30 @@
+id: seccomp-bpf-landlock-nd
+type: work
+kind: system
+role: isolates
+title: seccomp-bpf + Landlock
+venue: Linux
+status: curated
+summary: 'Unprivileged self-sandboxing: syscall filters plus a stackable LSM for file, network and (ABI
+  v12) capability and namespace rules'
+unique: No privileges needed. Best-effort ABI probing means older kernels quietly drop rights
+interface_text: Syscall number/argument filters; Landlock rulesets
+layer:
+- os-process
+interface:
+- syscall
+primitive:
+- ext-gvisor
+code:
+  repos: []
+  license:
+  - GPL-2.0
+  project_status: []
+  text: In-tree (GPL-2.0); Landlock docs
+links:
+- https://docs.kernel.org/userspace-api/landlock.html
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): User-space kernels and syscall-surface reduction'
+updated: '2026-11-26'

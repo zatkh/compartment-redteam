@@ -1,0 +1,30 @@
+id: wasmtime-nd
+type: work
+kind: system
+role: isolates
+title: Wasmtime
+venue: Bytecode Alliance
+status: curated
+summary: Wasm/WASI runtime with the component model
+unique: Inner layer of hyperlight-wasm and Wassette
+interface_text: Wasm imports, WIT interfaces
+layer:
+- language-runtime
+interface:
+- host-function
+primitive:
+- P6
+code:
+  repos:
+  - bytecodealliance/wasmtime
+  license:
+  - Apache-2.0
+  project_status: []
+  text: bytecodealliance/wasmtime · Apache-2.0
+links:
+- https://github.com/bytecodealliance/wasmtime
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Wasm, language-level and software fault isolation'
+updated: '2026-11-26'

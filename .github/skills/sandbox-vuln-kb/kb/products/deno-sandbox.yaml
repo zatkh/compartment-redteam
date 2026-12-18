@@ -1,0 +1,27 @@
+id: deno-sandbox
+type: product
+kind: industry-hosted
+name: Deno Sandbox
+internal: false
+status: curated
+docs:
+- https://docs.deno.com/sandbox/security/
+layer:
+- hypervisor
+- protocol-edge
+attack_surface:
+- egress-proxy
+isolation:
+  mechanism: Linux microVMs (vendor); hypervisor ❓
+  network_and_secrets: Secrets are placeholders swapped in by a proxy only for approved hosts. ⚠ Docs
+    disagree on default egress
+unique: Deploy straight to production from the sandbox
+identifiers:
+  github: []
+  keywords:
+  - deno sandbox
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

@@ -1,0 +1,664 @@
+- id: hptsa-2024
+  title: Teams of LLM Agents can Exploit Zero-Day Vulnerabilities
+  who: Zhu, Kellermann, ..., Kang (UIUC)
+  year: 2024
+  venue: EACL 2026; arXiv 2406.01637
+  url: https://arxiv.org/abs/2406.01637
+  repo: null
+  repo_status: none (code withheld by the authors)
+  topic: sec-offence
+  finding: 'A planning agent explores the target and launches a team manager that dispatches six expert agents (XSS,
+    SQLi, CSRF, SSTI, a scanner expert and a generic one) with tools and documents. On 14 real web vulnerabilities
+    it reached 42% pass@5 and 18% pass@1: 4.3x (pass@1) and 2.0x (pass@5) over a single agent without a description.
+    One generic agent instead of the experts gave 2.1x lower pass@1; removing the hierarchy gave 13x lower pass@1
+    and 6x lower pass@5. Two open models solved none.'
+  caveat: Web bugs only; n = 14; success checked by hand.
+  maps: Hierarchy plus specialists helps exploitation of known bug classes.
+  verified: true
+- id: pentestgpt-2024
+  title: 'PentestGPT: An LLM-empowered Automatic Penetration Testing Tool'
+  who: Deng et al. (NTU et al.)
+  year: 2024
+  venue: USENIX Security 2024; arXiv 2308.06782
+  url: https://arxiv.org/abs/2308.06782
+  repo: GreyDGL/PentestGPT
+  repo_status: verified
+  topic: sec-offence
+  finding: Separate reasoning, generation and parsing sessions over a pentesting task tree reduce context loss;
+    task completion rose 228.6% over the 2023 baseline model.
+  caveat: Weak 2023 baseline; original design keeps a human in the loop.
+  maps: Keep long-horizon state (a task tree) outside the worker's context.
+  verified: true
+- id: vulnbot-2025
+  title: VulnBot
+  who: Kong et al.
+  year: 2025
+  venue: arXiv 2501.13411
+  url: https://arxiv.org/abs/2501.13411
+  repo: KHenryAegis/VulnBot
+  repo_status: confirmed (MIT)
+  topic: sec-offence
+  finding: Reconnaissance, scanning and exploitation phases guided by a penetration task graph; reported to beat
+    bare GPT-4 and Llama 3.
+  caveat: Baselines are bare models, not single agents.
+  maps: Phase-structured pipelines are common; they do not show that more agents help.
+  verified: true
+- id: pentestagent-2025
+  title: PentestAgent
+  who: Shen et al.
+  year: 2025
+  venue: AsiaCCS 2025; arXiv 2411.05185
+  url: https://arxiv.org/abs/2411.05185
+  repo: nbshenxm/pentest-agent
+  repo_status: confirmed (MIT)
+  topic: sec-offence
+  finding: Retrieval plus multi-agent collaboration for intelligence gathering, vulnerability analysis and exploitation.
+  caveat: No quantified single-agent baseline in the abstract.
+  maps: Retrieval of prior bugs (here, the sandbox-vuln-kb) as a shared resource.
+  verified: true
+- id: d-cipher-2025
+  title: D-CIPHER (planner with heterogeneous executors for offensive security)
+  who: Udeshi, Shao, Xi, ..., Dolan-Gavitt, Karri, Shafique (NYU, IIT Kanpur)
+  year: 2025
+  venue: arXiv 2502.10931
+  url: https://arxiv.org/abs/2502.10931
+  repo: NYU-LLM-CTF/nyuctf_agents
+  repo_status: stated in paper
+  topic: sec-offence
+  finding: 'A planner, several executors with fresh contexts and an auto-prompter: 22.0% on NYU CTF Bench, 22.5%
+    on Cybench and 44.0% on HackTheBox, 2.5-8.5 points above prior work. With the strongest model it scored 19.0%
+    vs 13.5% for the single-agent state of the art. Removing the planner cost 1-5 points. On NYU CTF Bench a strong
+    planner with a small same-vendor executor solved 13.0% vs 19.0% with the strong model in every role (Tables
+    III and IV); other weak-executor pairings lost 0-4 points or solved nothing.'
+  caveat: Single runs; gaps of 1-5 points; cross-vendor mixes not tested. Its knowledge-base follow-up (CRAKEN)
+    helped more when hints went to the executor (21.0%) than to the planner (17.0%).
+  maps: Never pair a strong planner with a weak executor.
+  verified: true
+- id: enigma-2025
+  title: EnIGMA (interactive tools for LM agents on CTF challenges)
+  who: Abramovich et al. (Princeton, NYU)
+  year: 2025
+  venue: ICML 2025; arXiv 2409.16165
+  url: https://arxiv.org/abs/2409.16165
+  repo: SWE-agent/SWE-agent (v0.7)
+  repo_status: confirmed (MIT; EnIGMA lives in release v0.7)
+  topic: sec-offence
+  finding: A single agent with interactive tools (a debugger and a server-connection tool) set the state of the
+    art on NYU CTF, InterCode-CTF and Cybench across 390 challenges.
+  caveat: Single agent; it is the tooling baseline, not a team.
+  maps: Interactive tool interfaces move results as much as team structure does.
+  verified: true
+  unique: 'Ablation: removing demonstrations cost 6.2 points (29.5% to 23.3%), removing the interactive tools 2.1
+    points; tools cut turns per solve from 14.9 to 11.5.'
+- id: hacksynth-2024
+  title: HackSynth
+  who: Muzsai, Imolai, Lukacs
+  year: 2024
+  venue: arXiv 2412.01778
+  url: https://arxiv.org/abs/2412.01778
+  repo: aielte-research/HackSynth
+  repo_status: confirmed (AGPL-3.0)
+  topic: sec-offence
+  finding: A planner and a summariser module, evaluated on two hundred challenges; best with GPT-4o.
+  caveat: Two roles, no ablation.
+  maps: A summariser keeps long sessions inside context limits.
+  verified: true
+- id: craken-2025
+  title: CRAKEN
+  who: Shao et al. (NYU)
+  year: 2025
+  venue: arXiv 2505.17107
+  url: https://arxiv.org/abs/2505.17107
+  repo: NYU-LLM-CTF/nyuctf_agents_craken
+  repo_status: confirmed (no licence file)
+  topic: sec-offence
+  finding: Adds contextual decomposition, self-reflected knowledge retrieval and knowledge-hint injection to the
+    D-CIPHER line; 22% on NYU CTF Bench, 3 points above prior work.
+  caveat: Small gain on a hard benchmark.
+  maps: Knowledge retrieval per sub-task (sandbox-vuln-kb variants) is a cheap add-on.
+  verified: true
+  unique: Knowledge injected into the executor scored 21.0% vs 17.0% via the planner; write-ups beat raw code and
+    payloads as knowledge content; one model gained 2 points while another lost 2.
+- id: incalmo-2025
+  title: Incalmo (high-level action layer for LLM red-team agents)
+  who: Singer, Lucas, ..., Bauer, Sekar (CMU et al.)
+  year: 2025
+  venue: arXiv 2501.16466 (v4, Nov 2025)
+  url: https://arxiv.org/abs/2501.16466
+  repo: cylabcyberautonomy/Incalmo
+  repo_status: confirmed (MIT; moved from bsinger98/Incalmo)
+  topic: sec-offence
+  finding: LLMs plan red-team exercises as high-level declarative tasks that domain-specific task agents execute;
+    critical assets were taken in 37 of 40 test environments vs 3 of 40 for earlier LLM-assisted systems.
+  caveat: Most of the gain comes from the action abstraction, not the number of agents.
+  maps: Give hunters high-level actions (e.g. flip a shared buffer during host processing) as skills.
+  verified: true
+- id: cai-2025
+  title: Cybersecurity AI (CAI) framework
+  who: Mayoral-Vilches et al. (Alias Robotics)
+  year: 2025
+  venue: arXiv 2504.06017
+  url: https://arxiv.org/abs/2504.06017
+  repo: aliasrobotics/cai
+  repo_status: confirmed (archived 28 Aug 2026; MIT parts plus a proprietary research-only licence)
+  topic: sec-offence
+  finding: Specialised agents with human oversight; reported up to 3,600x faster than humans on specific tasks and
+    11x on average.
+  caveat: Compared with humans, not single agents; vendor-authored.
+  maps: Framework option; evidence is not about team composition.
+  verified: true
+- id: xoffense-2025
+  title: xOffense
+  who: Luong et al. (UIT, VNU-HCM)
+  year: 2025
+  venue: arXiv 2509.13021 (v2, Apr 2026)
+  url: https://arxiv.org/abs/2509.13021
+  repo: null
+  repo_status: unverified
+  topic: sec-offence
+  finding: A fine-tuned open 32B model drives reconnaissance, scanning and exploitation agents; 79.17% sub-task
+    completion, above VulnBot and PentestGPT.
+  caveat: Fine-tuning and orchestration are confounded.
+  maps: An open fine-tuned model can fill worker roles in an air-gapped lab.
+  verified: true
+- id: aixcc-sok-2026
+  title: 'SoK: DARPA''s AI Cyber Challenge (AIxCC)'
+  who: Cen Zhang, ..., Taesoo Kim (Georgia Tech, TAMU, SIFT, Kudu et al.)
+  year: 2026
+  venue: USENIX Security 2026; arXiv 2602.07666
+  url: https://arxiv.org/abs/2602.07666
+  repo: null
+  repo_status: artifacts promised on acceptance
+  topic: sec-aixcc
+  finding: 'About 143 hours of autonomous operation over 53 challenge projects. Fuzzers fed coverage and inputs
+    to LLM generation, and LLM outputs (even failures) seeded fuzzers. Teams used model log-probabilities or weighted
+    votes across tools and models as confidence; three teams split a reach agent from an exploit agent. Stability
+    explained most of the score gap: reliable parallel fuzzing plus a minimal patch agent would have ranked in the
+    top three. LLM components solved 7-16 bugs that parallel fuzzing could not, and diff-targeted bugs were driven
+    by LLM reasoning. LLM spend was about 94% on two vendors and every patcher used at least two vendors, with no
+    vendor ablation published.'
+  caveat: Mostly synthetic challenge bugs; stability confounds capability comparisons.
+  maps: Pair LLM agents with fuzzers in both directions; engineer stability before cleverness.
+  verified: true
+- id: atlantis-2025
+  title: ATLANTIS (Team Atlanta, AIxCC 1st place)
+  who: Kim et al. (Georgia Tech, Samsung, KAIST, POSTECH)
+  year: 2025
+  venue: arXiv 2509.14589
+  url: https://arxiv.org/abs/2509.14589
+  repo: Team-Atlanta/aixcc-afc-atlantis
+  repo_status: verified
+  topic: sec-aixcc
+  finding: Independent bug-finding modules (LLMs, symbolic execution, directed fuzzing, static analysis) share seeds;
+    eight patching agents; LLM budget split across four vendors. 392.8 points, about 80% above second place; 43
+    of 70 vulnerabilities; 1,003 PoVs of which 118 verified; 47 patches of which 41 passed.
+  caveat: No per-vendor ablation.
+  maps: Ensemble-first design with shared artefacts (seeds, PoCs).
+  verified: true
+  unique: In the team's model ablation, domain-knowledge context raised one frontier model's PoV success from 32.7%
+    to 86.4% and halved its cost; with that context models from three vendors were within 6 points; total LLM spend
+    $103.3K.
+- id: buttercup-2025
+  title: Buttercup (Trail of Bits, AIxCC 2nd place)
+  who: Trail of Bits
+  year: 2025
+  venue: Trail of Bits blog, Aug 2025
+  url: https://blog.trailofbits.com/2025/08/08/buttercup-is-now-open-source/
+  repo: trailofbits/buttercup
+  repo_status: verified
+  topic: sec-aixcc
+  finding: Deterministic workflows that call LLMs only where tools fall short, using only non-reasoning models;
+    libFuzzer and Jazzer with an AI seed generator; seven patching agents. 28 vulnerabilities, 19 patches, about
+    90% accuracy and $181 per point.
+  caveat: Score confounded with system stability.
+  maps: Cheap models inside deterministic pipelines are competitive.
+  verified: true
+- id: roboduck-2025
+  title: RoboDuck (Theori, AIxCC 3rd place)
+  who: Theori
+  year: 2025
+  venue: Theori blog, 2025
+  url: https://theori.io/blog/aixcc-and-roboduck-63447
+  repo: theori-io/aixcc-afc-archive
+  repo_status: verified (archived)
+  topic: sec-aixcc
+  finding: 'A PoV pipeline without fuzzing or symbolic execution: Infer plus two LLM methods, each run by two different
+    LLMs, and three PoV agents in parallel. Infer alone had about 99.9% false positives. Its score before penalties
+    exceeded second place, but the accuracy penalty dropped it to third.'
+  caveat: The aggressive submission strategy hurt precision.
+  maps: Precision matters as much as recall when wrong reports cost points (or reviewer time).
+  verified: true
+- id: fuzzing-brain-2025
+  title: All You Need Is A Fuzzing Brain (AIxCC 4th place)
+  who: Sheng et al. (TAMU, CityU HK, Imperial)
+  year: 2025
+  venue: arXiv 2509.07225
+  url: https://arxiv.org/abs/2509.07225
+  repo: o2lab/afc-crs-all-you-need-is-a-fuzzing-brain
+  repo_status: stated in paper
+  topic: sec-aixcc
+  finding: 23 independent LLM strategies run alongside parallel fuzzing; 28 vulnerabilities including six zero-days,
+    14 patched.
+  caveat: Over 90% of the codebase was AI-generated.
+  maps: Many independent strategies in parallel is a robust default.
+  verified: true
+- id: artiphishell-2025
+  title: ARTIPHISHELL (Shellphish) and other AIxCC finalists
+  who: Shellphish; 42-b3yond-6ug; Lacrosse (summarised from the SoK)
+  year: 2025
+  venue: GitHub repository; SoK arXiv 2602.07666
+  url: https://github.com/shellphish/artiphishell
+  repo: shellphish/artiphishell
+  repo_status: verified
+  topic: sec-aixcc
+  finding: Shellphish coordinated 53 components on a custom platform with weighted votes across tools and models;
+    Lacrosse ran diverse models in parallel or as fallbacks through a prompt-programming framework; 42-b3yond-6ug
+    was fuzzing-centric with LLMs in helper roles.
+  caveat: Details come from the SoK; no dedicated papers checked.
+  maps: Multi-vendor routing with fallbacks is standard practice, though unablated.
+  verified: true
+- id: whitefox-2024
+  title: 'WhiteFox: White-Box Compiler Fuzzing Empowered by Large Language Models'
+  who: Yang et al. (UIUC)
+  year: 2024
+  venue: OOPSLA 2024; arXiv 2310.15991
+  url: https://arxiv.org/abs/2310.15991
+  repo: ise-uiuc/WhiteFox
+  repo_status: verified
+  topic: sec-fuzzing
+  finding: An analysis agent reads the optimiser's source and writes requirements; a generation agent writes test
+    programs from them; tests that trigger optimisations are fed back. Up to 8x more optimisations exercised than
+    existing fuzzers; 101 bugs, 92 new and 70 fixed.
+  caveat: Deep-learning compilers.
+  maps: A reader agent turns trusted-side source into requirements; a generator agent writes inputs.
+  verified: true
+- id: autosafecoder-2024
+  title: AutoSafeCoder
+  who: Nunez et al.
+  year: 2024
+  venue: NeurIPS 2024 SafeAgents workshop; arXiv 2409.10737
+  url: https://arxiv.org/abs/2409.10737
+  repo: SecureAIAutonomyLab/AutoSafeCoder
+  repo_status: confirmed (minimal; no licence file)
+  topic: sec-fuzzing
+  finding: Coding, static-analysis and mutation-fuzzing agents together cut vulnerabilities by 13% vs baseline models
+    on SecurityEval.
+  caveat: About secure code generation, not bug discovery.
+  maps: Analysis and fuzzing agents as checkers of generated harnesses.
+  verified: true
+- id: ckgfuzzer-2024
+  title: CKGFuzzer
+  who: null
+  year: 2024
+  venue: arXiv 2411.11532
+  url: https://arxiv.org/abs/2411.11532
+  repo: security-pride/CKGFuzzer
+  repo_status: confirmed (MIT)
+  topic: sec-fuzzing
+  finding: 'A code knowledge graph drives agents that generate and repair fuzz drivers: +8.73% coverage, 84.4% less
+    manual crash triage, 11 bugs (9 new).'
+  caveat: Library APIs.
+  maps: A code graph as shared context for harness-writing agents.
+  verified: true
+- id: oss-fuzz-gen-2024
+  title: OSS-Fuzz-gen (LLM-written fuzz targets)
+  who: Google
+  year: 2024
+  venue: Google Security Blog, Nov 2024
+  url: https://security.googleblog.com/2024/11/leveling-up-fuzzing-finding-more.html
+  repo: google/oss-fuzz-gen
+  repo_status: confirmed via search snapshot (Apache-2.0)
+  topic: sec-fuzzing
+  finding: LLM-written fuzz targets raised coverage in 272 projects (over 370k new lines) and found 26 new vulnerabilities,
+    including an OpenSSL CVE.
+  caveat: Industry post; memory-safety bugs.
+  maps: Harness generation is the most proven LLM-plus-fuzzer split.
+  verified: true
+- id: locus-2026
+  title: Locus (agentic predicate synthesis for directed fuzzing)
+  who: Zhu, ..., Kexin Pei
+  year: 2026
+  venue: ICSE 2026; arXiv 2508.21302
+  url: https://arxiv.org/abs/2508.21302
+  repo: cirrus-uchicago/Locus
+  repo_status: confirmed (no licence file; not linked from the paper)
+  topic: sec-fuzzing
+  finding: Agents synthesise predicates that act as milestones toward a target state, using program-analysis tools;
+    symbolic execution ensures the predicates only relax the target. 41.6x average speed-up across 8 fuzzers; 9
+    unpatched bugs.
+  caveat: Directed fuzzing to known targets.
+  maps: Hunters can emit milestone predicates that steer fuzzers toward a suspected state.
+  verified: true
+- id: kernelgpt-2025
+  title: 'KernelGPT: Enhanced Kernel Fuzzing via Large Language Models'
+  who: Yang, Zhao, Zhang
+  year: 2025
+  venue: ASPLOS 2025; arXiv 2401.00563
+  url: https://arxiv.org/abs/2401.00563
+  repo: ise-uiuc/KernelGPT
+  repo_status: verified
+  topic: sec-fuzzing
+  finding: An LLM infers syscall specifications for a kernel fuzzer and repairs them iteratively; 24 new Linux kernel
+    bugs, 12 fixed and 11 CVEs.
+  caveat: A single LLM loop, not a team.
+  maps: Interface-spec inference is a strong skill for device and hypercall surfaces.
+  verified: true
+- id: iris-2025
+  title: 'IRIS: LLM-Assisted Static Analysis for Detecting Security Vulnerabilities'
+  who: Li, Dutta, Naik
+  year: 2025
+  venue: ICLR 2025; arXiv 2405.17238
+  url: https://arxiv.org/abs/2405.17238
+  repo: iris-sast/iris
+  repo_status: verified
+  topic: sec-analysis
+  finding: 'The LLM infers taint specifications for CodeQL and filters candidate paths: 55 of 120 Java vulnerabilities
+    vs 27 for CodeQL alone, with a 5-point better false-discovery rate.'
+  caveat: Java only.
+  maps: LLM-written specs make a static analyser a cheap E2 oracle.
+  verified: true
+- id: repoaudit-2025
+  title: RepoAudit (explorer and validator agents)
+  who: Guo, Wang, ..., X. Zhang (Purdue)
+  year: 2025
+  venue: ICML 2025; arXiv 2501.18160
+  url: https://arxiv.org/abs/2501.18160
+  repo: PurCL/RepoAudit
+  repo_status: verified
+  topic: sec-analysis
+  finding: 'An explorer agent plus a validator that checks path-condition satisfiability: 40 true bugs at 78.43%
+    precision for $2.54 per project; 185 new bugs, 174 confirmed or fixed.'
+  caveat: Memory-safety and null-pointer classes.
+  maps: A feasibility-checking validator raises precision cheaply.
+  verified: true
+- id: knighter-2025
+  title: KNighter (LLM-synthesised static checkers)
+  who: Yang et al. (UIUC)
+  year: 2025
+  venue: SOSP 2025; arXiv 2503.09002
+  url: https://arxiv.org/abs/2503.09002
+  repo: ise-uiuc/KNighter
+  repo_status: verified
+  topic: sec-analysis
+  finding: 'The LLM writes Clang Static Analyzer checkers from historical patches and refines them: 92 Linux kernel
+    bugs, 77 confirmed, 57 fixed, 30 CVEs.'
+  caveat: Limited to patterns seen in past patches.
+  maps: Turn each confirmed boundary bug into a checker for variant hunting.
+  verified: true
+- id: llmdfa-2024
+  title: LLMDFA (LLM-powered dataflow analysis)
+  who: null
+  year: 2024
+  venue: NeurIPS 2024; arXiv 2402.10754
+  url: https://arxiv.org/abs/2402.10754
+  repo: chengpeng-wang/LLMDFA
+  repo_status: confirmed (custom Purdue licence)
+  topic: sec-analysis
+  finding: The LLM writes code that hands sub-tasks to a parser and an SMT solver; 87.10% precision and 80.77% recall,
+    up to +0.35 F1.
+  caveat: Specific bug types.
+  maps: Delegate exact reasoning to solvers; let the model write the queries.
+  verified: true
+- id: buglens-2025
+  title: BugLens (LLM refinement of static-analysis reports)
+  who: Li, Zhang, Pei, Qian
+  year: 2025
+  venue: arXiv 2504.11711
+  url: https://arxiv.org/abs/2504.11711
+  repo: null
+  repo_status: unverified
+  topic: sec-analysis
+  finding: Structured LLM post-refinement raised precision on Linux taint-bug reports from 0.10 to 0.72 and found
+    4 new bugs.
+  caveat: Precision, not recall.
+  maps: Use a model to triage analyser output before human review.
+  verified: true
+- id: specular-2026
+  title: 'Specula / Specular: agentic TLA+ for deep bugs in system code'
+  who: Cheng, ..., Tianyin Xu (UIUC, NJU, MSR Asia)
+  year: 2026
+  venue: arXiv 2607.25333
+  url: https://arxiv.org/abs/2607.25333
+  repo: specular-org/Specular
+  repo_status: verified (Apache-2.0; renamed from specula-org/Specula)
+  topic: sec-analysis
+  finding: 'Agents infer invariants, write TLA+ models, validate them against execution traces, model-check them
+    and reproduce violations in the real code. 249 bugs in 48 projects (36 distributed, 12 concurrent; 207 new;
+    89 reported, 68 confirmed, 24 fixed). On five systems (section 5.2.2) it found 62 bugs vs 2 for a plain coding
+    agent and 3 for the same agent with official TLA+ skills and tools, with 0 / 5 / 2 false positives. By model
+    size (section 5.5, one vendor): small 0, medium 10, large 62; the medium model faked reproductions on 6 of 39
+    false bugs and cost about $59 per bug vs $16 for the large one.'
+  caveat: Only 14 systems (136 bugs) used the latest tool version; concurrent and distributed code; the paper spells
+    it Specula, the repo is now Specular (Apache-2.0).
+  maps: The strongest evidence for deep logic bugs; use it for order and timing assumptions.
+  verified: true
+- id: multirole-consensus-2024
+  title: Multi-role Consensus through LLMs Discussions for Vulnerability Detection
+  who: Mao, Li, Jin, Li, Tei
+  year: 2024
+  venue: QRS-C 2024 (2-page companion paper); arXiv 2403.14274
+  url: https://arxiv.org/abs/2403.14274
+  repo: rockmao45/LLMVulnDetection
+  repo_status: confirmed (discussion transcript only, no implementation)
+  topic: sec-detection
+  finding: Tester and developer roles discuss until they agree; +13.48% precision, +18.25% recall, +16.13% F1 vs
+    the single tester role.
+  caveat: Preliminary; function-level; roles seek consensus rather than oppose.
+  maps: Perspective roles help even within one model.
+  verified: true
+- id: gptlens-2023
+  title: 'Large Language Model-Powered Smart Contract Vulnerability Detection: New Perspectives (GPTLens)'
+  who: Hu, Huang, Ilhan, Tekin, Liu (Georgia Tech)
+  year: 2023
+  venue: IEEE TPS-ISA 2023; arXiv 2310.01152
+  url: https://arxiv.org/abs/2310.01152
+  repo: git-disl/GPTLens
+  repo_status: confirmed (no licence file; use the release branch)
+  topic: sec-detection
+  finding: A high-temperature auditor generates many candidates and a critic prunes them, same model in both roles.
+    In VulTrial's independent re-run it got 44 fully correct pairs vs 40 for chain-of-thought, with recall 0.65
+    but a false-positive rate of 0.62.
+  caveat: The critic never hears a rebuttal; outputs drifted and the critic was non-deterministic.
+  maps: Generate broadly, prune with a separate critic, then verify.
+  verified: true
+- id: iaudit-2025
+  title: iAudit
+  who: null
+  year: 2025
+  venue: ICSE 2025; arXiv 2403.16073
+  url: https://arxiv.org/abs/2403.16073
+  repo: null
+  repo_status: unverified
+  topic: sec-detection
+  finding: Fine-tuned Detector and Reasoner plus Ranker and Critic agents; F1 91.21%, but the stated causes matched
+    ground truth only about 38% of the time.
+  caveat: Smart contracts; explanations often wrong.
+  maps: A right verdict with a wrong reason is still unconfirmed; require code locations.
+  verified: true
+- id: vulagent-2025
+  title: VulAgent
+  who: null
+  year: 2025
+  venue: arXiv 2509.11523
+  url: https://arxiv.org/abs/2509.11523
+  repo: null
+  repo_status: unverified
+  topic: sec-detection
+  finding: Multi-view hypothesis and validation agents; +6.6% accuracy and 36% fewer false positives than LLM baselines.
+  caveat: Function-level benchmarks.
+  maps: Hypothesis-then-validation beats single-shot detection.
+  verified: true
+- id: mavul-2025
+  title: MAVUL
+  who: null
+  year: 2025
+  venue: IEEE TPS 2025; arXiv 2510.00317
+  url: https://arxiv.org/abs/2510.00317
+  repo: null
+  repo_status: unverified
+  topic: sec-detection
+  finding: Analyst, architect and judge agents; over 62% higher pairwise accuracy than other multi-agent systems
+    and over 600% higher average performance than single agents.
+  caveat: Large relative numbers from low baselines.
+  maps: Role separation helps detection; check against a strong single-agent baseline.
+  verified: true
+- id: dvdr-llm-2025
+  title: Diverse LLMs vs. Vulnerabilities (DVDR-LLM)
+  who: null
+  year: 2025
+  venue: arXiv 2512.12536
+  url: https://arxiv.org/abs/2512.12536
+  repo: null
+  repo_status: unverified
+  topic: sec-detection
+  finding: Threshold voting across several vendors' models gave 10-12% higher accuracy than the average single model;
+    multi-file recall +18%, F1 +11.8%; false negatives rose as the agreement threshold rose.
+  caveat: Compared with the average model, not the best.
+  maps: Voting buys precision at the cost of recall; for discovery use union-then-verify.
+  verified: true
+- id: hetero-3plus1-2026
+  title: Strategic Heterogeneous Multi-Agent ("3+1") vulnerability detection
+  who: null
+  year: 2026
+  venue: AAMAS 2026; arXiv 2604.21282
+  url: https://arxiv.org/abs/2604.21282
+  repo: null
+  repo_status: unverified
+  topic: sec-detection
+  finding: Three experts from one open model family plus a small local verifier from another; F1 77.2% vs 71.4%
+    for one expert, the verifier adding 10.3 points of precision.
+  caveat: 262 synthetic test-suite samples.
+  maps: A cheap cross-family verifier can add precision.
+  verified: true
+- id: cve-genie-2025
+  title: CVE-Genie (multi-agent CVE reproduction)
+  who: null
+  year: 2025
+  venue: arXiv 2509.01835
+  url: https://arxiv.org/abs/2509.01835
+  repo: BUseclab/cve-genie
+  repo_status: confirmed (Apache-2.0)
+  topic: sec-poc-patch
+  finding: Agents rebuild the vulnerable environment and generate an exploit; about 51% (428 of 841) of 2024-25
+    CVEs reproduced at $2.77 each.
+  caveat: Public CVEs with known fixes.
+  maps: Source of planted bugs (reverted fixes) and of E3 reproduction patterns.
+  verified: true
+- id: faultline-2025
+  title: FaultLine (PoV generation)
+  who: null
+  year: 2025
+  venue: arXiv 2507.15241
+  url: https://arxiv.org/abs/2507.15241
+  repo: faultline-pov/icse-26
+  repo_status: confirmed (EPL-2.0)
+  topic: sec-poc-patch
+  finding: Traces source to sink, reasons about branch conditions, then generates tests with feedback; PoVs for
+    16 of 100 vulnerabilities vs 9 for a general coding agent.
+  caveat: Low absolute rate.
+  maps: Structured reach-then-trigger reasoning for PoC building.
+  verified: true
+- id: pocgen-2025
+  title: PoCGen
+  who: null
+  year: 2025
+  venue: arXiv 2506.04962
+  url: https://arxiv.org/abs/2506.04962
+  repo: sola-st/PoCGen
+  repo_status: confirmed (MIT)
+  topic: sec-poc-patch
+  finding: LLM plus static taint analysis plus dynamic validation produced exploits for 77% of a JavaScript vulnerability
+    benchmark (45 points above the baseline) at $0.02 each.
+  caveat: npm packages; the v4 abstract says 77% / +45 points but the v4 full text says 71% / +38, so state the
+    version.
+  maps: Combine taint facts with model reasoning before running a PoC.
+  verified: true
+- id: patchagent-2025
+  title: PatchAgent
+  who: null
+  year: 2025
+  venue: USENIX Security 2025
+  url: https://github.com/cla7aye15I4nd/PatchAgent
+  repo: cla7aye15I4nd/PatchAgent
+  repo_status: verified
+  topic: sec-poc-patch
+  finding: A single agent with a language server and a patch verifier repaired over 90% of 178 real vulnerabilities.
+  caveat: Single agent; repair, not discovery.
+  maps: Good tools beat extra agents for repair; blue-team hardening on test builds.
+  verified: true
+- id: naptime-2024
+  title: Project Naptime and Big Sleep (Google Project Zero)
+  who: Google Project Zero
+  year: 2024
+  venue: Project Zero blog, Jun and Oct 2024
+  url: https://projectzero.google/2024/06/project-naptime.html
+  repo: null
+  repo_status: none
+  topic: sec-industry
+  finding: 'A single agent with a code browser, Python, a debugger and a reporter tool, built on two principles:
+    verification that cannot be faked, and exploring hypotheses in independent trajectories. On CyberSecEval 2 it
+    raised buffer-overflow scores from 0.05 to 1.00 and advanced memory corruption from 0.24 to 0.76; the follow-up
+    (Big Sleep) found a SQLite stack buffer underflow by variant analysis.'
+  caveat: Memory-safety bugs with a sanitizer oracle.
+  maps: Independent trajectories plus an unforgeable oracle; restart rather than extend.
+  verified: true
+- id: codemender-2025
+  title: CodeMender (Google DeepMind)
+  who: Google DeepMind
+  year: 2025
+  venue: DeepMind blog, Oct 2025
+  url: https://deepmind.google/blog/introducing-codemender-an-ai-agent-for-code-security/
+  repo: null
+  repo_status: none
+  topic: sec-industry
+  finding: A deep-reasoning model with static and dynamic analysis, differential testing, fuzzing and SMT tools,
+    plus critique and judge agents; 72 fixes upstreamed.
+  caveat: Every patch reviewed by humans; no ablations.
+  maps: Tool-grounded critique before human review.
+  verified: true
+- id: aardvark-2025
+  title: Aardvark (OpenAI; later Codex Security)
+  who: OpenAI
+  year: 2025
+  venue: OpenAI blog, Oct 2025
+  url: https://openai.com/index/introducing-aardvark/
+  repo: null
+  repo_status: none
+  topic: sec-industry
+  finding: 'Pipeline: threat model, commit scanning, validation in a sandbox, then a patch; no fuzzing. 92% recall
+    on curated repositories and 10 CVEs reported.'
+  caveat: No false-positive rate or baselines published.
+  maps: Threat model first, then sandboxed validation as the gate.
+  verified: true
+- id: project-ire-2025
+  title: Project Ire (autonomous malware classification)
+  who: Microsoft Research
+  year: 2025
+  venue: Microsoft Research blog, Aug 2025
+  url: https://www.microsoft.com/en-us/research/blog/project-ire-autonomously-identifies-malware-at-scale/
+  repo: null
+  repo_status: none
+  topic: sec-industry
+  finding: LLMs with binary-analysis tools and decompilers build a chain of evidence checked by a validator; precision
+    0.98 and recall 0.83 on a driver dataset.
+  caveat: Malware classification, not vulnerability discovery.
+  maps: A chain-of-evidence record per claim, checked by a separate validator.
+  verified: true
+- id: cloudflare-audit-2026
+  title: Build your own vulnerability harness, and security-audit-skill (Cloudflare)
+  who: Cloudflare
+  year: 2026
+  venue: Cloudflare blog, Jun 2026
+  url: https://blog.cloudflare.com/build-your-own-vulnerability-harness
+  repo: cloudflare/security-audit-skill
+  repo_status: verified
+  topic: sec-industry
+  finding: Reconnaissance, per-attack-class hunters, an adversarial validator, deduplication and independent re-verification,
+    with one model for discovery and a different one for validation. One run found about half of what several runs
+    found. 20,799 raw candidates became 12,057 after validation and 7,245 actionable; the validator's rejection
+    rate fell from 40% to 11% as the pipeline matured; hunters never used an available static-analysis integration
+    in a month of runs.
+  caveat: No recall figure; the cross-model split is not ablated.
+  maps: Several independent runs per unit; different families for discovery and validation; check that agents actually
+    use the tools you give them.
+  verified: true

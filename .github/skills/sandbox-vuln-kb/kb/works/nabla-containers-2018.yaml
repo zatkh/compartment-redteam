@@ -1,0 +1,28 @@
+id: nabla-containers-2018
+type: work
+kind: system
+role: isolates
+title: Nabla containers
+year: 2018
+venue: IBM
+status: curated
+summary: Packages Solo5/rumprun unikernels as OCI containers
+unique: Only 7 host syscalls allowed via seccomp
+interface_text: read, write, exit_group, clock_gettime, ppoll, pread64, pwrite64
+layer:
+- os-process
+code:
+  repos:
+  - nabla-containers/runnc
+  license:
+  - ISC
+  project_status:
+  - archived
+  text: nabla-containers/runnc · ISC · archived May 2023
+links:
+- https://github.com/nabla-containers/runnc
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Unikernels and library OSes'
+updated: '2026-11-26'

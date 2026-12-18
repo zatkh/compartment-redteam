@@ -1,0 +1,32 @@
+id: mxc-backend-isolationsession
+type: product
+kind: backend
+name: MXC backend isolation_session
+owner: Microsoft
+internal: false
+status: curated
+parent: microsoft-mxc
+primitive:
+- P5
+attack_surface:
+- syscall
+- config-file
+- writable-root
+- command-allowlist
+- egress-proxy
+- procfs-mount
+isolation:
+  platform: Windows Insider 26300.8553+
+  mechanism: Fresh per-execution agent user account in an OS-managed session; private WinMD; feature-flagged;
+    rejects filesystem and UI policies
+  boundary_class: Same kernel
+identifiers:
+  keywords:
+  - mxc isolation_session
+tags_source: auto
+layer:
+- os-process
+unverified: false
+sources:
+- 'seed review (Nov 2026): Windows on-device: MXC and its consumers'
+updated: '2026-11-26'

@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { cp, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+import test from 'node:test';
+
+test('public CLI initializes, registers, lists and previews cleanup without touching sibling repos', async context => {
+  const run = promisify(execFile);
+  const root = await mkdtemp(path.join(os.tmpdir(), 'sandbox-cli-'));
+  context.after(() => rm(root, { recursive: true, force: true }));
+  const source = fileURLToPath(new URL('../', import.meta.url));
+  for (const entry of ['src', 'sandbox-redteam.mjs', 'targets', '.gitignore']) await cp(path.join(source, entry), path.join(root, entry), { recursive: true });
+  const cli = (...args) => run(process.execPath, [path.join(root, 'sandbox-redteam.mjs'), ...args]);
+  await cli('init');
+  await cli('add', 'example/new-sandbox');
+  const listed = JSON.parse((await cli('list')).stdout);
+  assert.ok(listed.some(entry => entry.id === 'example-new-sandbox'));
+  assert.ok(listed.some(entry => entry.id === 'openshell'));
+  assert.equal(JSON.parse((await cli('clean')).stdout).dryRun, true);
+  await assert.rejects(cli('clean', 'OpenShell', '--yes'), error => error.code === 1 && /ownership receipt/.test(error.stderr));
+  await assert.rejects(cli('add', 'unregistered-name'), error => error.code === 1 && /Unknown sandbox/.test(error.stderr));
+  await assert.rejects(cli('clean', '--force'), error => error.code === 1);
+  await run('git', ['init', root]);
+  await mkdir(path.join(root, 'bin', 'fixture'));
+  const ignored = await run('git', ['-C', root, 'check-ignore', 'bin/fixture/artifact.exe', '.sandbox/targets.json', 'reports/evidence.bin', 'runs/evidence.bin', 'checkouts/legacy/file']);
+  assert.equal(ignored.stdout.trim().split(/\r?\n/).length, 5);
+  await assert.rejects(run('git', ['-C', root, 'check-ignore', 'sandbox-redteam.mjs']), error => error.code === 1);
+  assert.equal(JSON.parse(await readFile(path.join(root, '.sandbox', 'targets.json'), 'utf8')).length, 1);
+});

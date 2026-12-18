@@ -1,0 +1,30 @@
+id: kata-containers-nd
+type: work
+kind: system
+role: isolates
+title: Kata Containers
+status: curated
+summary: One VM per Kubernetes pod (QEMU, Cloud Hypervisor, Firecracker or Dragonball)
+unique: Standard OCI/CRI interface over hardware isolation; basis of Confidential Containers
+interface_text: Kata agent API on vsock; virtio-fs; config translated between container and VM layers
+layer:
+- vmm
+- os-process
+interface:
+- virtio-fs
+- virtio-device
+- vsock-guest-agent
+code:
+  repos:
+  - kata-containers/kata-containers
+  license:
+  - Apache-2.0
+  project_status: []
+  text: kata-containers/kata-containers · Apache-2.0
+links:
+- https://github.com/kata-containers/kata-containers
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): MicroVMs, VMMs and fast start'
+updated: '2026-11-26'

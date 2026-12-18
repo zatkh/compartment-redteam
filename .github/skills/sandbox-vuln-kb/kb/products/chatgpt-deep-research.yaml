@@ -1,0 +1,15 @@
+id: chatgpt-deep-research
+type: product
+kind: component
+name: ChatGPT Deep Research
+status: stub
+internal: false
+layer:
+- protocol-edge
+identifiers:
+  keywords:
+  - chatgpt deep research
+tags_source: auto
+sources:
+- stub from INC-2025-chatgpt-deep-research-shadowleak
+updated: '2026-11-26'

@@ -1,0 +1,37 @@
+id: together-code-sandbox-codesandbox-sdk
+type: product
+kind: industry-hosted
+name: Together Code Sandbox / CodeSandbox SDK
+internal: false
+status: curated
+docs:
+- https://docs.together.ai/docs/together-code-sandbox
+repo: https://github.com/togethercomputer/together-sandbox
+license: MIT
+primitive:
+- P3
+layer:
+- vmm
+attack_surface:
+- credential-broker
+- egress-proxy
+- identity-endpoint
+- snapshot-restore
+- virtio-device
+- virtio-fs
+- vmm-api
+- vsock-guest-agent
+isolation:
+  mechanism: Firecracker microVMs (vendor)
+  network_and_secrets: Not documented
+unique: Clone in ~2 s from memory snapshots, aimed at RL rollouts (vendor)
+identifiers:
+  github:
+  - togethercomputer/together-sandbox
+  keywords:
+  - together code sandbox / codesandbox sdk
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

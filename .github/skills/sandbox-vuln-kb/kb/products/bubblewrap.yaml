@@ -1,0 +1,31 @@
+id: bubblewrap
+type: product
+kind: substrate
+name: containers/bubblewrap
+owner: containers
+internal: false
+status: curated
+repo: https://github.com/containers/bubblewrap
+license: LGPL-2.0-or-later
+primitive:
+- P5
+layer:
+- os-process
+attack_surface:
+- syscall
+- procfs-mount
+isolation:
+  mechanism: Unprivileged sandbox construction with user, mount, PID, IPC, UTS and network namespaces; caller-supplied seccomp
+  boundary_class: Same kernel
+unique: A construction kit, not a policy; its SECURITY.md says sandbox strength is set entirely by the caller's arguments. Used by Flatpak, MXC on Linux, Codex CLI and sandbox-runtime
+identifiers:
+  github:
+  - containers/bubblewrap
+  keywords:
+  - bubblewrap
+  - bwrap
+tags_source: agent
+unverified: false
+sources:
+- https://github.com/containers/bubblewrap
+updated: '2026-11-26'

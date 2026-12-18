@@ -1,0 +1,28 @@
+type: product
+status: curated
+internal: false
+tags_source: curated
+sources:
+- seed review (Nov 2026): curated identifiers
+updated: '2026-11-26'
+id: windows-sandbox-appcontainer
+name: Windows AppContainer / Windows Sandbox
+kind: substrate
+primitive:
+- P5
+identifiers:
+  keywords:
+  - appcontainer
+  - windows sandbox
+  msrc:
+  - Windows Sandbox
+  - AppContainer
+layer:
+- os-process
+attack_surface:
+- command-allowlist
+- config-file
+- egress-proxy
+- procfs-mount
+- syscall
+- writable-root

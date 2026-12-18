@@ -1,0 +1,30 @@
+id: aios-2024
+type: work
+kind: system
+role: defends
+title: AIOS
+year: 2024
+venue: COLM 2025, [arXiv 2403.16971](https://arxiv.org/abs/2403.16971
+status: curated
+summary: Agent "kernel" that schedules and mediates access to LLMs, tools, memory and storage
+unique: OS abstraction for agents (also the base for Agent Security Bench)
+interface_text: Mediation is user-space Python, not enforced by the OS
+layer:
+- agent-harness
+primitive:
+- ext-harness
+code:
+  repos:
+  - agiresearch/AIOS
+  license: []
+  project_status:
+  - active
+  text: agiresearch/AIOS · licence "Other" ❓ · active
+links:
+- https://arxiv.org/abs/2403.16971
+- https://github.com/agiresearch/AIOS
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Isolating AI agents: academic architectures'
+updated: '2026-11-26'

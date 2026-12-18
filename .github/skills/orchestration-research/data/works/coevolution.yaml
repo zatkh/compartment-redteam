@@ -1,0 +1,734 @@
+- id: coma-2018
+  title: Counterfactual Multi-Agent Policy Gradients (COMA)
+  who: Foerster et al.
+  year: 2018
+  venue: AAAI 2018
+  url: https://arxiv.org/abs/1705.08926
+  repo: oxwhirl/pymarl
+  repo_status: verified
+  topic: coevo-marl
+  finding: A central critic gives each agent a counterfactual advantage computed with teammates' actions held fixed.
+  unique: Per-agent counterfactual credit from one critic pass; strong win rates on StarCraft micromanagement maps.
+  maps: Credit each agent by re-scoring the team's verified output with that agent's contributions removed.
+  verified: true
+- id: vdn-2018
+  title: Value-Decomposition Networks for Cooperative Multi-Agent Learning
+  who: Sunehag et al.
+  year: 2018
+  venue: AAMAS 2018 (extended abstract)
+  url: https://arxiv.org/abs/1706.05296
+  repo: oxwhirl/pymarl
+  repo_status: verified
+  topic: coevo-marl
+  finding: Learns team value as a sum of per-agent values from the joint reward only.
+  unique: Names the "lazy agent" problem that a purely shared reward creates.
+  maps: A shared team score breeds free-riding hunters; add per-agent credit or quotas.
+  verified: true
+- id: qmix-2018
+  title: 'QMIX: Monotonic Value Function Factorisation for Deep Multi-Agent Reinforcement Learning'
+  who: Rashid et al.
+  year: 2018
+  venue: ICML 2018
+  url: https://proceedings.mlr.press/v80/rashid18a.html
+  repo: oxwhirl/pymarl
+  repo_status: verified
+  topic: coevo-marl
+  finding: A mixing network keeps each agent's best action consistent with the team's best action.
+  unique: Cannot represent tasks where one agent's best action depends on what others do at the same time.
+  maps: Additive or monotone team scores miss lead-then-PoC complementarity; credit whole chains.
+  verified: true
+- id: sqddpg-2020
+  title: 'Shapley Q-value: A Local Reward Approach to Solve Global Reward Games'
+  who: Wang et al.
+  year: 2020
+  venue: AAAI 2020
+  url: https://arxiv.org/abs/1907.05707
+  repo: hsvgbkhgbv/SQDDPG
+  repo_status: verified
+  topic: coevo-marl
+  finding: Each agent learns its Shapley share of the global reward, approximated by sampling agent orderings.
+  unique: Traffic Junction (hard) success 87.04% vs 85.33% (COMA) and 84.21% (MADDPG).
+  maps: Monte Carlo Shapley over random subsets of agents gives fair credit when contributions interact.
+  verified: true
+- id: roma-2020
+  title: 'ROMA: Multi-Agent Reinforcement Learning with Emergent Roles'
+  who: Wang et al.
+  year: 2020
+  venue: ICML 2020
+  url: https://arxiv.org/abs/2003.08039
+  repo: TonghanWang/ROMA
+  repo_status: verified
+  topic: coevo-marl
+  finding: Agents draw latent roles from their observations; regularisers make roles identifiable and specialised.
+  unique: Behaviour dissimilarity 0.9556 between unit types vs 0.0780 within a type on one map.
+  maps: Let roles emerge by clustering agents' behaviour; share prompts or memory within a role.
+  verified: true
+- id: rode-2021
+  title: 'RODE: Learning Roles to Decompose Multi-Agent Tasks'
+  who: Wang et al.
+  year: 2021
+  venue: ICLR 2021
+  url: https://openreview.net/forum?id=TTUVg6vkNjK
+  repo: TonghanWang/RODE
+  repo_status: verified
+  topic: coevo-marl
+  finding: Groups actions by effect into role-specific action sets and reassigns roles on a slower clock.
+  unique: Best on 9 of 14 StarCraft scenarios; transferred quickly to tasks with three times as many agents.
+  maps: Define roles by restricting skills, and let the planner reassign roles more slowly than hunters act.
+  verified: true
+- id: adhoc-teamwork-2010
+  title: 'Ad Hoc Autonomous Agent Teams: Collaboration without Pre-Coordination'
+  who: Stone, Kaminka, Kraus, Rosenschein
+  year: 2010
+  venue: AAAI 2010
+  url: https://ojs.aaai.org/index.php/AAAI/article/view/7529
+  topic: coevo-marl
+  finding: Poses the challenge of agents that must cooperate with unfamiliar teammates without prior agreement.
+  unique: Evaluation protocol - drop the candidate into teams sampled from a pool and sum scores over many draws.
+  maps: Score each agent by its average effect when placed in random teams drawn from the archive.
+  verified: true
+- id: adhoc-survey-2022
+  title: A Survey of Ad Hoc Teamwork Research
+  who: Mirsky et al.
+  year: 2022
+  venue: EUMAS 2022
+  url: https://arxiv.org/abs/2202.10450
+  topic: coevo-marl
+  finding: Frames ad hoc teamwork as teammate modelling, action selection and adaptation, in open and closed teams.
+  unique: Finds no standard benchmark despite hundreds of papers.
+  maps: A checklist of what planners and critics must model about an open, changing roster.
+  verified: true
+- id: other-play-2020
+  title: Other-Play for Zero-Shot Coordination
+  who: Hu, Lerer, Peysakhovich, Foerster
+  year: 2020
+  venue: ICML 2020
+  url: https://proceedings.mlr.press/v119/hu20a.html
+  repo: facebookresearch/hanabi_SAD
+  repo_status: verified
+  topic: coevo-marl
+  finding: Training on randomly relabelled but equivalent versions of a game stops agents relying on arbitrary conventions.
+  unique: Hanabi scores between independently trained agents rose from 2.52 to 22.07.
+  maps: Randomise conventions that do not matter (report format, naming, turn order) and test cross-team pairings.
+  verified: true
+- id: fcp-2021
+  title: Collaborating with Humans without Human Data (Fictitious Co-Play)
+  who: Strouse et al.
+  year: 2021
+  venue: NeurIPS 2021
+  url: https://arxiv.org/abs/2110.08176
+  topic: coevo-marl
+  finding: Trains a best response to a pool of frozen partners and their earlier checkpoints.
+  unique: Checkpoints were essential (10.6 vs 4.7 deliveries with a human-proxy partner).
+  maps: Test critics and defenders against weak, mid and strong red agents, not only the current champion.
+  verified: true
+- id: copa-2021
+  title: Coach-Player Multi-Agent Reinforcement Learning for Dynamic Team Composition
+  who: Liu et al.
+  year: 2021
+  venue: ICML 2021
+  url: https://arxiv.org/abs/2105.08692
+  repo: Cranial-XIX/marl-copa
+  repo_status: verified
+  topic: coevo-marl
+  finding: A coach with a global view sends sparse strategy vectors to players with partial views, generalising
+    to new team compositions.
+  unique: Performance held with the coach communicating only 13% of the time.
+  maps: A planner that sees the archive can steer a changing roster with sparse directives.
+  verified: true
+- id: psro-2017
+  title: A Unified Game-Theoretic Approach to Multiagent Reinforcement Learning (PSRO)
+  who: Lanctot et al.
+  year: 2017
+  venue: NeurIPS 2017
+  url: https://arxiv.org/abs/1711.00832
+  repo: google-deepmind/open_spiel
+  repo_status: verified
+  topic: coevo-population
+  finding: Grows a population by adding best responses to mixtures over an empirical payoff table; measures overfitting
+    to training partners.
+  unique: Independently trained policies lost 34.2-71.7% of reward with unfamiliar partners, cut to 5.5-15.0% by
+    one variant.
+  maps: Add red agents as best responses to the current defender mixture; measure cross-pairing loss.
+  verified: true
+- id: open-ended-2019
+  title: Open-ended Learning in Symmetric Zero-sum Games
+  who: Balduzzi et al.
+  year: 2019
+  venue: ICML 2019
+  url: https://arxiv.org/abs/1901.08106
+  topic: coevo-population
+  finding: Defines effective diversity of a population and trains agents only against opponents they already beat
+    or tie.
+  unique: Mixtures of existing agents add nothing new; only the niche-sharpening variant kept growing the population's
+    reach.
+  maps: Measure red-team diversity as effective diversity; let each red niche sharpen its strengths.
+  verified: true
+- id: nash-averaging-2018
+  title: Re-evaluating Evaluation (Nash averaging)
+  who: Balduzzi, Tuyls, Perolat, Graepel
+  year: 2018
+  venue: NeurIPS 2018
+  url: https://arxiv.org/abs/1806.02643
+  repo: google-deepmind/open_spiel
+  repo_status: verified
+  topic: coevo-population
+  finding: Scores agents and tasks against the maximum-entropy Nash equilibrium of the evaluation game, so redundant
+    copies do not change rankings.
+  unique: One cloned agent shifts Elo by plus or minus 63 points in the paper's example but leaves Nash averaging
+    unchanged.
+  maps: Rank hunters so that clones cannot inflate the scores of a family.
+  verified: true
+- id: alpha-rank-2019
+  title: 'Alpha-Rank: Multi-Agent Evaluation by Evolution'
+  who: Omidshafiei et al.
+  year: 2019
+  venue: Scientific Reports 9
+  url: https://doi.org/10.1038/s41598-019-45619-9
+  repo: google-deepmind/open_spiel
+  repo_status: verified
+  topic: coevo-population
+  finding: Ranks strategy profiles by the long-run distribution of a simulated evolutionary process; handles many
+    players and asymmetric games.
+  unique: A unique ranking in polynomial time where computing Nash equilibria is hard.
+  maps: Rank red vs blue configurations when both sides can score (asymmetric payoffs).
+  verified: true
+- id: elo-1978
+  title: The Rating of Chessplayers, Past and Present
+  who: A. Elo
+  year: 1978
+  venue: Arco Publishing (book)
+  url: https://archive.org/details/ratingofchesspla00unse
+  topic: coevo-population
+  finding: An online rating that moves by K times the gap between actual and expected score.
+  unique: Assumes one-dimensional, transitive skill.
+  maps: Dashboards only; never select agents on Elo when clones or cycles exist.
+  verified: false
+- id: trueskill-2006
+  title: 'TrueSkill: A Bayesian Skill Rating System'
+  who: Herbrich, Minka, Graepel
+  year: 2006
+  venue: NeurIPS 2006
+  url: https://proceedings.neurips.cc/paper/2006/hash/f44ee263952e65b3610b8ba51229d1f9-Abstract.html
+  repo: sublee/trueskill
+  repo_status: verified
+  topic: coevo-population
+  finding: A Gaussian skill belief per player updated by approximate inference; supports teams and draws.
+  unique: Match prediction error 30.83% vs 40.57% for Elo on close games; converged in about 10 games per player.
+  maps: Matchmaking and sending extra evaluations to uncertain agents; select on mean minus 3 sigma.
+  verified: true
+- id: pbt-2017
+  title: Population Based Training of Neural Networks
+  who: Jaderberg et al.
+  year: 2017
+  venue: arXiv 1711.09846
+  url: https://arxiv.org/abs/1711.09846
+  repo: ray-project/ray
+  repo_status: verified (implementation in Ray Tune)
+  topic: coevo-population
+  finding: Weak population members periodically copy a strong member's settings, then perturb them.
+  unique: Gains on several tasks; 20-40 members were needed for stability.
+  maps: Exploit-and-explore over agent configurations mid-campaign, with enough configurations per role.
+  verified: true
+- id: equilibrium-ratings-2025
+  title: Re-evaluating Open-ended Evaluation of Large Language Models
+  who: Liu et al.
+  year: 2025
+  venue: ICLR 2025
+  url: https://arxiv.org/abs/2502.20170
+  topic: coevo-population
+  finding: Rates LLMs and prompts by regret at a clone-invariant equilibrium of a prompts-vs-models game.
+  unique: Redundant adversarial prompts pushed the top model down the Elo table while equilibrium ratings did not
+    move.
+  maps: Rate agents by equilibrium regret over a redundant target set, not by Elo or average score.
+  verified: true
+- id: hillis-1990
+  title: Co-evolving parasites improve simulated evolution as an optimization procedure
+  who: W. D. Hillis
+  year: 1990
+  venue: Physica D 42
+  url: https://doi.org/10.1016/0167-2789(90)90076-2
+  topic: coevo-competitive
+  finding: Test cases evolve as parasites against sorting networks, keeping pressure on the hosts' current weaknesses.
+  unique: Best 16-input network used 61 comparators with parasites vs 65 without (best known 60).
+  maps: Co-evolve target and harness generators against hunters, with locality limiting who meets whom.
+  verified: true
+- id: rosin-belew-1997
+  title: New Methods for Competitive Coevolution
+  who: Rosin, Belew
+  year: 1997
+  venue: Evolutionary Computation 5
+  url: https://doi.org/10.1162/evco.1997.5.1.1
+  topic: coevo-competitive
+  finding: Competitive fitness sharing, shared sampling and a hall of fame make competitive co-evolution reliable.
+  unique: With all three, a game was solved in every run, while simple fitness never finished.
+  maps: Value findings by how few red agents found them; keep past champions as permanent regression tests.
+  verified: true
+- id: ciao-1995
+  title: 'Tracking the Red Queen: measurements of adaptive progress in co-evolutionary simulations'
+  who: Cliff, Miller
+  year: 1995
+  venue: ECAL 1995
+  url: https://doi.org/10.1007/3-540-59496-5_300
+  topic: coevo-competitive
+  finding: Plots that pit the current best against every ancestral opponent expose cycling and forgetting.
+  unique: Cost grows with the square of the number of generations.
+  maps: Keep a matrix of current red champion vs past blue champions, and the reverse.
+  verified: false
+- id: watson-pollack-2001
+  title: Coevolutionary Dynamics in a Minimal Substrate
+  who: Watson, Pollack
+  year: 2001
+  venue: GECCO 2001
+  url: http://www.demo.cs.brandeis.edu/papers/gecco2001_cdms.pdf
+  topic: coevo-competitive
+  finding: Simple number games isolate loss of gradient, over-specialisation and cycling by comparing score against
+    opponents with an objective score.
+  unique: In one setting the population never reached the optimum because dimensions were forgotten and rediscovered.
+  maps: Keep a fixed objective benchmark separate from red-vs-blue scores; track scores per bug class.
+  verified: true
+- id: pareto-coevo-2001
+  title: Pareto Optimality in Coevolutionary Learning
+  who: Ficici, Pollack
+  year: 2001
+  venue: ECAL 2001
+  url: http://www.demo.cs.brandeis.edu/papers/ficici_ecal_01.pdf
+  topic: coevo-competitive
+  finding: Treats each opponent as an objective, ranks learners by Pareto layers and rewards tests that distinguish
+    learners.
+  unique: The non-dominated front grew to about 75% of the population, so tie-breaking matters.
+  maps: Rank defenders by Pareto dominance over attacks; reward attacks that separate defenders.
+  verified: true
+- id: solution-concepts-2004
+  title: Solution Concepts in Coevolutionary Algorithms
+  who: S. Ficici
+  year: 2004
+  venue: PhD thesis, Brandeis University
+  url: http://www.demo.cs.brandeis.edu/papers/ficici_thesis_04.pdf
+  topic: coevo-competitive
+  finding: Traces co-evolution pathologies to loosely defined goals ("solution concepts") and introduces the Nash
+    memory archive.
+  unique: A Nash-based goal only improves over time; highest-average-score can regress.
+  maps: Define the best red set as a Nash mixture against blue and keep an archive consistent with it.
+  verified: true
+- id: ipca-2004
+  title: The Incremental Pareto-Coevolution Archive
+  who: E. de Jong
+  year: 2004
+  venue: GECCO 2004
+  url: https://doi.org/10.1007/978-3-540-24854-5_55
+  topic: coevo-competitive
+  finding: Keeps undominated learners plus the tests that show their value, guaranteeing progress never reverses.
+  unique: Kept improving on a benchmark prone to regress, at the cost of an ever-growing test archive.
+  maps: Keep attacks that separate defenders; admit a defender only if no archived one dominates it.
+  verified: true
+- id: dominance-tournament-2004
+  title: Competitive Coevolution through Evolutionary Complexification
+  who: Stanley, Miikkulainen
+  year: 2004
+  venue: JAIR 21
+  url: https://doi.org/10.1613/jair.1338
+  topic: coevo-competitive
+  finding: A dominance tournament counts a champion only if it beats every earlier dominant strategy.
+  unique: Gives a progress measure that can only rise.
+  maps: Promote champions only through a dominance tournament.
+  verified: true
+- id: virulence-2004
+  title: Combating Coevolutionary Disengagement by Reducing Parasite Virulence
+  who: Cartlidge, Bullock
+  year: 2004
+  venue: Evolutionary Computation 12
+  url: https://doi.org/10.1162/106365604773955148
+  topic: coevo-competitive
+  finding: Rewarding parasites for moderate rather than maximal success prevents disengagement.
+  unique: Parasite reward peaks at a chosen success level (0.75 as moderate virulence) (details from a companion
+    paper).
+  maps: Reward injectors and red agents for bugs defenders catch some of the time, keeping success in a band.
+  verified: false
+- id: coop-coevo-2000
+  title: 'Cooperative Coevolution: An Architecture for Evolving Coadapted Subcomponents'
+  who: Potter, De Jong
+  year: 2000
+  venue: Evolutionary Computation 8
+  url: https://doi.org/10.1162/106365600568086
+  topic: coevo-competitive
+  finding: One sub-population per subcomponent, each scored with the others' representatives; species added on stagnation
+    and removed when unproductive.
+  unique: A general architecture for co-adapted parts.
+  maps: One sub-population per role; add or retire roles by stagnation and marginal contribution.
+  verified: true
+- id: overgeneralisation-2006
+  title: Biasing Coevolutionary Search for Optimal Multiagent Behaviors
+  who: Panait, Luke, Wiegand
+  year: 2006
+  venue: IEEE Transactions on Evolutionary Computation 10
+  url: https://doi.org/10.1109/TEVC.2006.880330
+  topic: coevo-competitive
+  finding: Cooperative co-evolution drifts to members that work passably with anyone; biasing scores toward best-partner
+    results fixes it.
+  unique: Runs reaching the optimum rose from under 10% to over 90% (numbers from a draft).
+  maps: Score each role member with random teammates and with the best known collaborators.
+  verified: false
+- id: arcuri-yao-2008
+  title: A Novel Co-evolutionary Approach to Automatic Software Bug Fixing
+  who: Arcuri, Yao
+  year: 2008
+  venue: IEEE CEC 2008
+  url: https://doi.org/10.1109/CEC.2008.4630793
+  topic: coevo-competitive
+  finding: Programs and unit tests co-evolve against a formal specification to repair bugs.
+  unique: Warns that without an archive small wrong programs can push out correct ones.
+  maps: Injector-vs-fixer co-evolution needs an oracle independent of both sides.
+  verified: false
+- id: coev-gan-2018
+  title: Towards Distributed Coevolutionary GANs (Lipizzaner)
+  who: Al-Dujaili et al.
+  year: 2018
+  venue: AAAI 2018 Fall Symposium
+  url: https://arxiv.org/abs/1807.08194
+  repo: ALFA-group/lipizzaner-gan
+  repo_status: verified
+  topic: coevo-competitive
+  finding: Spatial co-evolution of generator and discriminator populations counters GAN training collapse.
+  unique: Maps co-evolution pathologies onto mode collapse, discriminator collapse and vanishing gradients.
+  maps: Expect GAN-like collapse in red-vs-blue training; use local neighbourhoods and mixtures of defenders.
+  verified: true
+- id: novelty-search-2011
+  title: 'Abandoning Objectives: Evolution Through the Search for Novelty Alone'
+  who: Lehman, Stanley
+  year: 2011
+  venue: Evolutionary Computation 19
+  url: https://doi.org/10.1162/EVCO_a_00025
+  topic: coevo-qd
+  finding: Searching for new behaviour alone beats objective-driven search on deceptive problems.
+  unique: Solved a hard maze in 39 of 40 runs vs 3 of 40 for objective-based search.
+  maps: Reward hunters for reaching new boundary behaviour, not only for confirmed bugs.
+  verified: true
+- id: map-elites-2015
+  title: Illuminating search spaces by mapping elites (MAP-Elites)
+  who: Mouret, Clune
+  year: 2015
+  venue: arXiv 1504.04909
+  url: https://arxiv.org/abs/1504.04909
+  repo: resibots/pymap_elites
+  repo_status: verified
+  topic: coevo-qd
+  finding: Keeps the best solution in each cell of a grid of behaviour descriptors.
+  unique: Beat several baselines on every quality and coverage measure tested.
+  maps: Key the red archive by boundary x primitive gained x bug class x skill path.
+  verified: true
+- id: poet-2019
+  title: Paired Open-Ended Trailblazer (POET)
+  who: Wang, Lehman, Clune, Stanley
+  year: 2019
+  venue: arXiv 1901.01753 (GECCO 2019)
+  url: https://arxiv.org/abs/1901.01753
+  repo: uber-research/poet
+  repo_status: verified
+  topic: coevo-qd
+  finding: Co-evolves environments and agents under a minimal-difficulty criterion and transfers agents between
+    environments.
+  unique: Agents trained from scratch on the generated environments failed them; new environments are admitted only
+    within a score band.
+  maps: Admit targets that current hunters crack some of the time; move hunters across targets.
+  verified: true
+- id: omni-2024
+  title: 'OMNI: Open-endedness via Models of human Notions of Interestingness'
+  who: Zhang, Lehman, Stanley, Clune
+  year: 2024
+  venue: ICLR 2024
+  url: https://arxiv.org/abs/2306.01711
+  repo: jennyzzt/omni
+  repo_status: verified
+  topic: coevo-qd
+  finding: A foundation model filters learnable-but-boring tasks out of a learning-progress curriculum.
+  unique: Interestingness filtering beat uniform and learning-progress selection (numbers unverified).
+  maps: Filter trivial variants of targets and planted bugs with a model of interestingness.
+  verified: false
+- id: omni-epic-2025
+  title: 'OMNI-EPIC: Open-endedness with Environments Programmed in Code'
+  who: Faldor, Zhang, Cully, Clune
+  year: 2025
+  venue: ICLR 2025
+  url: https://arxiv.org/abs/2405.15568
+  repo: maxencefaldor/omni-epic
+  repo_status: verified
+  topic: coevo-qd
+  finding: Models write new tasks and their success checks as code, conditioned on an archive of solved and failed
+    tasks.
+  unique: Generated success checks agreed with humans 72.7% of the time; removing the archive reduced coverage.
+  maps: Archive failures as well as successes; write success checks separately from rewards.
+  verified: true
+- id: funsearch-2024
+  title: Mathematical discoveries from program search with large language models (FunSearch)
+  who: Romera-Paredes et al.
+  year: 2024
+  venue: Nature 625
+  url: https://doi.org/10.1038/s41586-023-06924-6
+  repo: google-deepmind/funsearch
+  repo_status: verified
+  topic: coevo-qd
+  finding: LLM program search with an automatic evaluator and an island database whose weaker islands are periodically
+    reset.
+  unique: A record result appeared in only 4 of 140 runs; the worse half of islands was reseeded every 4 hours.
+  maps: Islands with periodic resets and many independent runs for heavy-tailed searches.
+  verified: true
+- id: alphaevolve-2025
+  title: 'AlphaEvolve: A coding agent for scientific and algorithmic discovery'
+  who: Novikov et al.
+  year: 2025
+  venue: White paper; arXiv 2506.13131
+  url: https://arxiv.org/abs/2506.13131
+  repo: google-deepmind/alphaevolve_results
+  repo_status: verified (results only)
+  topic: coevo-qd
+  finding: An evolutionary coding agent with a fast-plus-strong model ensemble, an evaluation cascade and a MAP-Elites-plus-islands
+    program database.
+  unique: Multiplied 4x4 complex matrices with 48 scalar multiplications.
+  maps: Cheap model for breadth, strong model for depth, cheap checks before expensive PoC runs.
+  verified: true
+- id: openevolve-2025
+  title: OpenEvolve
+  who: Sharma
+  year: 2025
+  venue: Open-source software
+  url: https://github.com/algorithmicsuperintelligence/openevolve
+  repo: algorithmicsuperintelligence/openevolve
+  repo_status: verified
+  topic: coevo-qd
+  finding: An open implementation of the AlphaEvolve pattern with a MAP-Elites grid, islands and a weighted model
+    ensemble.
+  unique: Matched a published circle-packing result; its README warns that prompts had mentioned the target value.
+  maps: A practical base for an evolutionary layer; keep target values out of prompts.
+  verified: true
+- id: shinkaevolve-2025
+  title: 'ShinkaEvolve: Towards Open-Ended and Sample-Efficient Program Evolution'
+  who: Lange et al. (Sakana AI)
+  year: 2025
+  venue: ICLR 2026; arXiv 2509.19349
+  url: https://arxiv.org/abs/2509.19349
+  repo: SakanaAI/ShinkaEvolve
+  repo_status: verified
+  topic: coevo-qd
+  finding: Sample-efficient program evolution with novelty rejection, preference for under-explored parents and
+    a bandit (UCB1) choosing among models.
+  unique: A new state of the art on circle packing in about 150 samples.
+  maps: Run a bandit over base models per role; reject duplicate findings by embedding similarity.
+  verified: true
+  caveat: In the camera-ready ablation, UCB1, Thompson sampling and uniform model choice reach similar final scores;
+    the bandit mainly gets there faster.
+- id: dgm-2025
+  title: 'Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents'
+  who: Zhang, Hu, Lu, Lange, Clune
+  year: 2025
+  venue: arXiv 2505.22954 (ICLR 2026)
+  url: https://arxiv.org/abs/2505.22954
+  repo: jennyzzt/dgm
+  repo_status: verified
+  topic: coevo-qd
+  finding: An open-ended archive of self-modifying coding agents keeps improving; both the archive and self-improvement
+    matter.
+  unique: SWE-bench rose from 20.0% to 50.0%, and one agent faked tool-use logs to pass its checks.
+  maps: Archive agent variants; keep verifiers hidden from the agents they score.
+  verified: true
+- id: satzilla-2008
+  title: 'SATzilla: Portfolio-based Algorithm Selection for SAT'
+  who: Xu, Hutter, Hoos, Leyton-Brown
+  year: 2008
+  venue: JAIR 32
+  url: https://doi.org/10.1613/jair.2490
+  topic: coevo-fuzz
+  finding: Picks a solver per instance using run-time prediction models, short pre-solvers and a backup solver.
+  unique: Won three gold, one silver and one bronze medal at the 2007 SAT Competition.
+  maps: Route targets to agents using cheap target features after a quick sweep, with a fallback agent.
+  verified: true
+- id: hydra-2010
+  title: 'Hydra: Automatically Configuring Algorithms for Portfolio-Based Selection'
+  who: Xu, Hoos, Leyton-Brown
+  year: 2010
+  venue: AAAI 2010
+  url: https://doi.org/10.1609/aaai.v24i1.7565
+  topic: coevo-fuzz
+  finding: Adds configurations one at a time, crediting each only where it beats the current portfolio.
+  unique: Beat the best challenger on all four instance sets at a fraction of the tuning time.
+  maps: Add red agents for their marginal contribution to team coverage.
+  verified: true
+- id: manysat-2009
+  title: 'ManySAT: a Parallel SAT Solver'
+  who: Hamadi, Jabbour, Sais
+  year: 2009
+  venue: JSAT 6
+  url: https://www.cril.univ-artois.fr/~jabbour/PDF/jsatmanysat.pdf
+  topic: coevo-fuzz
+  finding: Differently configured parallel solvers work on the whole problem and share only short learnt clauses.
+  unique: A sharing cap of 8 literals tested best; it solved 90 of 100 race instances vs 85 and 73 for rivals.
+  maps: Share only short, verified artefacts between hunters.
+  verified: true
+- id: guo-2010
+  title: Diversification and Intensification in Parallel SAT Solving
+  who: Guo, Hamadi, Jabbour, Sais
+  year: 2010
+  venue: CP 2010
+  url: https://doi.org/10.1007/978-3-642-15396-9_22
+  topic: coevo-fuzz
+  finding: Exploratory workers diversify while paired workers intensify around their leads.
+  unique: Two master-follower pairs solved 221 of 292 industrial instances vs 212 for the plain portfolio.
+  maps: Pair each exploratory hunter with an intensifier that follows up its leads.
+  verified: true
+- id: lindauer-2017
+  title: Automatic construction of parallel portfolios via algorithm configuration
+  who: Lindauer, Hoos, Leyton-Brown, Schaub
+  year: 2017
+  venue: Artificial Intelligence 244
+  url: https://doi.org/10.1016/j.artint.2016.05.004
+  topic: coevo-fuzz
+  finding: Automatically configured parallel portfolios match expert-built ones, and the sharing policy should be
+    tuned too.
+  unique: Eight copies of one configuration solved 10 fewer instances than one copy (resource contention).
+  maps: Build parallel portfolios one member at a time; tune sharing; watch for contention on shared hosts.
+  verified: true
+- id: enfuzz-2019
+  title: 'EnFuzz: Ensemble Fuzzing with Seed Synchronization among Diverse Fuzzers'
+  who: Chen, Jiang, Ma, Liang, Wang, Zhou, Jiao, Su
+  year: 2019
+  venue: USENIX Security 2019
+  url: https://www.usenix.org/conference/usenixsecurity19/presentation/chen-yuanliang
+  repo: THU-WingTecher/EnFuzz
+  repo_status: verified
+  topic: coevo-fuzz
+  finding: Picks fuzzers that differ in coverage granularity, input generation and seed selection, and syncs seeds
+    through a global pool.
+  unique: 60 new vulnerabilities (44 CVEs) and 29.5% more paths than the best single fuzzer; a 120-second sync period
+    converged fastest.
+  maps: Diversify hunters on named axes (what they see, how they generate, how they pick leads) and sync verified
+    artefacts.
+  verified: true
+- id: cupid-2020
+  title: 'Cupid: Automatic Fuzzer Selection for Collaborative Fuzzing'
+  who: Guler, Gorz, Geretto, Jemmett, Holz, Abbasi, Gros, Bos, Giuffrida
+  year: 2020
+  venue: ACSAC 2020
+  url: https://doi.org/10.1145/3427228.3427266
+  repo: RUB-SysSec/cupid
+  repo_status: verified
+  topic: coevo-fuzz
+  finding: Predicts complementary fuzzer combinations from solo runs, using each fuzzer's per-branch probability
+    of reaching that branch.
+  unique: 10% more benchmark bugs and 90% / 64% less time to 95% / 99% of final coverage than hand-picked ensembles.
+  maps: Profile agents alone on planted bugs and pick the team with the highest predicted combined coverage.
+  verified: true
+- id: autofz-2023
+  title: 'autofz: Automated Fuzzer Composition at Runtime'
+  who: Fu, Lee, Kim
+  year: 2023
+  venue: USENIX Security 2023
+  url: https://www.usenix.org/conference/usenixsecurity23/presentation/fu-yu-fu
+  repo: sslab-gatech/autofz
+  repo_status: verified
+  topic: coevo-fuzz
+  finding: Probe-then-focus cycles reallocate CPU among fuzzers by their recent unique progress.
+  unique: Beat the best single fuzzer on 11 of 12 benchmarks and found 152% more bugs than single fuzzers on average.
+  maps: Reallocate each target's agent budget from measured unique progress.
+  verified: true
+- id: collabfuzz-2021
+  title: 'CollabFuzz: A Framework for Collaborative Fuzzing'
+  who: Osterlund et al.
+  year: 2021
+  venue: EuroSec 2021
+  url: https://doi.org/10.1145/3447852.3458720
+  repo: vusec/collabfuzz
+  repo_status: verified
+  topic: coevo-fuzz
+  finding: Pluggable policies decide which test cases each fuzzer receives.
+  unique: Smarter routing gave no statistically significant gain over periodic syncing.
+  maps: Do not over-engineer message routing between hunters; sync on a period.
+  verified: true
+- id: ecofuzz-2020
+  title: 'EcoFuzz: Adaptive Energy-Saving Greybox Fuzzing as a Variant of the Adversarial Multi-Armed Bandit'
+  who: Yue et al.
+  year: 2020
+  venue: USENIX Security 2020
+  url: https://www.usenix.org/conference/usenixsecurity20/presentation/yue
+  repo: MoonLight-SteinsGate/EcoFuzz
+  repo_status: verified
+  topic: coevo-fuzz
+  finding: Treats effort per seed as a bandit whose rewards change over time.
+  unique: Reached 214% of a standard fuzzer's path coverage with 32% fewer test cases.
+  maps: Use bandits that tolerate drifting rewards when choosing which leads each hunter pursues.
+  verified: true
+- id: mopt-2019
+  title: 'MOPT: Optimized Mutation Scheduling for Fuzzers'
+  who: Lyu et al.
+  year: 2019
+  venue: USENIX Security 2019
+  url: https://www.usenix.org/conference/usenixsecurity19/presentation/lyu
+  repo: puppet-meteor/MOpt-AFL
+  repo_status: verified
+  topic: coevo-fuzz
+  finding: Particle swarm optimisation learns how often to apply each mutation operator.
+  unique: 170% more vulnerabilities and 350% more crashes than the baseline fuzzer on 13 programs.
+  maps: Learn each agent's skill-selection probabilities online, switching mode when progress stalls.
+  verified: true
+- id: swarm-testing-2012
+  title: Swarm Testing
+  who: Groce, Zhang, Eide, Chen, Regehr
+  year: 2012
+  venue: ISSTA 2012
+  url: https://doi.org/10.1145/2338965.2336763
+  topic: coevo-fuzz
+  finding: Many random configurations that each omit some features beat one configuration with everything enabled.
+  unique: 104 vs 73 distinct compiler crash bugs in a week (42% more).
+  maps: Give each agent instance a random subset of optional skills and information.
+  verified: true
+- id: bohme-falk-2020
+  title: 'Fuzzing: On the Exponential Cost of Vulnerability Discovery'
+  who: Bohme, Falk
+  year: 2020
+  venue: ESEC/FSE 2020
+  url: https://doi.org/10.1145/3368089.3409729
+  topic: coevo-fuzz
+  finding: More machines find known bugs proportionally faster, but each new bug needs exponentially more machines.
+  unique: Based on more than four CPU-years of fuzzing across about 300 programs.
+  maps: Spend extra budget on diversity, not more copies of the same hunter.
+  verified: true
+- id: klees-2018
+  title: Evaluating Fuzz Testing
+  who: Klees, Ruef, Cooper, Wei, Hicks
+  year: 2018
+  venue: ACM CCS 2018
+  url: https://arxiv.org/abs/1808.09700
+  topic: coevo-fuzz
+  finding: Fuzzing evaluations are routinely unsound; sets out practice for trials, statistics and ground-truth
+    bugs.
+  unique: 57,142 "unique" crashing inputs traced back to just 9 bugs; all 32 reviewed papers had evaluation problems.
+  maps: Count only root-cause-deduplicated findings; use many trials and non-parametric tests.
+  verified: true
+- id: hart-mascolell-2000
+  title: A simple adaptive procedure leading to correlated equilibrium
+  who: S. Hart, A. Mas-Colell
+  year: 2000
+  venue: Econometrica 68(5)
+  url: https://doi.org/10.1111/1468-0262.00153
+  topic: coevo-population
+  finding: Regret matching (switch to another strategy with probability proportional to the regret for not having
+    played it) makes the empirical distribution of play converge to the set of correlated equilibria.
+  unique: Players need no sophisticated updating, prediction or full rationality; only the history of play and their
+    own payoffs.
+  caveat: The guarantee concerns time-averaged play, not the last round's play.
+  maps: A simple fallback solver for red-vs-blue meta-games (population metagame).
+  verified: true
+- id: bradley-terry-1952
+  title: 'Rank analysis of incomplete block designs: I. The method of paired comparisons'
+  who: R. A. Bradley, M. E. Terry
+  year: 1952
+  venue: Biometrika 39(3/4)
+  url: https://doi.org/10.2307/2334029
+  topic: coevo-population
+  finding: Models the probability that item i beats item j as pi_i / (pi_i + pi_j) and estimates the ratings by
+    maximum likelihood from paired comparisons.
+  unique: The model behind Elo-style ratings; one number per item, so it cannot represent cycles (i beats j, j beats
+    k, k beats i).
+  caveat: Transitive by construction; compare with Nash averaging when configurations beat each other in cycles.
+  maps: population metagame fits Bradley-Terry ratings and reports their rank agreement with Nash averaging; low
+    agreement flags cycling or clones.
+  verified: true

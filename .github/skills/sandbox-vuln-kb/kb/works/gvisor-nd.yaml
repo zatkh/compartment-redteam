@@ -1,0 +1,31 @@
+id: gvisor-nd
+type: work
+kind: system
+role: isolates
+title: gVisor
+venue: Google
+status: curated
+summary: User-space application kernel (Sentry) that intercepts the guest's syscalls
+unique: Density without KVM; GPU access through the nvproxy ioctl proxy
+interface_text: Intercepted syscall table; gofer filesystem RPC; proxied GPU ioctls
+layer:
+- os-process
+interface:
+- syscall
+- gpu-ioctl
+primitive:
+- ext-gvisor
+code:
+  repos:
+  - google/gvisor
+  license:
+  - Apache-2.0
+  project_status: []
+  text: google/gvisor · Apache-2.0
+links:
+- https://github.com/google/gvisor
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): User-space kernels and syscall-surface reduction'
+updated: '2026-11-26'

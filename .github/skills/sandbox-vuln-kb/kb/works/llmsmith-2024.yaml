@@ -1,0 +1,29 @@
+id: llmsmith-2024
+type: work
+kind: attack
+role: attacks
+title: LLMSmith
+year: 2024
+venue: CCS, [arXiv 2309.02926](https://arxiv.org/pdf/2309.02926
+status: curated
+summary: 'Prompt injection to remote code execution through framework code-execution APIs: 20 vulnerabilities
+  in 11 frameworks, 13 CVEs, 16 apps with RCE'
+interface_text: Framework code execution with no sandbox
+layer:
+- agent-harness
+interface:
+- prompt-context
+discovery_method:
+- llm-assisted
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: Not located ❓
+links:
+- https://arxiv.org/pdf/2309.02926
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Attacks that cross agent and tool boundaries'
+updated: '2026-11-26'

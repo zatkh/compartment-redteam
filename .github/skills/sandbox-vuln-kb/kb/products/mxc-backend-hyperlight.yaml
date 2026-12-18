@@ -1,0 +1,27 @@
+id: mxc-backend-hyperlight
+type: product
+kind: backend
+name: MXC backend hyperlight
+owner: Microsoft
+internal: false
+status: curated
+parent: microsoft-mxc
+primitive:
+- P4
+attack_surface:
+- host-function
+- snapshot-restore
+isolation:
+  platform: Windows, Linux
+  mechanism: In-process Hyperlight micro-VM with a warmed CPython snapshot (DeepWiki only, low confidence)
+  boundary_class: VM (no guest kernel)
+identifiers:
+  keywords:
+  - mxc hyperlight
+tags_source: auto
+layer:
+- vmm
+unverified: true
+sources:
+- 'seed review (Nov 2026): Windows on-device: MXC and its consumers'
+updated: '2026-11-26'

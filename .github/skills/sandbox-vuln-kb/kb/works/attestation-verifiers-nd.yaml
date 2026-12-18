@@ -1,0 +1,31 @@
+id: attestation-verifiers-nd
+type: work
+kind: tool
+role: finds-bugs
+title: Attestation verifiers
+status: curated
+summary: Check MR_SEAM, debug bits, RTMRs and Sigstore entries
+unique: Prime differential-fuzzing targets after TEE.fail
+interface_text: Quotes, collateral, golden values
+layer:
+- tee
+interface:
+- attestation-quote
+code:
+  repos:
+  - Phala-Network/private-ai-verifier
+  - tinfoilsh/verifier
+  - NVIDIA/nvtrust
+  license: []
+  project_status: []
+  text: Phala-Network/private-ai-verifier; tinfoilsh/verifier; NVIDIA/nvtrust
+links:
+- https://github.com/Phala-Network/private-ai-verifier
+- https://github.com/tinfoilsh/verifier
+- https://github.com/NVIDIA/nvtrust
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: 'yes'

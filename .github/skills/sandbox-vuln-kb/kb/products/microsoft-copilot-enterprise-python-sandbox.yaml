@@ -1,0 +1,15 @@
+id: microsoft-copilot-enterprise-python-sandbox
+type: product
+kind: component
+name: Microsoft Copilot Enterprise Python sandbox
+status: stub
+internal: false
+layer:
+- os-process
+identifiers:
+  keywords:
+  - microsoft copilot enterprise python sandbox
+tags_source: auto
+sources:
+- stub from INC-2025-microsoft-copilot-enterprise-python-sandbox
+updated: '2026-11-26'

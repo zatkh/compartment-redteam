@@ -1,0 +1,30 @@
+id: b-side-2024
+type: work
+kind: system
+role: isolates
+title: B-Side
+year: 2024
+venue: Middleware, [arXiv 2410.18053](https://arxiv.org/abs/2410.18053
+status: curated
+summary: Binary-only symbolic analysis that finds a syscall superset, with per-phase filters
+unique: Average 43 syscalls allowed; documents that Docker's default profile blocks only 43 of 350+ syscalls
+  and Flatpak leaves 308 open
+interface_text: seccomp
+layer:
+- os-process
+interface:
+- syscall
+primitive:
+- ext-gvisor
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: No public code found ❓
+links:
+- https://arxiv.org/abs/2410.18053
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): User-space kernels and syscall-surface reduction'
+updated: '2026-11-26'

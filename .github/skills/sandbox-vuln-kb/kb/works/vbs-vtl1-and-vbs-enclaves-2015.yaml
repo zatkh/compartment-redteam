@@ -1,0 +1,37 @@
+id: vbs-vtl1-and-vbs-enclaves-2015
+type: work
+kind: system
+role: isolates
+title: VBS / VTL1 and VBS enclaves
+year: 2015
+venue: Microsoft
+status: curated
+summary: Secure Kernel and Isolated User Mode; enclave DLLs called through CallEnclave
+unique: An enclave can read host (VTL0) memory, so it must validate every host pointer itself
+interface_text: Securecalls and enclave exports; no general blocklist for vulnerable enclaves (Doyensec, Oct 2026)
+layer:
+- tee
+- hypervisor
+tee_form:
+- enclave
+- secure-world
+tee_impl:
+- windows-vbs-enclave
+- windows-vtl1-trustlets
+interface:
+- enclave-export
+- securecall
+primitive:
+- ext-tee
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: No public code
+links:
+- https://blog.doyensec.com/2026/10/13/Sfape.html
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): CPU TEE stacks, paravisors and attestation'
+updated: '2026-11-26'

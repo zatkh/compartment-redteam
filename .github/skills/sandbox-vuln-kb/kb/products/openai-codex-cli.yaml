@@ -1,0 +1,41 @@
+id: openai-codex-cli
+type: product
+kind: industry-local
+name: OpenAI Codex CLI
+internal: false
+status: curated
+docs:
+- https://openai.com/index/inside-the-codex-sandbox/
+repo: https://github.com/openai/codex
+license: Apache-2.0
+primitive:
+- P5
+layer:
+- os-process
+attack_surface:
+- command-allowlist
+- config-file
+- egress-proxy
+- procfs-mount
+- syscall
+- writable-root
+isolation:
+  mechanism: macOS Seatbelt; Linux bubblewrap + seccomp-bpf with no_new_privs; Windows moving to MXC
+  network_and_secrets: Workspace-write profile with .git and config read-only, no network; optional domain
+    proxy that pauses on unknown domains
+unique: codex sandbox wraps any command; stdio MCP servers are not sandboxed by default
+identifiers:
+  github:
+  - openai/codex
+  keywords:
+  - openai codex cli
+  - codex cli
+  - openai codex
+  osv:
+  - ecosystem: npm
+    name: '@openai/codex'
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Local and developer-side sandboxes'
+updated: '2026-11-26'

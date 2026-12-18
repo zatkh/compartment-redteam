@@ -1,0 +1,31 @@
+id: heracles-relocate-vote-2025
+type: work
+kind: attack
+role: attacks
+title: Heracles; Relocate+Vote
+year: 2025
+venue: CCS
+status: curated
+summary: Chosen-plaintext oracle from hypervisor page moves on SEV-SNP
+unique: No CVE; guest policy can forbid page moves
+interface_text: Page move/swap APIs
+layer:
+- tee
+tee_form:
+- confidential-vm
+tee_impl:
+- amd-sev-snp
+interface:
+- page-management
+primitive:
+- ext-tee
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: ❓
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Confidential VMs, TEEs and VBS: attacks across the host → guest interface'
+updated: '2026-11-26'

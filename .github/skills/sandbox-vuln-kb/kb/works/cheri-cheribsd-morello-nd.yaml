@@ -1,0 +1,26 @@
+id: cheri-cheribsd-morello-nd
+type: work
+kind: system
+role: isolates
+title: CHERI / CheriBSD / Morello
+venue: Cambridge + SRI, Arm
+status: curated
+summary: FreeBSD with CHERI capability pointers and compartmentalisation
+unique: Hardware-enforced capability bounds on Morello and CHERI-RISC-V
+interface_text: Capability-bounded pointers; compartment calls
+layer:
+- language-runtime
+code:
+  repos:
+  - CTSRD-CHERI/cheribsd
+  license: []
+  project_status:
+  - active
+  text: CTSRD-CHERI/cheribsd · BSD-family ❓ · active
+links:
+- https://github.com/CTSRD-CHERI/cheribsd
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Hardware-assisted in-process isolation'
+updated: '2026-11-26'

@@ -1,0 +1,32 @@
+id: oss-fuzz-gen-2024
+type: work
+kind: tool
+role: finds-bugs
+title: OSS-Fuzz-gen
+year: 2024
+venue: Google
+status: curated
+summary: LLM-written fuzz harnesses (found OpenSSL CVE-2024-9143 among others)
+unique: Harness-generation and crash-triage agents
+interface_text: Library APIs
+discovery_method:
+- coverage-fuzzing
+- llm-assisted
+code:
+  repos:
+  - google/oss-fuzz-gen
+  license:
+  - Apache-2.0
+  project_status:
+  - archived
+  text: google/oss-fuzz-gen · Apache-2.0 · archived Nov 2026 per one snapshot ❓
+links:
+- https://github.com/google/oss-fuzz-gen
+related_cves:
+- CVE-2024-9143
+tags_source: curated
+unverified: true
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: 'yes'

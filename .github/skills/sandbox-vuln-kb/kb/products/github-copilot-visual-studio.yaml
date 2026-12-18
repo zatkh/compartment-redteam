@@ -1,0 +1,15 @@
+id: github-copilot-visual-studio
+type: product
+kind: component
+name: GitHub Copilot / Visual Studio
+status: stub
+internal: false
+layer:
+- agent-harness
+identifiers:
+  keywords:
+  - github copilot / visual studio
+tags_source: auto
+sources:
+- stub from CVE-2025-53773
+updated: '2026-11-26'

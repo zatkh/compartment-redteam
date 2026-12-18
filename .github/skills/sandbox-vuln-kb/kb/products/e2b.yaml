@@ -1,0 +1,41 @@
+id: e2b
+type: product
+kind: industry-hosted
+name: E2B
+internal: false
+status: curated
+docs:
+- https://docs.e2b.dev/network/internet-access
+repo: https://github.com/e2b-dev/E2B
+license: Apache-2.0
+primitive:
+- P3
+layer:
+- vmm
+attack_surface:
+- credential-broker
+- device-cgroup
+- egress-proxy
+- identity-endpoint
+- snapshot-restore
+- virtio-device
+- virtio-fs
+- vmm-api
+- vsock-guest-agent
+isolation:
+  mechanism: One Firecracker microVM per sandbox, plus a cgroup, network namespace and nftables firewall
+    (vendor)
+  network_and_secrets: Internet on by default; IP/CIDR/domain allow and deny lists; per-host header injection
+    (beta)
+unique: Pause/resume, memory snapshots and fork; self-hostable
+identifiers:
+  github:
+  - e2b-dev/E2B
+  - e2b-dev/runtime
+  keywords:
+  - e2b
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

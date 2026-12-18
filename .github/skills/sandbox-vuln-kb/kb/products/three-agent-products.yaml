@@ -1,0 +1,15 @@
+id: three-agent-products
+type: product
+kind: component
+name: Three agent products
+status: stub
+internal: false
+layer:
+- os-process
+identifiers:
+  keywords:
+  - three agent products
+tags_source: auto
+sources:
+- stub from INC-2025-three-agent-products-go-test-exec-rg-pre-fd-x
+updated: '2026-11-26'

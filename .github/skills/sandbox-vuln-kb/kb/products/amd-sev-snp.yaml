@@ -1,0 +1,27 @@
+type: product
+status: curated
+internal: false
+tags_source: curated
+sources:
+- seed review (Nov 2026): curated identifiers
+updated: '2026-11-26'
+id: amd-sev-snp
+name: AMD SEV-SNP
+kind: substrate
+primitive:
+- ext-tee
+layer:
+- tee
+tee_form:
+- confidential-vm
+tee_impl:
+- amd-sev-snp
+identifiers:
+  keywords:
+  - sev-snp
+  - sev snp
+attack_surface:
+- attestation-quote
+- interrupt-injection
+- page-management
+- vc-ve-handler

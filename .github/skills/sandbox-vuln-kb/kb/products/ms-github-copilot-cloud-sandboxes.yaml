@@ -1,0 +1,22 @@
+id: ms-github-copilot-cloud-sandboxes
+type: product
+kind: platform
+name: GitHub Copilot cloud sandboxes
+owner: Microsoft
+internal: false
+status: curated
+layer:
+- vmm
+isolation:
+  unit: Ephemeral Linux environment, snapshot on stop
+  mechanism: Not publicly documented
+  hypervisor: Not publicly documented
+evidence: 'Pub: GitHub docs'
+identifiers:
+  keywords:
+  - github copilot cloud sandboxes
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Stack Map: What Each Platform Runs On'
+updated: '2026-11-26'

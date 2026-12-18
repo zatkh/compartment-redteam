@@ -1,0 +1,30 @@
+id: design-patterns-for-securing-llm-agents-2025
+type: work
+kind: system
+role: defends
+title: Design Patterns for Securing LLM Agents
+year: 2025
+venue: multi-org including Microsoft, [arXiv 2506.08837](https://arxiv.org/abs/2506.08837
+status: curated
+summary: Six patterns, from action-selector to context-minimisation
+unique: Deliberately restricts what agents can do in exchange for provable resistance
+interface_text: No reference implementation
+layer:
+- agent-harness
+- language-runtime
+interface:
+- interpreter-object
+primitive:
+- ext-harness
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: None (guidance paper)
+links:
+- https://arxiv.org/abs/2506.08837
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Isolating AI agents: academic architectures'
+updated: '2026-11-26'

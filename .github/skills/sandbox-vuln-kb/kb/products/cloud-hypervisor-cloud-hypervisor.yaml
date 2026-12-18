@@ -1,0 +1,42 @@
+id: cloud-hypervisor-cloud-hypervisor
+type: product
+kind: substrate
+name: cloud-hypervisor/cloud-hypervisor
+owner: cloud-hypervisor
+internal: false
+status: curated
+repo: https://github.com/cloud-hypervisor/cloud-hypervisor
+license: Not verified (REUSE)
+project_status: Active; TDX docs removed last month
+primitive:
+- P3
+- P2
+layer:
+- vmm
+attack_surface:
+- credential-broker
+- egress-proxy
+- hypercall
+- identity-endpoint
+- pool-lifecycle
+- snapshot-restore
+- virtio-device
+- virtio-fs
+- vmm-api
+- vsock-guest-agent
+isolation:
+  mechanism: Rust VMM on KVM or MSHV; sev_snp / igvm features
+role: VMM for AKS Pod Sandboxing (Kata)
+identifiers:
+  github:
+  - cloud-hypervisor/cloud-hypervisor
+  keywords:
+  - cloud-hypervisor
+  - cloud hypervisor
+  osv:
+  - ecosystem: GIT
+    name: https://github.com/cloud-hypervisor/cloud-hypervisor
+tags_source: auto
+sources:
+- 'seed review (Nov 2026): GitHub Repository Catalogue'
+updated: '2026-11-26'

@@ -1,0 +1,33 @@
+id: nsjail
+type: product
+kind: substrate
+name: google/nsjail
+owner: Google
+internal: false
+status: curated
+repo: https://github.com/google/nsjail
+license: Apache-2.0
+primitive:
+- P5
+layer:
+- os-process
+attack_surface:
+- syscall
+- procfs-mount
+- device-cgroup
+- config-file
+isolation:
+  mechanism: Linux namespaces, mount construction, rlimits, cgroups v1/v2 and Kafel-compiled seccomp-bpf policies
+  boundary_class: Same kernel
+unique: Protobuf configuration and the Kafel policy language; listen mode serves a jailed process per TCP connection
+identifiers:
+  github:
+  - google/nsjail
+  keywords:
+  - nsjail
+  - kafel
+tags_source: agent
+unverified: false
+sources:
+- https://github.com/google/nsjail
+updated: '2026-11-26'

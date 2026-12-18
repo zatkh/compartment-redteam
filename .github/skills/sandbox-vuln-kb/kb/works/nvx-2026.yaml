@@ -1,0 +1,32 @@
+id: nvx-2026
+type: work
+kind: system
+role: isolates
+title: NVX
+year: 2026
+venue: MSR Systems + Azure Research
+status: curated
+summary: Micro-VM sandbox for untrusted and agentic workloads, built on OpenVMM with a Linux guest; successor
+  to the Nanvix research line
+unique: Runs on KVM, MSHV and Windows WHP. Its Rust library handles cold boot, capture and restore, with
+  a guest-side reseed step after restore
+interface_text: OpenVMM device set; NVX's control protocol (NVXC); host "mapping table" for live shares;
+  file shares ❓
+layer:
+- vmm
+- agent-harness
+code:
+  repos:
+  - microsoft/nvx
+  license:
+  - MIT
+  project_status:
+  - active
+  text: microsoft/nvx · MIT · very active (daily dev tags)
+links:
+- https://github.com/microsoft/nvx
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): MicroVMs, VMMs and fast start'
+updated: '2026-11-26'

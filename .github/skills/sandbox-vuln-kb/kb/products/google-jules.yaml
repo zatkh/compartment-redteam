@@ -1,0 +1,28 @@
+id: google-jules
+type: product
+kind: industry-hosted
+name: Google Jules
+internal: false
+status: curated
+docs:
+- https://jules.google/docs/environment/
+layer:
+- hypervisor
+- protocol-edge
+attack_surface:
+- command-allowlist
+- credential-broker
+- mojo-ipc
+isolation:
+  mechanism: Short-lived Ubuntu VM (vendor); hypervisor ❓
+  network_and_secrets: Internet on; no documented allow-list or secret broker
+unique: Environment snapshot after the setup script
+identifiers:
+  github: []
+  keywords:
+  - google jules
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Hosted and managed sandboxes for agents, code, browsers and RL'
+updated: '2026-11-26'

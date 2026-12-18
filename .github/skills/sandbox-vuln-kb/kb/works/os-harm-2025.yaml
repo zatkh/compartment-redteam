@@ -1,0 +1,28 @@
+id: os-harm-2025
+type: work
+kind: benchmark
+role: evaluates
+title: OS-Harm
+year: 2025
+venue: NeurIPS D&B, [arXiv 2506.14866](https://arxiv.org/abs/2506.14866
+status: curated
+summary: '150 OSWorld VM tasks: misuse, injection, misbehaviour of computer-use agents'
+unique: LLM judge validated against human labels
+interface_text: Tested on VMware only
+layer:
+- agent-harness
+code:
+  repos:
+  - tml-epfl/os-harm
+  license:
+  - Apache-2.0
+  project_status: []
+  text: tml-epfl/os-harm · Apache-2.0
+links:
+- https://arxiv.org/abs/2506.14866
+- https://github.com/tml-epfl/os-harm
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Containment benchmarks and evaluation sandboxes'
+updated: '2026-11-26'

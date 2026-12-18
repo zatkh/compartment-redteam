@@ -1,0 +1,35 @@
+id: sev-step-2023
+type: work
+kind: tool
+role: finds-bugs
+title: SEV-Step
+year: 2023
+venue: TCHES
+status: curated
+summary: Reusable single-stepping and page-fault tracking framework for SEV attacks
+unique: KVM patch plus user-space API
+interface_text: Interrupts and nested page faults
+layer:
+- tee
+tee_form:
+- confidential-vm
+tee_impl:
+- amd-sev-snp
+interface:
+- interrupt-injection
+- page-management
+code:
+  repos:
+  - sev-step/sev-step
+  license:
+  - GPL-2.0
+  project_status: []
+  text: sev-step/sev-step · GPL-2.0
+links:
+- https://github.com/sev-step/sev-step
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: 'yes'

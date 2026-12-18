@@ -1,0 +1,37 @@
+id: playing-it-sfape-2026
+type: work
+kind: attack
+role: attacks
+title: '"Playing It SFAPE"'
+year: 2026
+venue: Doyensec
+status: curated
+summary: Chains a 4-byte write and a timing bug into code execution inside a VBS enclave (CVE-2026-83498; severity
+  differs between Microsoft and NVD ❓)
+unique: Notes that a vulnerable Edge enclave (CVE-2023-36880) still loads, because there is no general enclave blocklist
+interface_text: Host pointers passed to enclave exports
+layer:
+- tee
+tee_form:
+- enclave
+tee_impl:
+- windows-vbs-enclave
+interface:
+- enclave-export
+primitive:
+- ext-tee
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: Blog; no public code
+links:
+- https://blog.doyensec.com/2026/10/13/Sfape.html
+related_cves:
+- CVE-2026-83498
+- CVE-2023-36880
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Confidential VMs, TEEs and VBS: attacks across the host → guest interface'
+updated: '2026-11-26'

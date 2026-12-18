@@ -1,0 +1,759 @@
+version: '0.2'
+source: Compartment_Model_Patterns_and_Severity.md (research note, Dec 2026; v0.2 revision)
+changes_from_0_1:
+- 'New class S4, substrate fault injection (voltage/clock glitching, DRAM disturbance, bus tampering). v0.1 had no class for
+  fault attacks, which matter most for TEEs; whether S4 is in model is decided per implementation (rule R5). 33 classes.'
+- 'TEE is now ONE category. Enclaves (SGX, Keystone, VBS enclaves), secure worlds (TrustZone TEE OSes and trusted apps,
+  VTL1 trustlets), confidential VMs and realms (TDX, SEV-SNP, CCA) and coprocessor or accelerator TEEs are implementations
+  of the same category. They differ in form (granularity) and in security model (isolation root, outward reach, untrusted
+  set, memory protection, attestation), which are facets, not categories. This follows the thesis (Ch. 1): "various forms
+  of TEEs/enclaves" with "specific threat and security models".'
+- The v0.1 'Dual' archetype (used only for TrustZone) is removed. What it captured, that a TEE's trusted software can reach
+  normal-world memory, is now the `reach` facet, which every TEE implementation carries. Old ARC:D labels map to ARC:S with
+  reach=normal-world.
+- Families are renamed with a category prefix (tee-, vm-, process-, language-); v0.1 ids remain valid through family_aliases.
+- AI-agent sandbox is a deployment domain, not an isolation mechanism; its records keep a category from the mechanism they
+  use (process by default) and carry domain=ai-agent.
+categories:
+  process:
+    name: OS process and container sandboxes
+    mechanism: one shared kernel mediates (namespaces, cgroups, seccomp, LSMs, tokens/AppContainer, Seatbelt, Landlock);
+      includes user-space kernel interposition (gVisor) and the control planes that configure them
+    default_relation: C
+  vm:
+    name: Virtual machines, microVMs and unikernel guests
+    mechanism: a hypervisor and its VMM/device model mediate; second-stage translation and IOMMU enforce
+    default_relation: C
+  tee:
+    name: Trusted execution environments (all forms)
+    mechanism: hardware, a firmware monitor or a hypervisor isolates the compartment from the software that manages its
+      resources, and usually offers attestation and sealing
+    default_relation: S
+    note: every TEE also has an outward Contain relation (host protected from the TEE); its weight is the reach facet
+  language:
+    name: Language and runtime sandboxes
+    mechanism: a compiler, JIT, verifier or interpreter enforces isolation inside one process (Wasm, JS isolates and heap
+      sandboxes, eBPF, interpreters)
+    default_relation: C
+  intra:
+    name: In-address-space compartments
+    mechanism: MPK/PKU, CHERI capabilities, SFI/RLBox, and compartments inside enclaves or trusted apps
+    default_relation: I
+archetypes:
+  C:
+    name: Contain
+    relation: protected side (host) is more privileged; attacker inside controls none of its environment
+    typical_direction: OUT
+  S:
+    name: Shield
+    relation: the protected compartment distrusts the software that manages its resources (schedules it, pages it, injects
+      its events, serves its calls and supplies shared memory). Defining relation of every TEE form.
+    typical_direction: IN
+  I:
+    name: Intra
+    relation: same address space; trust set per component; possibly mutual distrust
+    typical_direction: LAT
+domains:
+- general
+- browser
+- cloud-multitenant
+- mobile
+- ai-agent
+- embedded
+tee:
+  definition: A TEE is an environment that provides a level of assurance of data integrity, data confidentiality and code
+    integrity for code and data inside it, enforced by hardware or a privileged monitor, against the software that manages
+    its resources (Confidential Computing Consortium terminology; thesis Ch. 1 and Ch. 2).
+  definition_sources:
+  - https://confidentialcomputing.io/wp-content/uploads/sites/10/2023/03/CCC-A-Technical-Analysis-of-Confidential-Computing-v1.3_unlocked.pdf
+  - https://arxiv.org/abs/2205.12742
+  forms:
+    enclave: a protected region inside an untrusted host process or address space (process granularity)
+    secure-world: a separate execution world or partition that hosts a TEE OS and trusted apps
+    confidential-vm: a whole VM or realm protected from the hypervisor/host
+    coprocessor: a separate security processor reached through a mailbox
+    accelerator: a device (GPU, NIC, FPGA) whose execution and memory are part of a TEE
+  facets:
+    isolation_root:
+      cpu: CPU hardware and microcode enforce access control directly
+      cpu-module: a signed CPU-mode module (Intel TDX module in SEAM mode)
+      security-processor: firmware on a separate security processor (AMD ASP/PSP for SEV)
+      firmware-monitor: a firmware monitor at the highest privilege (TF-A EL3, CCA RMM, RISC-V M-mode SM)
+      hypervisor: a hypervisor enforces the TEE (VBS/VTL1, pKVM, Nitro)
+    reach:
+      host-process: TEE code can read/write its host process's memory (SGX enclaves; VBS enclaves unless restricted)
+      shared-only: TEE code reaches only pages explicitly shared with the host (confidential VMs)
+      normal-world: TEE trusted software can map normal-world physical memory (TrustZone secure world, VTL1 secure kernel)
+      mailbox-only: only a message interface (coprocessors)
+    untrusted:
+    - host-os
+    - hypervisor
+    - host-firmware
+    - dma-devices
+    - physical-memory-bus
+    - co-resident-uarch
+    - other-tees
+    memory_protection:
+    - access-control
+    - encryption
+    - encryption+integrity
+    - encryption+integrity+freshness
+    attestation:
+    - none-architectural
+    - local
+    - remote
+  reach_rule: 'For DIR=OUT or DIR=DEP findings in a TEE (TEE side acts against the host), default fan-out follows reach:
+    normal-world -> F3 (whole device; Boomerang), host-process -> F1 (one process; enclave malware), shared-only or mailbox-only
+    -> F1 and the deputy usually becomes an oracle (A1 with OL=A).'
+  implementations:
+    intel-sgx:
+      form: enclave
+      root: cpu
+      reach: host-process
+      untrusted:
+      - host-os
+      - hypervisor
+      - host-firmware
+      - physical-memory-bus
+      memory_protection: 'client (MEE): encryption+integrity+freshness; scalable (Xeon, TME-MK): encryption + logical integrity, no physical anti-replay'
+      memory_protection_source: https://cdrdv2-public.intel.com/869103/2026%20WW23%20SoC%20Memory%20Protection%20869103-0011.pdf
+      attestation: remote
+      interface: EENTER/EEXIT/AEX; ECALL/OCALL from EDL
+    riscv-keystone:
+      form: enclave
+      root: firmware-monitor
+      reach: host-process
+      untrusted:
+      - host-os
+      memory_protection: access-control
+      attestation: remote
+      interface: SBI enclave calls; edge calls via shared buffer
+    windows-vbs-enclave:
+      form: enclave
+      root: hypervisor
+      reach: host-process
+      untrusted:
+      - host-os
+      memory_protection: access-control
+      attestation: remote
+      interface: CallEnclave / enclave exports generated from EDL
+    arm-trustzone-a:
+      form: secure-world
+      root: firmware-monitor
+      reach: normal-world
+      untrusted:
+      - host-os
+      memory_protection: access-control
+      attestation: none-architectural
+      interface: SMC (SMCCC); GlobalPlatform TEE Client API; TA commands with typed params; RPC to tee-supplicant
+    windows-vtl1-trustlets:
+      form: secure-world
+      root: hypervisor
+      reach: normal-world
+      untrusted:
+      - host-os
+      memory_protection: access-control
+      attestation: remote
+      interface: secure calls from VTL0 to the Secure Kernel; trustlet IPC
+    intel-tdx:
+      form: confidential-vm
+      root: cpu-module
+      reach: shared-only
+      untrusted:
+      - host-os
+      - hypervisor
+      - host-firmware
+      - dma-devices
+      - other-tees
+      memory_protection: 'encryption (AES-XTS); logical integrity (TD owner bit) or cryptographic integrity (MAC), platform-dependent; no physical anti-replay'
+      memory_protection_source: https://cdrdv2-public.intel.com/869103/2026%20WW23%20SoC%20Memory%20Protection%20869103-0011.pdf
+      attestation: remote
+      interface: 'TDCALL; TDG.VP.VMCALL (GHCI); #VE; SEAMCALL from the host'
+    amd-sev-snp:
+      form: confidential-vm
+      root: security-processor
+      reach: shared-only
+      untrusted:
+      - host-os
+      - hypervisor
+      - host-firmware
+      - dma-devices
+      - other-tees
+      memory_protection: encryption; integrity by RMP access control
+      attestation: remote
+      interface: 'VMGEXIT with GHCB; #VC; guest messages to the ASP; VMPLs'
+    arm-cca:
+      form: confidential-vm
+      root: firmware-monitor
+      reach: shared-only
+      untrusted:
+      - host-os
+      - hypervisor
+      memory_protection: access-control (GPT); encryption optional
+      attestation: remote
+      interface: RSI (realm to RMM); RMI (host to RMM)
+    ibm-secure-execution:
+      form: confidential-vm
+      root: firmware-monitor
+      reach: shared-only
+      untrusted:
+      - host-os
+      - hypervisor
+      memory_protection: access-control
+      attestation: remote
+      interface: ultravisor calls
+    android-pkvm:
+      form: confidential-vm
+      root: hypervisor
+      reach: shared-only
+      untrusted:
+      - host-os
+      memory_protection: access-control
+      availability: not guaranteed (host may influence guest availability, per AOSP AVF security)
+      attestation: remote
+      interface: hypercalls; virtio over shared memory
+    aws-nitro-enclaves:
+      form: confidential-vm
+      root: hypervisor
+      reach: shared-only
+      untrusted:
+      - host-os
+      memory_protection: access-control
+      attestation: remote
+      interface: vsock to the parent instance only
+    apple-sep:
+      form: coprocessor
+      root: security-processor
+      reach: mailbox-only
+      untrusted:
+      - host-os
+      memory_protection: 'encryption with anti-replay (A11/S4 and later, per Apple Platform Security)'
+      attestation: none-architectural
+      interface: mailbox
+    nvidia-gpu-cc:
+      form: accelerator
+      root: security-processor
+      reach: shared-only
+      untrusted:
+      - host-os
+      - hypervisor
+      memory_protection: on-package memory; encrypted bounce buffers over PCIe
+      attestation: remote
+      interface: driver in the CVM; encrypted DMA bounce buffers
+  implementation_sources:
+    intel-sgx:
+    - https://arxiv.org/abs/2205.12742
+    - https://eprint.iacr.org/2016/086
+    riscv-keystone:
+    - https://github.com/keystone-enclave/keystone
+    - https://arxiv.org/abs/1907.10119
+    windows-vbs-enclave:
+    - https://learn.microsoft.com/en-us/windows/win32/trusted-execution/vbs-enclaves
+    arm-trustzone-a:
+    - https://www.trustedfirmware.org/projects/tf-a/
+    - https://optee.readthedocs.io/en/4.11.0/architecture/trusted_applications.html
+    - https://globalplatform.org/specs-library/tee-client-api-specification/
+    windows-vtl1-trustlets:
+    - https://learn.microsoft.com/en-us/windows/win32/procthread/isolated-user-mode--ium--processes
+    intel-tdx:
+    - https://cc-enabling.trustedservices.intel.com/intel-tdx-enabling-guide/01/introduction/
+    - https://cdrdv2-public.intel.com/869103/2026%20WW23%20SoC%20Memory%20Protection%20869103-0011.pdf
+    - https://docs.kernel.org/security/snp-tdx-threat-model.html
+    - https://arxiv.org/abs/2303.15540
+    amd-sev-snp:
+    - https://www.amd.com/content/dam/amd/en/documents/epyc-business-docs/white-papers/SEV-SNP-strengthening-vm-isolation-with-integrity-protection-and-more.pdf
+    - https://docs.kernel.org/security/snp-tdx-threat-model.html
+    arm-cca:
+    - https://developer.arm.com/documentation/den0125/latest
+    ibm-secure-execution:
+    - https://www.ibm.com/docs/en/linux-on-systems?topic=kvm-secure-execution
+    android-pkvm:
+    - https://source.android.com/docs/core/virtualization/security
+    aws-nitro-enclaves:
+    - https://docs.aws.amazon.com/enclaves/latest/user/nitro-enclave.html
+    apple-sep:
+    - https://support.apple.com/guide/security/the-secure-enclave-sec59b0b31ff/web
+    nvidia-gpu-cc:
+    - https://docs.nvidia.com/confidential-computing/index.html
+  components:
+    hardware: CPU, memory controller, security processor hardware
+    monitor: firmware or module that enforces the TEE (TDX module, ASP firmware, TF-A/EL3, RMM, SPM, Secure Kernel, M-mode
+      SM)
+    tee-os: kernel inside the TEE (OP-TEE OS, Trusty, QSEE, Kinibi) or the enlightened guest kernel of a CVM
+    paravisor: in-TEE privileged firmware layer (SVSM at VMPL0, OpenHCL/VTL2 paravisor, TD-shim)
+    runtime: SDK, edge-call generator or library OS (Intel SGX SDK, Open Enclave, Gramine, Occlum, Keystone Eyrie)
+    app: the trusted application or enclave/CVM workload
+    attestation: evidence generation, collateral, verifier and relying-party policy
+    host-driver: the untrusted-side driver/client library (tee-supplicant, sgx driver, KVM SEV/TDX code)
+families:
+  vm-xen-hypervisor:
+    category: vm
+    arc: C
+  vm-xen-device-model:
+    category: vm
+    arc: C
+  vm-xen-pv-backend:
+    category: vm
+    arc: C
+  vm-xen-toolstack:
+    category: vm
+    arc: C
+  vm-hypervisor:
+    category: vm
+    arc: C
+  vm-microvm-vmm:
+    category: vm
+    arc: C
+  vm-container:
+    category: vm
+    arc: C
+    note: VM-backed containers (Kata)
+  process-container-runtime:
+    category: process
+    arc: C
+  process-namespace-sandbox:
+    category: process
+    arc: C
+  process-browser-renderer:
+    category: process
+    arc: C
+    domain: browser
+  process-orchestrator:
+    category: process
+    arc: C
+    domain: cloud-multitenant
+  process-ai-agent-sandbox:
+    category: process
+    arc: C
+    domain: ai-agent
+  language-wasm-runtime:
+    category: language
+    arc: C
+  language-sandbox:
+    category: language
+    arc: C
+  tee-enclave:
+    category: tee
+    arc: S
+    form: enclave
+    reach: host-process
+    component: hardware
+  tee-enclave-sdk:
+    category: tee
+    arc: S
+    form: enclave
+    reach: host-process
+    component: runtime
+  tee-vbs-enclave:
+    category: tee
+    arc: S
+    form: enclave
+    reach: host-process
+    component: app
+  tee-secure-world:
+    category: tee
+    arc: S
+    form: secure-world
+    reach: normal-world
+    component: tee-os
+  tee-cvm:
+    category: tee
+    arc: S
+    form: confidential-vm
+    reach: shared-only
+    component: monitor
+  tee-cvm-paravisor:
+    category: tee
+    arc: S
+    form: confidential-vm
+    reach: shared-only
+    component: paravisor
+  tee-attestation:
+    category: tee
+    arc: S
+    form: any
+    reach: shared-only
+    component: attestation
+  intra-isolation:
+    category: intra
+    arc: I
+family_aliases:
+  xen-hypervisor: vm-xen-hypervisor
+  xen-device-model: vm-xen-device-model
+  xen-pv-backend: vm-xen-pv-backend
+  xen-toolstack: vm-xen-toolstack
+  microvm-vmm: vm-microvm-vmm
+  container-runtime: process-container-runtime
+  namespace-sandbox: process-namespace-sandbox
+  browser-renderer: process-browser-renderer
+  orchestrator: process-orchestrator
+  ai-agent-sandbox: process-ai-agent-sandbox
+  wasm-runtime: language-wasm-runtime
+  sgx-enclave: tee-enclave
+  enclave-sdk: tee-enclave-sdk
+  vbs-enclave: tee-vbs-enclave
+  trustzone-tee: tee-secure-world
+  confidential-vm: tee-cvm
+  cvm-paravisor: tee-cvm-paravisor
+  cvm-attestation: tee-attestation
+  mpk-cheri-sfi: intra-isolation
+  library-sandbox: intra-isolation
+archetype_aliases:
+  D: S
+violations:
+  V1: secrecy (undeclassified flow)
+  V2: integrity (unendorsed flow, incl. control-flow hijack)
+  V3: authority (confused deputy)
+  V4: policy or monitor integrity
+  V5: availability
+channels:
+  G: gate (declared interface)
+  O: shared object (memory, handle, file)
+  E: environment controlled by the attacker (events, scheduling, paging, service results)
+  S: substrate (shared hardware, budgets)
+  L: lifecycle (creation, attestation, snapshot, sealing, teardown)
+  M: monitor/policy state
+  '-': amplifier (no channel)
+phases:
+- setup
+- steady
+- async-event
+- at-rest
+- teardown
+directions:
+  OUT: from the contained side to the host or monitor
+  IN: from the host or untrusted world into the protected compartment
+  LAT: between peer compartments, or across clients of a shared service
+  DEP: through a more privileged deputy acting for the attacker
+structural_rules:
+  R1: 'E-family classes apply only when the attacker controls part of the victim''s environment: every TEE form (the untrusted
+    resource manager schedules, pages, injects events, serves calls and supplies shared memory), or a Contain boundary with
+    a malicious backend or driver domain.'
+  R2: 'For a confused deputy, impact equals the authority gap between the deputy and the attacker. In a TEE the gap is set
+    by reach: normal-world reach -> host compromise (Boomerang); host-process reach -> host-process compromise; shared-only/mailbox-only
+    -> oracle.'
+  R3: Without internal separation, one bug compromises the whole compartment.
+  R4: Per-application boundaries (EDL edge calls, TA commands, VBS enclave exports) are hypothesised to carry more defects
+    than platform-authored ones (TDX module, ASP firmware, RMM, Secure Kernel).
+  R5: 'A finding''s TM value comes from the specific TEE implementation''s published security model (untrusted set, memory
+    protection, side-channel scope), not from the TEE category: the same physical or microarchitectural attack can be in-model
+    for one implementation and excluded for another.'
+classes:
+- code: G1
+  family: Gate
+  name: Shape and bounds (pointer range, length, integer overflow, ABI register/flag state)
+  violation: V2
+  channel: G
+  thesis_property: P1
+  assumption: shape
+  public_instance: Tale of Two Worlds; virtual-device message parsing; TDX MMIO/PCI input
+- code: G2
+  family: Gate
+  name: Reference provenance (pointer into receiver memory; handle, fd or path not owned by sender)
+  violation: V2/V3
+  channel: G
+  thesis_property: P1
+  assumption: provenance
+  public_instance: runc working directory via leaked fd; CIV callback writes outside the sandbox
+- code: G3
+  family: Gate
+  name: Order and state machine (inter-message dependencies, re-entrancy, out-of-order calls)
+  violation: V2
+  channel: G
+  thesis_property: P1, P4
+  assumption: order
+  public_instance: ViDeZZo's intra- and inter-message dependencies
+- code: G4
+  family: Gate
+  name: Reply and return semantics (Iago)
+  violation: V2
+  channel: G/E
+  thesis_property: P2
+  assumption: completeness, provenance
+  public_instance: Iago; unchecked ocall results
+- code: G5
+  family: Gate
+  name: Caller identity and gate authorisation
+  violation: V3
+  channel: G
+  thesis_property: P1
+  assumption: identity/authority
+  public_instance: unauthorised thread jumping to an enclave entry (thesis §4.3.1); VMM control socket
+- code: O1
+  family: Shared object
+  name: Double fetch / time-of-check-to-time-of-use
+  violation: V2
+  channel: O
+  thesis_property: P4
+  assumption: timing
+  public_instance: 'Tale of Two Worlds #8; thesis Listing 5.5'
+- code: O2
+  family: Shared object
+  name: Ownership and layout control of shared objects (remap, resize, re-permission)
+  violation: V2/V3
+  channel: O
+  thesis_property: P1, P3
+  assumption: identity/authority
+  public_instance: Boomerang's shared memory (TrustZone); thesis VAO owner rule; SEVered remapping (SEV)
+- code: O3
+  family: Shared object
+  name: Residue and padding leakage
+  violation: V1
+  channel: O
+  thesis_property: P4
+  assumption: completeness
+  public_instance: 'uninitialised padding, register leakage on exit (Tale of Two Worlds #3, #10)'
+- code: O4
+  family: Shared object
+  name: Uncontrolled channel (object outside every compartment)
+  violation: V1
+  channel: O
+  thesis_property: P0
+  assumption: provenance
+  public_instance: thesis Table 5.2 SGX-Tor export
+- code: E1
+  family: Environment
+  name: Scheduling and concurrency control
+  violation: V2
+  channel: E
+  thesis_property: P4
+  assumption: timing, order
+  public_instance: AsyncShock (thesis §2.3.3)
+- code: E2
+  family: Environment
+  name: Event injection (interrupts, exceptions, signals)
+  violation: V2
+  channel: E
+  thesis_property: P4
+  assumption: timing, provenance
+  public_instance: Heckler, WeSee
+- code: E3
+  family: Environment
+  name: Translation and paging control
+  violation: V1/V2
+  channel: E
+  thesis_property: P2
+  assumption: provenance
+  public_instance: page-fault-driven attacks, which the Heckler authors group with timer-interrupt attacks as the *Ahoi*
+    family
+- code: E4
+  family: Environment
+  name: Environment-supplied values (CPUID, MSRs, ACPI tables, time, entropy, service results)
+  violation: V2
+  channel: E
+  thesis_property: P2
+  assumption: provenance
+  public_instance: TDX guest threat matrix
+- code: A1
+  family: Authority
+  name: Confused deputy
+  violation: V3
+  channel: G/O/L
+  thesis_property: P1
+  assumption: identity/authority
+  public_instance: runc; Boomerang (TEE with normal-world reach); an enclave or TA used as a signing or decryption oracle
+- code: A2
+  family: Authority
+  name: Over-privileged compartment (amplifier)
+  violation: V3
+  channel: —
+  thesis_property: least privilege
+  assumption: —
+  public_instance: monolithic enclaves and in-enclave library OSes (thesis §2.2.5); BCI apps needing root (AV3)
+- code: A3
+  family: Authority
+  name: Delegation, inheritance and revocation errors
+  violation: V3/V4
+  channel: Σ
+  thesis_property: P3, P4
+  assumption: identity/authority
+  public_instance: 'thesis: no implicit inheritance across fork/clone (§4.2.3)'
+- code: A4
+  family: Authority
+  name: Lateral, cross-client movement through a shared service
+  violation: V1/V3
+  channel: G
+  thesis_property: P1
+  assumption: identity
+  public_instance: HPE through a shared trusted app; a shared enclave or attestation service serving several clients
+- code: P1
+  family: Policy and monitor
+  name: Incomplete mediation, monitor bypass
+  violation: V4
+  channel: M
+  thesis_property: P2, P4
+  assumption: completeness
+  public_instance: 'thesis §4.3.3: monitor prevents jumping over security hooks'
+- code: P2
+  family: Policy and monitor
+  name: Policy-state tampering
+  violation: V4
+  channel: M
+  thesis_property: P2
+  assumption: —
+  public_instance: 'thesis: labels mapped read-only to an untrusted kernel'
+- code: P3
+  family: Policy and monitor
+  name: Composition mismatch (each side assumes the other validates)
+  violation: V2/V3
+  channel: G
+  thesis_property: P1
+  assumption: —
+  public_instance: thesis §1.2 hetero-compartments; the semantic gap behind Boomerang
+- code: P4
+  family: Policy and monitor
+  name: Mechanism misconfiguration
+  violation: V4
+  channel: M
+  thesis_property: —
+  assumption: —
+  public_instance: weakened jailer/seccomp; privileged containers
+- code: P5
+  family: Policy and monitor
+  name: Enforcement-TCB compromise
+  violation: V4
+  channel: M
+  thesis_property: P2
+  assumption: —
+  public_instance: hypervisor, firmware or monitor bugs
+- code: I1
+  family: In-compartment
+  name: Reachable bug inside the compartment's own code (chain entry)
+  violation: V2 (internal)
+  channel: G
+  thesis_property: —
+  assumption: —
+  public_instance: any memory-safety or logic bug behind a gate
+- code: I2
+  family: In-compartment
+  name: Missing in-compartment hardening (amplifier)
+  violation: —
+  channel: —
+  thesis_property: —
+  assumption: —
+  public_instance: unikernels without ASLR/W^X (NCC Group); TEEs that require disabling ASLR (thesis §2.3.3)
+- code: I3
+  family: In-compartment
+  name: Single-address-space collapse (app = kernel, library = app)
+  violation: —
+  channel: —
+  thesis_property: —
+  assumption: —
+  public_instance: unikernels; monolithic enclaves
+- code: L1
+  family: Lifecycle
+  name: Measurement or attestation gap (measured ≠ running; evidence, appraisal and authorisation conflated)
+  violation: V2/V4
+  channel: L
+  thesis_property: P2
+  assumption: provenance, uniqueness
+  public_instance: RFC 9334 roles; attestation bypass (COIN, as cited in the thesis)
+- code: L2
+  family: Lifecycle
+  name: Snapshot, clone and fork uniqueness
+  violation: V1/V2
+  channel: L
+  thesis_property: P4
+  assumption: uniqueness
+  public_instance: SnapStart uniqueness guidance
+- code: L3
+  family: Lifecycle
+  name: Sealing, rollback and persistence
+  violation: V2
+  channel: L
+  thesis_property: P4 (at rest)
+  assumption: timing, uniqueness
+  public_instance: thesis's trusted file system and persistent labels (§3.4.3)
+- code: L4
+  family: Lifecycle
+  name: Teardown residue and stale authority
+  violation: V1/V3
+  channel: L
+  thesis_property: P4
+  assumption: completeness
+  public_instance: unrevoked shared objects after compartment exit
+- code: S1
+  family: Substrate
+  name: Microarchitectural leakage
+  violation: V1
+  channel: S
+  thesis_property: (often excluded)
+  assumption: —
+  public_instance: cache and transient-execution attacks (vendor guidance)
+- code: S2
+  family: Substrate
+  name: Metadata and covert channels created by enforcement (error codes, EOF, drop timing)
+  violation: V1
+  channel: S/G
+  thesis_property: P1
+  assumption: —
+  public_instance: 'thesis: silent drops, EOF only if permitted (§4.2.6–4.2.7)'
+- code: S3
+  family: Substrate
+  name: Resource exhaustion
+  violation: V5
+  channel: S/E
+  thesis_property: —
+  assumption: —
+  public_instance: out of scope in Intel's TDX guest model
+- code: S4
+  family: Substrate
+  name: Substrate fault injection (voltage or clock glitching, DRAM disturbance, tampering with memory contents on the bus)
+  violation: V2
+  channel: S
+  thesis_property: (in or out of model per implementation; rule R5)
+  assumption: —
+  public_instance: Plundervolt (SGX undervolting); CLKSCREW (TrustZone clock glitching); One Glitch (AMD-SP); Rowhammer (DRAM disturbance)
+  added: v0.2 (fault attacks had no class in v0.1)
+cbss:
+  version: '0.2'
+  base_table:
+    C:
+    - 4
+    - 4
+    - 5
+    - 5
+    A:
+    - 3
+    - 4
+    - 4
+    - 5
+    P:
+    - 2
+    - 2
+    - 3
+    - 3
+    V:
+    - 1
+    - 1
+    - 2
+    - 2
+  outcome_levels:
+    C: 'control: run code or use authority as the target compartment or its monitor'
+    A: 'asset breach: read or modify protected assets without full control'
+    P: 'partial: bounded leak or corruption, or loss of one defence layer'
+    V: availability only
+  fan_out:
+    1: one compartment
+    2: a group (tenant, app, clients of a shared service)
+    3: every compartment on the host or device
+    4: fleet or platform-wide (incl. attestation relying parties)
+  reductions: level = base - min(CD,2) - [CX>=1] - [AP in {X,U}], floor 1; TM=E -> Advisory (no tier)
+  tiers:
+    5: Critical
+    4: High
+    3: Medium
+    2: Low
+    1: Informational
+  fields:
+    CD: independent containment layers still standing (0,1,2+)
+    CX: extra undisclosed bugs needed (0,1+)
+    AP: B baseline adversary, X needs extra foothold, U needs victim/operator action
+    TM: I in declared model, G model silent (gap), E explicitly excluded
+    BR: I instance/app, F framework/runtime/SDK, P platform (kernel/VMM/OS/TEE OS), H hardware/firmware
+    PS: T transient, P persistent
+    DT: Y observed by an existing monitor, N silent
+    CAT: 'category: process, vm, tee, language, intra'
+    FORM: 'TEE form: enclave, secure-world, confidential-vm, coprocessor, accelerator, any'
+    RCH: 'TEE reach: host-process, shared-only, normal-world, mailbox-only'
+  vector: CBSS:0.2/CAT/ARC/CLS/CH/OL/F/DIR/CD/CX/AP/TM/BR/PS/DT[/FORM/RCH when CAT=tee]

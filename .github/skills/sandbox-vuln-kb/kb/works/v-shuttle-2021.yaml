@@ -1,0 +1,32 @@
+id: v-shuttle-2021
+type: work
+kind: tool
+role: finds-bugs
+title: V-Shuttle
+year: 2021
+venue: CCS, ZJU + Ant Group
+status: curated
+summary: 'Redirects DMA reads to fuzz input with type-aware seed pools: 35 bugs, 17 CVEs'
+unique: The DMA-hook trick ports to other VMMs
+interface_text: Nested DMA structures (QEMU, VirtualBox)
+layer:
+- vmm
+interface:
+- mmio-pio-dma
+- virtio-device
+discovery_method:
+- coverage-fuzzing
+code:
+  repos:
+  - cyruscyliu/v-shuttle
+  license: []
+  project_status: []
+  text: 'Fork only: cyruscyliu/v-shuttle ❓'
+links:
+- https://github.com/cyruscyliu/v-shuttle
+tags_source: curated
+unverified: true
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: 'no'

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <id>http://arxiv.org/abs/2099.00001v2</id>
+    <published>2099-01-01T00:00:00Z</published>
+    <title>TEST FIXTURE: Escaping microVM Sandboxes Through Host-Side Helpers</title>
+    <summary>We study virtio-fs and vsock relays in agent sandboxes and find TOCTOU bugs. Code: github.com/example/helpers</summary>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2099.00002v1</id>
+    <published>2099-01-02T00:00:00Z</published>
+    <title>TEST FIXTURE: A Study of Image Classification</title>
+    <summary>Unrelated computer vision paper.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,30 @@
+id: videzzo-2023
+type: work
+kind: tool
+role: finds-bugs
+title: ViDeZZo
+year: 2023
+venue: HexHive
+status: curated
+summary: Extracts inter- and intra-message dependencies from device source
+unique: needs annotations and source
+interface_text: MMIO, PIO, DMA message dependencies
+layer:
+- vmm
+interface:
+- mmio-pio-dma
+code:
+  repos:
+  - HexHive/ViDeZZo
+  license:
+  - none-found
+  project_status: []
+  text: HexHive/ViDeZZo · no licence listed
+links:
+- https://github.com/HexHive/ViDeZZo
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: partial

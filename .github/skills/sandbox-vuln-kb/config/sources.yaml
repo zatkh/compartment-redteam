@@ -1,0 +1,120 @@
+# Feed configuration for scripts/ingest.py. Cadence assumes one daily run.
+# Facts below were checked on 26 Nov 2026; re-check limits if a feed starts failing.
+
+cvelist:            # Official CVE List (CVE JSON 5), git clone; updated about every 7 minutes.
+  enabled: true
+  repo: https://github.com/CVEProject/cvelistV5
+  path: ~/data/cvelistV5          # git clone --depth 1 <repo> <path>
+  full_scan_from_year: 2020       # used with `ingest.py cvelist --full` on the first run
+  terms: https://www.cve.org/Legal/TermsOfUse
+
+nvd:                # NVD API 2.0: CVSS, CWE, CPE. Poll deltas by lastMod dates, at most every 2 h.
+  enabled: true
+  api: https://services.nvd.nist.gov/rest/json/cves/2.0
+  rate_limit: "5 req / 30 s without key; 50 req / 30 s with NVD_API_KEY (header apiKey)"
+  max_date_range_days: 120
+
+osv:                # OSV.dev: precise package/commit-level data (Go, crates.io, npm, PyPI, GIT ...)
+  enabled: true
+  api: https://api.osv.dev/v1/querybatch
+  note: "Products list their packages under identifiers.osv; GIT ecosystem entries need a version (tag)."
+
+ghsa:               # GitHub Advisory Database (OSV-format JSON) + per-repository advisories
+  enabled: true
+  api: https://api.github.com/advisories
+  repo_api: https://api.github.com/repos/{owner}/{repo}/security-advisories
+  token_env: GITHUB_TOKEN
+  mirror: https://github.com/github/advisory-database
+
+msrc:               # Microsoft Security Update Guide, CVRF v3 (monthly documents; also a CSAF endpoint)
+  enabled: true
+  base: https://api.msrc.microsoft.com/cvrf/v3.0
+  months_back: 2
+  note: "Products match by identifiers.msrc substrings (e.g. 'Windows Hyper-V', 'Microsoft Edge (Chromium-based)')."
+
+kev-epss:           # Exploitation signals, used to enrich every vuln record
+  enabled: true
+  kev: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+  epss_daily_csv: https://epss.empiricalsecurity.com/epss_scores-current.csv.gz
+  note: "EPSS API is for single lookups; use the daily CSV for bulk."
+
+papers:
+  enabled: true
+  arxiv_max: 50
+  arxiv_queries:    # arXiv API search syntax; keep each query narrow
+    - 'cat:cs.CR AND abs:"sandbox"'
+    - 'cat:cs.CR AND (abs:"VM escape" OR abs:"hypervisor fuzzing" OR abs:"virtual device")'
+    - 'cat:cs.CR AND (abs:"confidential VM" OR abs:"TDX" OR abs:"SEV-SNP" OR abs:"attestation")'
+    - 'cat:cs.CR AND (abs:"MCP" OR abs:"tool poisoning" OR abs:"agent isolation" OR abs:"prompt injection")'
+    - '(cat:cs.OS OR cat:cs.CR) AND (abs:"microVM" OR abs:"WebAssembly" OR abs:"gVisor" OR abs:"container escape")'
+  s2_citation_anchors:   # Semantic Scholar ids: DOI:..., ARXIV:..., or S2 paper ids. Finds new work citing these.
+    - "ARXIV:2503.15547"     # Prompt Flow Integrity (PFI)
+    - "ARXIV:2505.23643"     # FIDES
+    - "ARXIV:2504.20984"     # ACE
+    - "ARXIV:2501.17070"     # Conseca
+    - "ARXIV:2409.19091"     # f-secure LLM system
+  dblp_queries:          # dblp publication search; filtered client-side by year
+    - "sandbox escape"
+    - "hypervisor fuzzing"
+    - "confidential virtual machine attack"
+    - "agent tool isolation"
+    - "WebAssembly sandbox"
+  dblp_min_year: 2025
+  openalex: {enabled: false, api_key_env: OPENALEX_API_KEY, note: "usage-based pricing since 24 Feb 2026; bulk snapshot is free (CC0)"}
+
+industry_feeds:     # Read by the agent with its web tools (no stable RSS list is assumed here)
+  - {name: Google Project Zero, home: "https://projectzero.google/"}
+  - {name: Doyensec blog, home: "https://blog.doyensec.com/"}
+  - {name: Docker security announcements, home: "https://docs.docker.com/security/security-announcements/"}
+  - {name: Chrome Releases (security fixes), home: "https://chromereleases.googleblog.com/"}
+  - {name: Xen security advisories, home: "https://xenbits.xen.org/xsa/"}
+  - {name: AMD product security, home: "https://www.amd.com/en/resources/product-security.html"}
+  - {name: Intel security center, home: "https://www.intel.com/content/www/us/en/security-center/default.html"}
+  - {name: Wiz research, home: "https://www.wiz.io/blog"}
+  - {name: Trail of Bits blog, home: "https://blog.trailofbits.com/"}
+  - {name: Embrace The Red, home: "https://embracethered.com/blog/"}
+  - {name: ZDI published advisories, home: "https://www.zerodayinitiative.com/advisories/published/"}
+
+watch_repos:        # releases + security advisories + commits touching device emulation, snapshot, policy code
+  - microsoft/mxc
+  - microsoft/nvx
+  - microsoft/openvmm
+  - microsoft/hcsshim
+  - microsoft/WSL
+  - hyperlight-dev/hyperlight
+  - cloud-hypervisor/cloud-hypervisor
+  - firecracker-microvm/firecracker
+  - kata-containers/kata-containers
+  - kubernetes-sigs/agent-sandbox
+  - google/gvisor
+  - bytecodealliance/wasmtime
+  - opencontainers/runc
+  - HexHive/HyperPill
+  - microsoft/verismo
+  - coconut-svsm/svsm
+  - UKGovernmentBEIS/sandbox_escape_bench
+  - specular-org/Specular
+  # catalog targets checked out beside sandbox-redteaming
+  - NVIDIA/OpenShell
+  - libkrun/libkrun
+  - superradcompany/microsandbox
+  - hyperlight-dev/hyperlight-wasm
+  - hyperlight-dev/hyperlight-js
+  - hyperlight-dev/hyperlight-sandbox
+  - microsoft/litebox
+  - google/nsjail
+  - containers/bubblewrap
+  - anthropics/sandbox-runtime
+  - stacklok/toolhive
+  - opensandbox-group/OpenSandbox
+  - e2b-dev/E2B
+  - e2b-dev/runtime
+
+# validate.py fails if a public record or doc links to one of these (regexes; extend for your org).
+private_url_patterns:   # dots written as [.] so a pattern never matches its own text
+  - '[.]sharepoint(-df)?[.]com/'
+  - '[.]visualstudio[.]com/'
+  - 'dev[.]azure[.]com/'
+  - '\beng[.]ms/'
+  - '[.]corp[.]'
+  - '[.]internal/'

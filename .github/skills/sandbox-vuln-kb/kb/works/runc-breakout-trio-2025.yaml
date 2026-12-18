@@ -1,0 +1,27 @@
+id: runc-breakout-trio-2025
+type: work
+kind: attack
+role: attacks
+title: runc breakout trio
+year: 2025
+venue: Nov 2025
+status: curated
+summary: Symlinks and races make runc expose host procfs (core_pattern, sysrq-trigger) writably
+unique: 'Pure logic/TOCTOU; invariant: never follow a container-controlled path into procfs'
+interface_text: Container setup paths
+layer:
+- os-process
+interface:
+- procfs-mount
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: CNCF overview
+links:
+- https://www.cncf.io/blog/2025/11/28/runc-container-breakout-vulnerabilities-a-technical-overview/
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): VM, container and browser escapes'
+updated: '2026-11-26'

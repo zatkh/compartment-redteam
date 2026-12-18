@@ -1,0 +1,28 @@
+id: v8-sandbox-bypass-research-2024
+type: work
+kind: attack
+role: attacks
+title: V8 sandbox bypass research
+year: 2024
+venue: 2024–
+status: curated
+summary: Turning in-cage heap corruption into writes outside the sandbox
+unique: Bypasses are an explicit VRP category; V8 bugs are mostly JIT logic bugs
+interface_text: Pointer tables outside the cage
+layer:
+- browser
+- language-runtime
+interface:
+- v8-pointer-table
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: V8 sandbox README
+links:
+- https://chromium.googlesource.com/v8/v8.git/+/refs/heads/main/src/sandbox/README.md
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): VM, container and browser escapes'
+updated: '2026-11-26'

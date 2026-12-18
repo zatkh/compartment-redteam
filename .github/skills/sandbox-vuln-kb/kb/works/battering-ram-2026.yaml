@@ -1,0 +1,37 @@
+id: battering-ram-2026
+type: work
+kind: attack
+role: attacks
+title: Battering RAM
+year: 2026
+venue: IEEE S&P
+status: curated
+summary: $50 DDR4 interposer that creates aliases after boot
+unique: Gets past boot-time alias checks
+interface_text: Physical memory bus
+layer:
+- tee
+tee_form:
+- enclave
+- confidential-vm
+tee_impl:
+- intel-sgx
+- amd-sev-snp
+interface:
+- dram-bus
+primitive:
+- ext-tee
+discovery_method:
+- physical-interposer
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: batteringram.eu
+links:
+- https://batteringram.eu/
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Confidential VMs, TEEs and VBS: attacks across the host → guest interface'
+updated: '2026-11-26'

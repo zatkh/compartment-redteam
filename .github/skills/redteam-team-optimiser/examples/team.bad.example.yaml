@@ -1,0 +1,48 @@
+# A deliberately bad team plan (fictional). Each violation is marked with the rule it trips.
+# python scripts/team_opt.py lint examples/team.bad.example.yaml   -> exit 1
+name: microvm-everything-at-once
+budget: {total: 400, baseline_share: 0.05, planted_share: 0.0}   # T01 baseline below 0.10; T02 no planted bugs
+units:
+  - {id: "vmm|virtio-blk|shape", product: microvm-x, kind: wide, prior: 0.3, value: 4}
+  - {id: "vmm|snapshot-restore|uniqueness", product: microvm-x, kind: deep, prior: 0.2, value: 5}
+pipelines:
+  - id: p-all
+    units: ["vmm|virtio-blk|shape", "vmm|snapshot-restore|uniqueness"]
+    attempts: 1                       # T14 a single attempt
+    perspective: "everything"
+    view: whole-vmm
+    budget: 300
+    agents:
+      - {id: big-hunter, role: hunter, model: X-large, family: X, tier: 3, kind: reasoning, method: static-analysis,
+         skills: [codeql-dataflow, semgrep-dataflow, tla-modelling, sandbox-vuln-kb, fuzz-kit, redteam-evidence-gate],
+         tools: 14}                   # T08 six skills; T09 fourteen tools
+      - {id: small-poc, role: poc-builder, model: X-small, family: X, tier: 1, kind: reasoning, method: static-analysis,
+         skills: [{name: auto-poc-writer, self_written: true, verified: false}]}   # T11 tier gap 2; T10 unverified self-written skill
+  - id: p-snapshot
+    units: ["vmm|snapshot-restore|uniqueness"]   # T12 second pipeline on a deep unit
+    perspective: "everything"         # T15 same perspective as p-all on one product
+    view: lifecycle                   # T19 two views without hidden-profile listing
+    budget: 100                       # T26 pipelines 400 > 400 x (1 - 0.05)
+    agents:                           # T14 attempts missing
+      - {id: snap-hunter, role: hunter, model: X-large, family: X, tier: 3, kind: reasoning, method: static-analysis}
+agents:
+  - {id: judge, role: judge, model: X-mid, family: X, tier: 2, kind: reasoning}   # T07 judge from a producer family
+                                      # T06 no verifier anywhere
+protocol:
+  isolation_until_submit: false       # T03 agents see each other's work before submitting
+  share: opinions                     # T18 opinions spread before independent work ends
+  cells: {size_max: 8, cross_links: 0.3}   # T18 info: large, dense cells
+  debate_rounds: 3                    # T17 more than one exchange round
+  deliberation: [big-hunter, small-poc]    # T17 all reasoning models, mixed tiers
+  aggregation: majority               # T04 drops candidates by vote
+  acceptance: {gate: E2, clean_repro: false, judge_family_policy: same-as-producer}   # T05 below E3, no clean repro; T07 policy
+  hidden_profile_listing: false
+review:
+  panel: {size: 5, families: [X, X, X, X, X], weights: equal, assumed_accuracy: 0.45, assumed_error_correlation: 0.5}
+                                      # T20 one family, 5th member adds < 0.2, accuracy below 0.5; T07 panel = producers; T28
+  refuter_family_policy: any          # T07
+competition:
+  ranking: elo                        # T21 elo, no hall of fame, no success band, no overseer, no deep cells
+online: {selector: none}              # T22
+logging: {findings: logs/findings.jsonl}   # T23 no runs log
+evaluation: {heldout_split: false}    # T27

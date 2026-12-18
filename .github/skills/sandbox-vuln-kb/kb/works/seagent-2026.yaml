@@ -1,0 +1,27 @@
+id: seagent-2026
+type: work
+kind: system
+role: defends
+title: SEAgent
+year: 2026
+venue: HKUST et al., [arXiv 2601.11893](https://arxiv.org/abs/2601.11893
+status: curated
+summary: Attribute-based mandatory access control over an information-flow graph of agent–tool interactions
+unique: Finds confused-deputy escalation in multi-agent systems
+interface_text: Needs correct labels; monitor sits in the harness
+layer:
+- agent-harness
+primitive:
+- ext-harness
+code:
+  repos: []
+  license: []
+  project_status: []
+  text: No public code found
+links:
+- https://arxiv.org/abs/2601.11893
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Isolating AI agents: academic architectures'
+updated: '2026-11-26'

@@ -1,0 +1,18 @@
+type: product
+status: curated
+internal: false
+tags_source: curated
+sources:
+- seed review (Nov 2026): curated identifiers
+updated: '2026-11-26'
+id: mcp-remote
+name: mcp-remote
+kind: component
+layer:
+- protocol-edge
+identifiers:
+  osv:
+  - ecosystem: npm
+    name: mcp-remote
+  keywords:
+  - mcp-remote

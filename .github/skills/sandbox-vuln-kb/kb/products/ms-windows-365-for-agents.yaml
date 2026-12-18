@@ -1,0 +1,38 @@
+id: ms-windows-365-for-agents
+type: product
+kind: platform
+name: Windows 365 for Agents
+owner: Microsoft
+internal: false
+status: curated
+primitive:
+- P1
+layer:
+- hypervisor
+- agent-harness
+attack_surface:
+- command-allowlist
+- config-file
+- egress-proxy
+- hypercall
+- identity-endpoint
+- pool-lifecycle
+- procfs-mount
+- syscall
+- vmbus
+- writable-root
+isolation:
+  unit: 'Pooled Cloud PCs for agents: check-out / check-in through a session API; reset after use; idle
+    sessions evicted after 30 min; a per-session MCP endpoint drives desktop, command and browser actions'
+  mechanism: Cloud PC (Azure VM), managed through Intune and Microsoft Graph
+  hypervisor: Azure VM (Microsoft Hypervisor)
+evidence: 'Pub: Microsoft Learn "What is Windows 365 for Agents", "Cloud PC agent pools" and "MCP tool
+  overview"'
+identifiers:
+  keywords:
+  - windows 365 for agents
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Stack Map: What Each Platform Runs On'
+updated: '2026-11-26'

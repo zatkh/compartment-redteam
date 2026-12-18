@@ -1,0 +1,34 @@
+id: necofuzz-2026
+type: work
+kind: tool
+role: finds-bugs
+title: NecoFuzz
+year: 2026
+venue: EuroSys, U Tokyo, [arXiv 2512.08858](https://ar5iv.labs.arxiv.org/html/2512.08858
+status: curated
+summary: 'Generates VM states near the valid/invalid boundary: 6 new bugs in 3 hypervisors'
+unique: Reaches the nested-virtualization interface that Kata-on-nested-VM and hosted micro-VM services
+  depend on
+interface_text: 'Nested VT-x/SVM: VMCS/VMCB and VMX/SVM instructions'
+layer:
+- hypervisor
+interface:
+- vmcs-vmcb-state
+discovery_method:
+- coverage-fuzzing
+code:
+  repos:
+  - shina-lab/artifact_NecoFuzz
+  license:
+  - GPL-2.0
+  project_status: []
+  text: shina-lab/artifact_NecoFuzz · GPL-2.0
+links:
+- https://ar5iv.labs.arxiv.org/html/2512.08858
+- https://github.com/shina-lab/artifact_NecoFuzz
+tags_source: curated
+unverified: false
+sources:
+- 'seed review (Nov 2026): Methods and tools for finding sandbox bugs'
+updated: '2026-11-26'
+agent_pluggable: 'yes'

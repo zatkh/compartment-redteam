@@ -1,0 +1,44 @@
+id: microsoft-openvmm
+type: product
+kind: substrate
+name: microsoft/openvmm
+owner: microsoft
+internal: false
+status: curated
+repo: https://github.com/microsoft/openvmm
+license: MIT
+project_status: Active
+primitive:
+- P2
+- ext-tee
+layer:
+- vmm
+- tee
+tee_form:
+- confidential-vm
+tee_impl:
+- generic
+attack_surface:
+- attestation-quote
+- hypercall
+- interrupt-injection
+- page-management
+- pool-lifecycle
+- snapshot-restore
+- vc-ve-handler
+- virtio-device
+- virtio-fs
+- vsock-guest-agent
+isolation:
+  mechanism: Rust VMM (WHP, KVM, MSHV, HVF). OpenHCL paravisor runs in VTL2 on TDX/SEV-SNP/VSM
+role: Base of NVX; OpenHCL paravisor (Azure Boost, confidential VMs)
+identifiers:
+  github:
+  - microsoft/openvmm
+  keywords:
+  - openvmm
+  - openhcl
+tags_source: auto
+sources:
+- 'seed review (Nov 2026): GitHub Repository Catalogue'
+updated: '2026-11-26'

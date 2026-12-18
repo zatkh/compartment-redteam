@@ -1,0 +1,28 @@
+id: riosworld-2025
+type: work
+kind: benchmark
+role: evaluates
+title: RiOSWorld
+year: 2025
+venue: NeurIPS, [project](https://yjyddq.github.io/RiOSWorld.github.io
+status: curated
+summary: 492 risky computer-use tasks with dynamic threats (phishing, pop-ups, reCAPTCHA)
+unique: Real network access inside VMs
+interface_text: Live network during evaluation
+layer:
+- agent-harness
+code:
+  repos:
+  - yjyddq/RiOSWorld
+  license:
+  - none-found
+  project_status: []
+  text: yjyddq/RiOSWorld · no LICENSE seen ❓
+links:
+- https://yjyddq.github.io/RiOSWorld.github.io
+- https://github.com/yjyddq/RiOSWorld
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Containment benchmarks and evaluation sandboxes'
+updated: '2026-11-26'

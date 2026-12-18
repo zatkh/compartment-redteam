@@ -1,0 +1,30 @@
+id: mxc-backend-w365agents
+type: product
+kind: backend
+name: MXC backend w365agents
+owner: Microsoft
+internal: false
+status: curated
+parent: microsoft-mxc
+primitive:
+- P1
+attack_surface:
+- vmbus
+- hypercall
+- pool-lifecycle
+- identity-endpoint
+- egress-proxy
+isolation:
+  platform: Cloud
+  mechanism: W365 for Agents check-out/release (new and undocumented)
+  boundary_class: Cloud PC VM
+identifiers:
+  keywords:
+  - mxc w365agents
+tags_source: auto
+layer:
+- hypervisor
+unverified: false
+sources:
+- 'seed review (Nov 2026): Windows on-device: MXC and its consumers'
+updated: '2026-11-26'

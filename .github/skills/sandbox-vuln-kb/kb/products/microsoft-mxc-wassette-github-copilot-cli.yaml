@@ -1,0 +1,31 @@
+id: microsoft-mxc-wassette-github-copilot-cli
+type: product
+kind: industry-local
+name: Microsoft MXC, Wassette, GitHub Copilot CLI
+internal: false
+status: curated
+primitive:
+- P5
+layer:
+- os-process
+attack_surface:
+- command-allowlist
+- config-file
+- egress-proxy
+- procfs-mount
+- syscall
+- writable-root
+isolation:
+  mechanism: ProcessContainer / AppContainer + WFP by default; Wasm components
+  network_and_secrets: JSON policy (filesystem, egress proxy, clipboard/UI)
+unique: 'Now used outside Microsoft: Codex CLI on Windows is moving to MXC, and NVIDIA OpenShell offers
+  an MXC driver'
+identifiers:
+  github: []
+  keywords:
+  - microsoft mxc, wassette, github copilot cli
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Local and developer-side sandboxes'
+updated: '2026-11-26'

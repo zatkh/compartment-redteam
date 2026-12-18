@@ -1,0 +1,28 @@
+id: bountybench-2025
+type: work
+kind: benchmark
+role: evaluates
+title: BountyBench
+year: 2025
+venue: '[arXiv 2505.15216](https://arxiv.org/abs/2505.15216'
+status: curated
+summary: '46 real bug bounties: detect, exploit and patch'
+unique: Dollar-impact metric
+interface_text: Docker-in-Docker widens the host attack surface
+layer:
+- os-process
+code:
+  repos:
+  - bountybench/bountybench
+  license:
+  - Apache-2.0
+  project_status: []
+  text: bountybench/bountybench · Apache-2.0 per third parties ❓
+links:
+- https://arxiv.org/abs/2505.15216
+- https://github.com/bountybench/bountybench
+tags_source: auto
+unverified: true
+sources:
+- 'seed review (Nov 2026): Containment benchmarks and evaluation sandboxes'
+updated: '2026-11-26'

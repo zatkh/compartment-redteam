@@ -1,0 +1,30 @@
+id: donky-2020
+type: work
+kind: system
+role: isolates
+title: Donky
+year: 2020
+venue: TU Graz
+status: curated
+summary: Domain keys for RISC-V hardware and x86 MPK
+unique: Syscall-filter kernel module included
+interface_text: Monitor API and syscall hook
+layer:
+- os-process
+interface:
+- syscall
+- container-hooks
+code:
+  repos:
+  - isec-tugraz/Donky
+  license:
+  - MIT
+  project_status: []
+  text: isec-tugraz/Donky · MIT · proof of concept
+links:
+- https://github.com/isec-tugraz/Donky
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Hardware-assisted in-process isolation'
+updated: '2026-11-26'

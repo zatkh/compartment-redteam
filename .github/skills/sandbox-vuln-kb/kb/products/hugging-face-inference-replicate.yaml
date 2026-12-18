@@ -1,0 +1,15 @@
+id: hugging-face-inference-replicate
+type: product
+kind: component
+name: Hugging Face Inference; Replicate
+status: stub
+internal: false
+layer:
+- control-plane
+identifiers:
+  keywords:
+  - hugging face inference; replicate
+tags_source: auto
+sources:
+- stub from INC-2024-hugging-face-inference-replicate-wiz-ai-as-a
+updated: '2026-11-26'

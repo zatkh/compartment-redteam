@@ -1,0 +1,22 @@
+type: product
+status: curated
+internal: false
+tags_source: curated
+sources:
+- seed review (Nov 2026): curated identifiers
+updated: '2026-11-26'
+id: docker-desktop
+name: Docker Desktop
+kind: component
+primitive:
+- ext-runc
+identifiers:
+  keywords:
+  - docker desktop
+layer:
+- os-process
+attack_surface:
+- container-hooks
+- privileged-local-service
+- procfs-mount
+- syscall

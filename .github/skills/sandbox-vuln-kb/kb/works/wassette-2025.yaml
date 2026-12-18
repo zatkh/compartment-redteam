@@ -1,0 +1,34 @@
+id: wassette-2025
+type: work
+kind: system
+role: isolates
+title: Wassette
+year: 2025
+venue: Microsoft
+status: curated
+summary: Runs Wasm components as MCP tools on Wasmtime
+unique: Per-component permission policies; tools distributed through OCI registries
+interface_text: WIT imports and policy-gated WASI
+layer:
+- language-runtime
+- agent-harness
+interface:
+- host-function
+- mcp-protocol
+primitive:
+- P6
+code:
+  repos:
+  - microsoft/wassette
+  license:
+  - Apache-2.0
+  - MIT
+  project_status: []
+  text: microsoft/wassette · MIT (relicensed from Apache-2.0) · early development
+links:
+- https://github.com/microsoft/wassette
+tags_source: auto
+unverified: false
+sources:
+- 'seed review (Nov 2026): Wasm, language-level and software fault isolation'
+updated: '2026-11-26'
